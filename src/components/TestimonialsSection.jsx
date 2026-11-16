@@ -749,79 +749,68 @@ export default function TestimonialsSection() {
             }}
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-[46%_54%] gap-10 lg:gap-14 items-center">
-            {/* LEFT: Realistic Layered PDF Document Preview Mockup */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* LEFT: Premium Testimonial Showcase Certificate / Verified Badge Card */}
             <div
               data-testi-pdf-mockup
-              className="flex items-center justify-center w-full"
+              className="lg:col-span-5 flex items-center justify-center w-full"
             >
               <a
                 href={currentPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative w-full max-w-[440px] aspect-[1.28/1] sm:aspect-[1.34/1] flex items-center justify-center cursor-pointer select-none transition-transform duration-300 hover:scale-[1.02]"
-                title="Click to view verified testimonial PDF"
+                className="group relative w-full max-w-[420px] bg-white rounded-3xl border border-slate-200/80 shadow-[0_20px_50px_rgba(7,26,54,0.08)] group-hover:shadow-[0_25px_60px_rgba(255,122,0,0.2)] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                title="View Verified Testimonials Document"
               >
-                {/* Stacked Sheet 2 (Backmost Page) */}
-                <div className="absolute inset-x-5 top-0 bottom-6 bg-[#E2E8F0]/70 rounded-[18px] transform rotate-[4deg] shadow-sm border border-slate-300/40" />
-
-                {/* Stacked Sheet 1 (Middle Page) */}
-                <div className="absolute inset-x-2.5 top-1 bottom-3 bg-[#EEF2F6] rounded-[18px] transform -rotate-[2.5deg] shadow-md border border-slate-300/60" />
-
-                {/* Main Front Document Card */}
-                <div className="relative w-full h-full bg-[#FFFFFF] rounded-[20px] border border-[#071A36]/[0.10] shadow-[0_15px_35px_rgba(7,26,54,0.09)] group-hover:shadow-[0_20px_45px_rgba(255,122,0,0.18)] p-6 sm:p-7 flex flex-col justify-between transition-shadow duration-300 overflow-hidden">
-                  {/* Top Bar: PDF Pill Badge + Verified Status */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 bg-[#FF7A00]/10 text-[#FF7A00] border border-[#FF7A00]/25 px-3 py-1 rounded-full text-xs font-bold tracking-wide">
-                      <FileText className="w-3.5 h-3.5 stroke-[2.5]" />
-                      <span>PDF Document</span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5 text-emerald-600 text-[11px] font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>Verified Review</span>
-                    </div>
+                {/* Decorative background watermarks */}
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#FF7A00]/10 to-transparent rounded-bl-full pointer-events-none" />
+                
+                {/* Header badge & icon */}
+                <div className="flex items-center justify-between mb-6 z-10">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FF7A00] to-[#E06600] flex items-center justify-center text-white shadow-lg shadow-orange-500/30">
+                    <FileText className="w-6 h-6 stroke-[2]" />
                   </div>
-
-                  {/* Document Content Simulation */}
-                  <div className="my-3 sm:my-4">
-                    <span className="text-[11px] font-bold text-[#FF7A00] uppercase tracking-wider block font-mono mb-1 truncate">
-                      {currentTestimonial.company ? currentTestimonial.company.toUpperCase() : 'ZEOWL INFOTECH'}
-                    </span>
-                    <h5 className="font-extrabold text-[#071A36] text-[16px] sm:text-[18px] leading-tight tracking-tight mb-2 truncate">
-                      {currentTestimonial.project_name || 'Client Feedback & Verified Case Studies'}
-                    </h5>
-                    <p className="text-[#64748B] text-[12px] sm:text-[12.5px] leading-relaxed line-clamp-3 italic">
-                      "{currentTestimonial.review}"
-                    </p>
-                    <div className="mt-2 text-[11px] font-semibold text-[#071A36] truncate">
-                      — {currentTestimonial.name}
-                      {currentTestimonial.designation ? ` (${currentTestimonial.designation})` : ''}
-                    </div>
+                  <div className="flex items-center gap-1.5 text-emerald-600 text-xs font-bold bg-emerald-50 border border-emerald-200/80 px-3 py-1 rounded-full">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Verified Authenticity</span>
                   </div>
+                </div>
 
-                  {/* Document Footer: Rating Score + Open Prompt */}
-                  <div className="flex items-center justify-between pt-3 border-t border-[#071A36]/[0.06] text-xs">
-                    <div className="flex items-center gap-1 text-[#FF7A00] font-bold">
-                      <Star className="w-3.5 h-3.5 fill-[#FF7A00]" />
-                      <span className="text-[#071A36]">
-                        {Number(currentTestimonial.rating || 5).toFixed(1)} / 5.0
-                      </span>
-                      <span className="text-[#64748B] font-normal text-[11px] ml-1">
-                        (Audited)
-                      </span>
-                    </div>
-
-                    <span className="inline-flex items-center gap-1 text-[#FF7A00] font-semibold text-[12px] group-hover:translate-x-0.5 transition-transform">
-                      Click to Preview <ExternalLink className="w-3 h-3" />
-                    </span>
+                {/* Main Middle Info */}
+                <div className="my-2 z-10">
+                  <div className="text-[11px] font-bold text-[#FF7A00] uppercase tracking-wider font-mono mb-1">
+                    OFFICIAL CLIENT REPORT
                   </div>
+                  <h5 className="font-extrabold text-[#071A36] text-xl leading-tight mb-2">
+                    {currentTestimonial.company ? currentTestimonial.company : 'Client Testimonial Dossier'}
+                  </h5>
+                  <p className="text-slate-500 text-xs sm:text-sm leading-relaxed mb-4">
+                    Complete portfolio of audited reviews, client satisfaction metrics, and verified feedback letters.
+                  </p>
+                  
+                  {/* Star rating highlight */}
+                  <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200/70 px-3.5 py-1.5 rounded-xl">
+                    <div className="flex items-center gap-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-[#FF7A00] text-[#FF7A00]" />
+                      ))}
+                    </div>
+                    <span className="text-xs font-bold text-[#071A36]">5.0 Client Rating</span>
+                  </div>
+                </div>
+
+                {/* Card CTA Footer */}
+                <div className="pt-6 mt-4 border-t border-slate-100 flex items-center justify-between z-10">
+                  <span className="text-xs font-semibold text-slate-400">PDF Documentation</span>
+                  <span className="inline-flex items-center gap-1.5 text-[#FF7A00] font-bold text-xs group-hover:translate-x-1 transition-transform">
+                    View Verified PDF <ExternalLink className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </a>
             </div>
 
             {/* RIGHT: Heading + Active Testimonial Card + Navigation + PDF Button */}
-            <div data-testi-pdf-content className="flex flex-col items-start text-left">
+            <div data-testi-pdf-content className="lg:col-span-7 flex flex-col items-start text-left">
               {/* Eyebrow + Slide Counter + Next / Previous Navigation Controls */}
               <div className="w-full flex items-center justify-between gap-4 mb-4">
                 <div className="flex items-center gap-2.5">

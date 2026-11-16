@@ -1,36 +1,29 @@
 'use client';
 
-import React, { useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
+import React from 'react';
 import ContactSection from '@/components/contact/ContactSection';
 import ContactConnectSection from '@/components/contact/ContactConnectSection';
+import ContactLocations from '@/components/contact/ContactLocations';
 import ContactFAQ from '@/components/contact/ContactFAQ';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
+import ContactFinalCTA from '@/components/contact/ContactFinalCTA';
 
 export default function ContactPage() {
-  useEffect(() => {
-    const refreshTimer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 200);
-
-    return () => clearTimeout(refreshTimer);
-  }, []);
-
   return (
     <div className="w-full bg-white text-[#06182f] overflow-x-hidden min-h-screen">
-      {/* 1. Main Hero Contact Section (with the custom 3D glass background /contact-bg.png) */}
-      <ContactSection isTopSection={true} />
+      {/* 1. Main Hero Contact Form & Information Split */}
+      <ContactSection />
 
-      {/* 2. Connect Section: Choose How to Connect With Us */}
+      {/* 2. Direct Channels (Email, Phone, WhatsApp, Meet) */}
       <ContactConnectSection />
 
-      {/* 3. Common Questions / FAQ Accordion */}
+      {/* 3. Global Development Studios & Presence */}
+      <ContactLocations />
+
+      {/* 4. Frequently Asked Questions (FAQ) Accordion */}
       <ContactFAQ />
+
+      {/* 5. Final Let's Build Something Great Wave CTA */}
+      <ContactFinalCTA />
     </div>
   );
 }

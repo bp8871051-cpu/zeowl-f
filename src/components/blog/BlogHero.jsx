@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Search, Sparkles, BookOpen, Clock, TrendingUp } from 'lucide-react';
+import { Sparkles, BookOpen, Clock, TrendingUp } from 'lucide-react';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
@@ -102,38 +102,12 @@ export default function BlogHero({
             {/* Subtitle / Description */}
             <motion.p
               variants={fadeInUp}
-              className="font-body text-[#475569] text-[16px] sm:text-[18px] leading-[1.65] max-w-xl mt-5 mb-7 font-normal text-center lg:text-left mx-auto lg:mx-0"
+              className="font-body text-[#475569] text-[16px] sm:text-[18px] leading-[1.65] max-w-xl mt-5 mb-8 font-normal text-center lg:text-left mx-auto lg:mx-0"
             >
               Actionable technology guides, full-stack architecture deep dives,
               AI automation strategies, and UI/UX design perspectives curated by
               the Zeowl engineering team.
             </motion.p>
-
-            {/* Search Bar */}
-            <motion.div variants={fadeInUp} className="max-w-xl w-full mb-6">
-              <div className="relative flex items-center">
-                <Search className="w-5 h-5 text-[#64748B] absolute left-4.5 pointer-events-none" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery?.(e.target.value)}
-                  placeholder="Search articles by title, topic, or keyword..."
-                  className="w-full pl-12 pr-28 py-4 bg-white/90 backdrop-blur-md border border-[#06182f]/15 focus:border-[#f57e20] focus:ring-2 focus:ring-[#f57e20]/20 rounded-full text-sm sm:text-base text-[#06182f] placeholder-[#94A3B8] shadow-[0_8px_30px_rgba(6,24,47,0.06)] outline-none transition-all"
-                />
-                {searchQuery ? (
-                  <button
-                    onClick={() => setSearchQuery?.('')}
-                    className="absolute right-3.5 px-3 py-1.5 text-xs font-bold text-[#64748B] hover:text-[#06182f] bg-[#06182f]/5 hover:bg-[#06182f]/10 rounded-full transition-colors cursor-pointer"
-                  >
-                    Clear
-                  </button>
-                ) : (
-                  <span className="absolute right-3.5 px-3.5 py-1.5 bg-[#f57e20] text-white text-xs font-bold rounded-full pointer-events-none shadow-xs">
-                    Search
-                  </span>
-                )}
-              </div>
-            </motion.div>
 
             {/* Quick Filter Tags */}
             <motion.div

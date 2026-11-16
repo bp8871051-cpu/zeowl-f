@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
       title: `${post.title} | Zeowl Infotech Blog`,
       description: post.excerpt,
       type: 'article',
-      url: `https://zeowl.com/blog/${post.slug}`,
+      url: `https://zeowlinfotech.com/blog/${post.slug}`,
       siteName: 'Zeowl Infotech',
       publishedTime: post.date,
       authors: [post.author?.name || 'Zeowl Tech Team'],
@@ -48,12 +48,6 @@ export async function generateMetadata({ params }) {
           alt: `${post.title} - Zeowl Infotech`,
         },
       ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.excerpt,
-      images: [post.coverImage || '/logo/zeowl-logo.png'],
     },
     alternates: {
       canonical: `/blog/${post.slug}`,

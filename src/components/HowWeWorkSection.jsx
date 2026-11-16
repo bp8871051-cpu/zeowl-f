@@ -1,8 +1,10 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 const HowWeWorkSection = () => {
   const [activeStep, setActiveStep] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const steps = [
     {
@@ -47,13 +49,14 @@ const HowWeWorkSection = () => {
     }
   ];
 
-  // Auto cycle the active step
+  // Auto cycle the active step (pauses when user hovers or interacts)
   useEffect(() => {
+    if (isPaused) return;
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % steps.length);
-    }, 3000); // changes every 3 seconds
+    }, 3500);
     return () => clearInterval(interval);
-  }, [steps.length]);
+  }, [isPaused, steps.length]);
 
   return (
     <section id="process" className="relative w-full bg-[#f4f7fb] overflow-hidden pt-24 font-sans">
@@ -93,10 +96,13 @@ const HowWeWorkSection = () => {
               We follow a transparent and proven process to turn your ideas into powerful digital solutions. From understanding your goals to ongoing support, we ensure a smooth and collaborative journey.
             </p>
             <div className="w-full flex justify-center lg:justify-start">
-              <button className="flex items-center gap-3 text-[#0052ff] font-semibold text-sm border border-[#0052ff] rounded-full px-6 py-2.5 hover:bg-[#0052ff] hover:text-white transition-all duration-300 cursor-pointer">
+              <Link
+                href="/contact"
+                className="flex items-center gap-3 text-[#0052ff] font-semibold text-sm border-2 border-[#0052ff] rounded-full px-7 py-3 hover:bg-[#0052ff] hover:text-white hover:shadow-lg hover:shadow-blue-500/20 active:scale-95 transition-all duration-300 cursor-pointer"
+              >
                 Let's Work Together 
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </button>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </Link>
             </div>
           </div>
         </div>
@@ -110,21 +116,35 @@ const HowWeWorkSection = () => {
             const isPrev = activeStep > index;
 
             return (
-              <div key={index} className="flex flex-col relative group items-center">
+              <div 
+                key={index} 
+                onClick={() => setActiveStep(index)}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                className="flex flex-col relative group items-center cursor-pointer"
+              >
                 
-                {/* Node Circle */}
-                <div className="relative mb-8 flex-shrink-0 z-20">
-                  <div className={`w-14 h-14 rounded-full flex items-center justify-center font-bold text-lg border-4 transition-all duration-700 ease-out z-20 relative
+                {/* Node Circle Button */}
+                <button 
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveStep(index);
+                  }}
+                  aria-label={`Step ${step.id}: ${step.title}`}
+                  className="relative mb-8 flex-shrink-0 z-20 focus:outline-none"
+                >
+                  <div className={`w-14 h-14 rounded-full flex items-center justify-center font-bold text-lg border-4 transition-all duration-500 ease-out z-20 relative cursor-pointer
                     ${isActive 
-                      ? 'bg-[#0052ff] text-white border-white shadow-[0_0_25px_rgba(0,82,255,0.7)] scale-110' 
+                      ? 'bg-[#0052ff] text-white border-white shadow-[0_0_25px_rgba(0,82,255,0.7)] scale-110 ring-4 ring-[#0052ff]/20' 
                       : isPrev 
-                        ? 'bg-blue-100 text-[#0052ff] border-white shadow-sm' 
-                        : 'bg-white text-[#0052ff] border-gray-100 hover:scale-105'
+                        ? 'bg-blue-100 text-[#0052ff] border-white shadow-sm hover:scale-105' 
+                        : 'bg-white text-[#0052ff] border-gray-100 hover:border-[#0052ff]/40 hover:scale-105 shadow-sm'
                     }
                   `}>
                     {step.id}
                   </div>
-                </div>
+                </button>
 
                 {/* Connector Line spanning to the next item (Only on desktop) */}
                 {index < steps.length - 1 && (
@@ -157,8 +177,8 @@ const HowWeWorkSection = () => {
                 )}
 
                 {/* Card */}
-                <div className={`w-full bg-white rounded-2xl p-6 shadow-sm border flex-1 flex flex-col h-[380px] transition-all duration-500
-                  ${isActive ? 'border-[#0052ff]/30 shadow-xl scale-[1.02] lg:-translate-y-2' : 'border-gray-100 hover:shadow-md'}
+                <div className={`w-full bg-white rounded-2xl p-6 shadow-sm border flex-1 flex flex-col h-[380px] transition-all duration-500 cursor-pointer
+                  ${isActive ? 'border-[#0052ff]/40 shadow-xl scale-[1.02] lg:-translate-y-2 ring-1 ring-[#0052ff]/20' : 'border-gray-100 hover:border-blue-200 hover:shadow-md'}
                 `}>
                   <h3 className="text-[#071a35] font-black text-xl mb-1">{step.title}</h3>
                   <h4 className="text-gray-500 font-medium text-sm mb-4">{step.subtitle}</h4>

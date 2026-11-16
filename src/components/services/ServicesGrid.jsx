@@ -318,11 +318,11 @@ export default function ServicesGrid() {
         </div>
 
         {/* 2-COLUMN BALANCED PORTFOLIO GRID
-            Desktop: 2 Columns (01-10 in natural alternating sequence)
+            Desktop: 2 Columns with max width container for compact balance
             Tablet: 2 Columns with responsive spacing
             Mobile: 1 Column ordered 01 to 10
         */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+        <div className="max-w-[76rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-7 items-stretch">
           {portfolioServices.map((service, idx) => (
             <PortfolioCard
               key={service.id}

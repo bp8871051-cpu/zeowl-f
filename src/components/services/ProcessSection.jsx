@@ -219,33 +219,31 @@ export default function ProcessSection() {
     >
       {/* ======================================================== */}
       {/* ABSOLUTE BACKGROUND PROTECTION:                         */}
-      {/* Existing background image completely static & untouched */}
-      {/* NO extra background, NO gradient, NO overlay, NO white  */}
-      {/* container, NO parallax on background                    */}
+      {/* Set object-position to top/center so the top white curve */}
+      {/* stays above the content and dark mountain fills the body */}
       {/* ======================================================== */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
         <img
           src="/services-bottom-banner.png"
           alt="Zeowl Process Landscape Background"
-          className="w-full h-full object-cover object-center block"
+          className="w-full h-full object-cover object-[center_top] block"
           loading="eager"
         />
       </div>
 
       {/* ======================================================== */}
       {/* CONTENT LAYER OVER DARK NAVY AREA ONLY                  */}
-      {/* Desktop: Left 40% (max 480px) | Right 60% (5-Step Grid) */}
-      {/* Vertically centered inside the dark navy band           */}
+      {/* Positioned safely below the top orange curve            */}
       {/* ======================================================== */}
       <div
         ref={contentWrapperRef}
-        className="relative z-10 w-full max-w-[92rem] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16 min-h-[520px] sm:min-h-[560px] lg:min-h-[600px] flex items-center justify-center pt-28 sm:pt-32 md:pt-36 lg:pt-40 xl:pt-44 pb-16 sm:pb-20 md:pb-24 lg:pb-28"
+        className="relative z-10 w-full max-w-[92rem] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16 min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] flex items-center justify-center pt-48 sm:pt-52 md:pt-56 lg:pt-60 xl:pt-64 pb-20 sm:pb-24 md:pb-28 lg:pb-32"
       >
         <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-10 xl:gap-14">
           {/* LEFT SIDE CONTENT (36% Width on Desktop) */}
           <div
             ref={leftColRef}
-            className="w-full lg:w-[38%] xl:w-[36%] max-w-[440px] flex-shrink-0"
+            className="w-full lg:w-[38%] xl:w-[36%] max-w-[420px] flex-shrink-0 lg:pt-4"
           >
             <ProcessIntro
               eyebrowRef={eyebrowRef}

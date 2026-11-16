@@ -26,7 +26,6 @@ export default function ServicesPage() {
 
   return (
     <div className="w-full bg-[#F6F7F9] text-[#10243E] overflow-x-hidden min-h-screen">
-
       {/* 1. Custom 3D Services Showcase Hero (Replacing ServicesHero) */}
       <ServicesShowcaseSection />
 

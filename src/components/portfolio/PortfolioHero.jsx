@@ -39,7 +39,7 @@ export default function PortfolioHero() {
   return (
     <section
       id="our-work"
-      className="relative w-full min-h-[640px] sm:min-h-[700px] lg:min-h-[780px] xl:min-h-[840px] flex items-center overflow-hidden bg-white text-[#06182f] pt-10 sm:pt-12 lg:pt-16 pb-16 sm:pb-20 font-sans"
+      className="relative w-full min-h-[640px] sm:min-h-[700px] lg:min-h-[780px] xl:min-h-[840px] flex items-center overflow-hidden bg-white text-[#06182f] pt-24 sm:pt-28 lg:pt-32 pb-16 sm:pb-20 font-sans"
     >
       {/* ======================================================== */}
       {/* 1. HIGH-DEFINITION 3D PORTFOLIO BACKGROUND ARTWORK       */}
@@ -47,32 +47,21 @@ export default function PortfolioHero() {
       {/* ======================================================== */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden z-0">
         <Image
-          src="/our-work-bg.png"
+          src="/our-work-bg-hd.png"
           alt="Zeowl Portfolio Our Work Background Artwork"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[75%_center] lg:object-center opacity-40 sm:opacity-65 lg:opacity-100 select-none filter contrast-[1.02] transition-opacity duration-300"
+          quality={100}
+          className="object-cover object-[80%_center] xl:object-[75%_center] opacity-100 select-none filter contrast-[1.04] brightness-[1.01]"
         />
 
         {/* Soft edge blend overlays for smooth seamless integration */}
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white via-white/90 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-white via-white/95 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white/80 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none" />
 
-        {/* Responsive mobile/tablet background protective overlay */}
-        <div className="absolute inset-0 bg-white/80 sm:bg-white/60 lg:bg-transparent pointer-events-none" />
-
-        {/* Directional gradient mask: vertical blend on mobile, horizontal on desktop */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 to-white/70 lg:bg-gradient-to-r lg:from-white/95 lg:via-white/70 lg:to-transparent pointer-events-none" />
-
-        {/* Ambient warm glow behind the laptop graphic */}
-        <div
-          className="absolute right-10 top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full pointer-events-none blur-[140px] -z-10 opacity-30"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(245,126,32,0.35) 0%, rgba(6,24,47,0.08) 60%, transparent 80%)',
-          }}
-        />
+        {/* Crisp text backing on left side only - leaves the right artwork 100% crisp and clear */}
+        <div className="absolute inset-y-0 left-0 w-full lg:w-[58%] xl:w-[54%] bg-gradient-to-r from-white via-white/95 to-transparent pointer-events-none" />
       </div>
 
       {/* ======================================================== */}

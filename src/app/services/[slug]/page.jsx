@@ -46,7 +46,7 @@ export async function generateMetadata({ params }) {
       title: `${service.title} | Zeowl Infotech`,
       description: service.heroDescription,
       type: 'article',
-      url: `https://zeowl.com/services/${service.slug}`,
+      url: `https://zeowlinfotech.com/services/${service.slug}`,
       siteName: 'Zeowl Infotech',
       images: [
         {

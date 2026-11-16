@@ -1344,7 +1344,8 @@ const BrandDNA = {
       { name: 'Figma', size: 'large', category: 'Digital System', badge: 'Tokens', desc: 'Component design tokens and digital guideline distribution.' },
       { name: 'Adobe InDesign', size: 'medium', category: 'Editorial', badge: 'Print Specs', desc: 'Multi-page brand book publishing and print production.' },
       { name: 'Photoshop', size: 'medium', category: 'Creative', badge: 'Mockups', desc: 'Photorealistic real-world product mockups.' },
-      { name: 'Cinema 4D', size: 'small', category: '3D Render', badge: '3D Studio', desc: 'Three-dimensional luxury packaging renders.' },
+      { name: 'Cinema 4D', size: 'medium', category: '3D Render', badge: '3D Studio', desc: 'Three-dimensional luxury packaging renders.' },
+      { name: 'Brandfolder', size: 'medium', category: 'DAM Platform', badge: 'Brand Portal', desc: 'Digital asset management and centralized identity guideline sharing.' },
     ],
     whyChooseUs: [
       { number: '01', title: 'BUSINESS FOCUSED', subtitle: 'Command premium pricing', desc: 'A world-class brand identity enables businesses to exit commodity price wars and charge significant premium rates.', metric: '42%', metricLabel: 'Average Pricing Power Lift' },
@@ -1458,10 +1459,11 @@ const CreatorCampaign = {
     ],
     technologies: [
       { name: 'Modash & Upfluence', size: 'large', category: 'Discovery', badge: 'Vetting Engine', desc: 'Forensic audience verification and follower fraud detection.' },
-      { name: 'Shopify Collabs', size: 'medium', category: 'Attribution', badge: 'E-Commerce', desc: 'Direct affiliate tracking, promo codes, and automated commission payout.' },
-      { name: 'Meta Whitelisting', size: 'large', category: 'Paid UGC', badge: 'Ad Booster', desc: 'Running dark-post ads directly through creator profile handles.' },
+      { name: 'Shopify Collabs', size: 'large', category: 'Attribution', badge: 'E-Commerce', desc: 'Direct affiliate tracking, promo codes, and automated commission payout.' },
+      { name: 'Meta Whitelisting', size: 'medium', category: 'Paid UGC', badge: 'Ad Booster', desc: 'Running dark-post ads directly through creator profile handles.' },
       { name: 'Meltwater & Brand24', size: 'medium', category: 'Listening', badge: 'PR Tracking', desc: 'Tracking organic brand mentions and hashtag reach.' },
-      { name: 'DocuSign Enterprise', size: 'small', category: 'Legal', badge: 'Contracting', desc: 'Automated legal execution of usage and exclusivity rights.' },
+      { name: 'DocuSign Enterprise', size: 'medium', category: 'Legal', badge: 'Contracting', desc: 'Automated legal execution of usage and exclusivity rights.' },
+      { name: 'GRIN & AspireIQ', size: 'medium', category: 'Creator CRM', badge: 'Relationship Hub', desc: 'End-to-end creator workflow, product seeding logistics, and communications.' },
     ],
     whyChooseUs: [
       { number: '01', title: 'BUSINESS FOCUSED', subtitle: 'Tracked revenue, not just likes', desc: 'We integrate with Shopify and Google Analytics so every dollar spent on creators maps to tracked customer orders.', metric: '3.8x', metricLabel: 'Average Creator ROAS' },

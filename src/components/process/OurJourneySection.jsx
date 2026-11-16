@@ -585,31 +585,6 @@ export default function OurJourneySection() {
           </div>
         </div>
 
-        {/* ==========================================================
-            SUMMIT CALLOUT & CTA SECTION
-            ========================================================== */}
-        <div className="mt-16 sm:mt-20 pt-10 border-t border-white/10 flex flex-col items-center text-center">
-          <div className="text-[#f57e20] font-['Caveat',cursive] text-2xl sm:text-3xl font-bold rotate-[-2deg] mb-2 drop-shadow-[0_2px_12px_rgba(249,185,32,0.45)]">
-            Not Just Development — A Long-Term Digital Partnership
-          </div>
-
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-['Space_Grotesk',sans-serif] font-bold text-white mb-4 max-w-xl">
-            Ready to Take Your Project From Spark to Summit?
-          </h3>
-
-          <p className="text-sm sm:text-base text-white/75 font-['Inter',sans-serif] max-w-lg mb-8">
-            Tell us about your project vision and let our expert engineering team map out your blueprint today.
-          </p>
-
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[#f57e20] via-[#f57e20] to-[#E06714] text-[#040C1A] font-['Space_Grotesk',sans-serif] font-bold text-sm sm:text-base hover:shadow-[0_0_30px_rgba(249,185,32,0.6)] hover:scale-105 transition-all duration-300 group cursor-pointer"
-          >
-            <span>Start Your Transformation Journey</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-
       </div>
     </section>
   );

@@ -246,12 +246,50 @@ article,
 
 /* Full adherence to prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *:not(.brand-marquee-left):not(.brand-marquee-right),
+  *:not(.brand-marquee-left):not(.brand-marquee-right)::before,
+  *:not(.brand-marquee-left):not(.brand-marquee-right)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Keyframes for Continuous Infinite Trusted Brand Logos Marquee */
+@keyframes marqueeScrollLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeScrollRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.brand-marquee-left {
+  display: flex !important;
+  width: max-content !important;
+  will-change: transform;
+  animation: marqueeScrollLeft 30s linear infinite !important;
+}
+
+.brand-marquee-right {
+  display: flex !important;
+  width: max-content !important;
+  will-change: transform;
+  animation: marqueeScrollRight 30s linear infinite !important;
+}
+
+.brand-marquee-wrapper:hover .brand-marquee-left,
+.brand-marquee-wrapper:hover .brand-marquee-right {
+  animation-play-state: paused !important;
 }

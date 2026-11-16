@@ -72,16 +72,16 @@ export default function TestimonialsHero() {
           {/* ======================================================== */}
           {/* Right Column: Floating Testimonial Card & Play Story CTA */}
           {/* ======================================================== */}
-          <div className="lg:col-span-6 xl:col-span-7 relative h-full min-h-[360px] sm:min-h-[420px] flex items-center justify-end">
-            {/* 1. Floating Testimonial Card (Rahul Mehta) */}
-            <div className="relative lg:absolute lg:top-8 lg:left-0 xl:left-8 w-full sm:w-[360px] bg-white/95 backdrop-blur-md rounded-2xl p-6 sm:p-7 shadow-[0_20px_50px_rgba(10,28,48,0.12)] border border-slate-100 transform hover:-translate-y-1 transition-transform duration-300 z-20">
+          <div className="lg:col-span-6 xl:col-span-7 relative h-full min-h-[420px] sm:min-h-[460px] lg:min-h-[500px] flex items-center justify-end">
+            {/* 1. Floating Testimonial Card (Rahul Mehta) - Placed comfortably down & to the left so it doesn't block the person */}
+            <div className="relative lg:absolute lg:bottom-10 lg:left-0 xl:left-4 w-full sm:w-[340px] md:w-[350px] bg-white/95 backdrop-blur-xl rounded-2xl p-5 sm:p-6 shadow-[0_20px_50px_rgba(10,28,48,0.12)] border border-slate-100/90 transform hover:-translate-y-1 transition-all duration-300 z-20">
               {/* Quote Icon */}
-              <span className="text-[#FF7900] text-4xl sm:text-5xl font-serif leading-none block mb-2 select-none">
+              <span className="text-[#FF7900] text-3xl sm:text-4xl font-serif leading-none block mb-1.5 select-none">
                 &ldquo;
               </span>
 
               {/* Quote Body */}
-              <p className="text-[#1E293B] text-sm sm:text-[15px] font-medium leading-relaxed mb-5">
+              <p className="text-[#1E293B] text-xs sm:text-[14px] font-medium leading-relaxed mb-4">
                 &ldquo;Amazing team to work with! They delivered exactly what we needed
                 and more.&rdquo;
               </p>
@@ -91,21 +91,21 @@ export default function TestimonialsHero() {
                 <img
                   src="/testimonials/avatar-rahul.jpg"
                   alt="Rahul Mehta"
-                  className="w-11 h-11 rounded-full object-cover border-2 border-[#FF7900]/30 shadow-xs"
+                  className="w-10 h-10 rounded-full object-cover border-2 border-[#FF7900]/30 shadow-xs"
                 />
                 <div className="flex-1">
                   <h4 className="font-bold text-[#0A1C30] text-sm leading-tight">
                     Rahul Mehta
                   </h4>
-                  <p className="text-slate-500 text-xs font-normal">
+                  <p className="text-slate-500 text-[11px] font-normal">
                     Business Owner
                   </p>
                   {/* Rating Stars */}
-                  <div className="flex items-center gap-0.5 mt-1">
+                  <div className="flex items-center gap-0.5 mt-0.5">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        className="w-3.5 h-3.5 fill-[#FF7900] text-[#FF7900]"
+                        className="w-3 h-3 fill-[#FF7900] text-[#FF7900]"
                       />
                     ))}
                   </div>
@@ -114,19 +114,19 @@ export default function TestimonialsHero() {
             </div>
 
             {/* 2. Floating Video Play Badge & Handwritten Annotation */}
-            <div className="hidden sm:flex absolute bottom-8 sm:bottom-12 right-2 sm:right-6 lg:right-4 xl:right-10 items-center gap-3 z-20 bg-white/90 backdrop-blur-md py-2.5 px-4 rounded-full shadow-[0_12px_30px_rgba(0,0,0,0.08)] border border-white">
+            <div className="hidden sm:flex absolute bottom-6 sm:bottom-8 right-2 sm:right-6 lg:right-4 xl:right-8 items-center gap-2.5 z-20 bg-white/95 backdrop-blur-md py-2 px-3.5 rounded-full shadow-[0_12px_30px_rgba(0,0,0,0.08)] border border-white">
               <button
                 type="button"
-                className="w-11 h-11 rounded-full bg-[#FF7900] text-white flex items-center justify-center shadow-[0_6px_20px_rgba(255,121,0,0.4)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[#FF7900] text-white flex items-center justify-center shadow-[0_6px_20px_rgba(255,121,0,0.4)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
                 aria-label="Watch client success story"
               >
-                <Play className="w-5 h-5 fill-white text-white translate-x-0.5" />
+                <Play className="w-4 h-4 fill-white text-white translate-x-0.5" />
               </button>
               <div className="flex flex-col">
-                <span className="font-serif italic text-xs text-slate-500 leading-none">
+                <span className="font-serif italic text-[11px] text-slate-500 leading-none">
                   Client
                 </span>
-                <span className="font-bold text-[#0A1C30] text-sm leading-tight">
+                <span className="font-bold text-[#0A1C30] text-xs sm:text-sm leading-tight">
                   Success Story
                 </span>
               </div>

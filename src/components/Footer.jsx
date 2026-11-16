@@ -354,21 +354,21 @@ export default function Footer() {
           {/* Right: Legal Links with Vertical Dividers */}
           <div className="flex items-center flex-wrap justify-center gap-y-2">
             <Link
-              href="#privacy"
+              href="/privacy"
               className="hover:text-[#FF7900] transition-colors duration-200"
             >
               Privacy Policy
             </Link>
             <span className="w-[1px] h-3 bg-white/20 mx-3" />
             <Link
-              href="#terms"
+              href="/terms"
               className="hover:text-[#FF7900] transition-colors duration-200"
             >
               Terms & Conditions
             </Link>
             <span className="w-[1px] h-3 bg-white/20 mx-3" />
             <Link
-              href="#sitemap"
+              href="/sitemap"
               className="hover:text-[#FF7900] transition-colors duration-200"
             >
               Sitemap
