@@ -55,36 +55,76 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Zeowl Infotech | Engineering Digital Experiences",
-  description: "Zeowl Infotech is a premium technology and creative studio. We build scalable digital products, web apps, mobile apps, and engineer automation solutions for ambitious businesses.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://zeowlinfotech.com"),
+  title: {
+    default: "Zeowl Infotech | Engineering Digital Experiences",
+    template: "%s | Zeowl Infotech",
+  },
+  description:
+    "Zeowl Infotech is a premier software engineering & digital product studio. We specialize in bespoke web platforms, mobile applications, cloud architectures, and AI-driven automation systems.",
+  applicationName: "Zeowl Infotech",
   keywords: [
     "Zeowl Infotech",
     "Zeowl",
     "Zeowl Infotech Vadodara",
-    "IT Company",
+    "IT Company Vadodara",
     "Software Development Agency",
     "Web Development",
-    "App Development",
+    "Full-Stack Web Apps",
     "Mobile App Development",
-    "UI/UX Design",
+    "Next.js Development",
+    "React Native",
+    "UI/UX Design Studio",
     "Custom Software Solutions",
     "Business Automation",
-    "AI Solutions",
-    "Tech Studio"
+    "AI & Automation Solutions",
+    "Cloud Architecture",
+    "Digital Product Studio",
   ],
-  authors: [{ name: "Zeowl Infotech" }],
+  authors: [{ name: "Zeowl Infotech", url: "https://zeowlinfotech.com" }],
   creator: "Zeowl Infotech",
   publisher: "Zeowl Infotech",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   openGraph: {
-    title: "Zeowl Infotech | Digital Product Agency",
-    description: "We bring together engineering, design, and automation to transform ideas into scalable digital solutions.",
+    title: "Zeowl Infotech | Engineering Digital Experiences",
+    description:
+      "We engineer scalable digital products, high-velocity web platforms, mobile applications, and intelligent AI automation for ambitious brands worldwide.",
+    url: "https://zeowlinfotech.com",
     siteName: "Zeowl Infotech",
+    images: [
+      {
+        url: "/logo/zeowl-clean-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Zeowl Infotech - Engineering Digital Experiences",
+      },
+    ],
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zeowl Infotech | Engineering Digital Experiences",
+    description:
+      "Transform ideas into high-impact digital products. Full-stack development, UI/UX, and AI automation tailored for modern enterprises.",
+    images: ["/logo/zeowl-clean-logo.png"],
+    creator: "@zeowlinfotech",
   },
   robots: {
     index: true,
     follow: true,
-  }
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({ children }) {
