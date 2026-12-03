@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 
 const HowWeWorkSection = () => {
   const [activeStep, setActiveStep] = useState(0);
@@ -49,14 +50,13 @@ const HowWeWorkSection = () => {
     }
   ];
 
-  // Auto cycle the active step (pauses when user hovers or interacts)
+  // Auto cycle the active step smoothly
   useEffect(() => {
-    if (isPaused) return;
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % steps.length);
     }, 3500);
     return () => clearInterval(interval);
-  }, [isPaused, steps.length]);
+  }, [steps.length]);
 
   return (
     <section id="process" className="relative w-full bg-[#f4f7fb] overflow-hidden pt-24 font-sans">
@@ -119,8 +119,6 @@ const HowWeWorkSection = () => {
               <div 
                 key={index} 
                 onClick={() => setActiveStep(index)}
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
                 className="flex flex-col relative group items-center cursor-pointer"
               >
                 
@@ -177,9 +175,16 @@ const HowWeWorkSection = () => {
                 )}
 
                 {/* Card */}
-                <div className={`w-full bg-white rounded-2xl p-6 shadow-sm border flex-1 flex flex-col h-[380px] transition-all duration-500 cursor-pointer
-                  ${isActive ? 'border-[#0052ff]/40 shadow-xl scale-[1.02] lg:-translate-y-2 ring-1 ring-[#0052ff]/20' : 'border-gray-100 hover:border-blue-200 hover:shadow-md'}
-                `}>
+                <motion.div
+                  animate={{
+                    y: isActive ? -8 : 0,
+                    scale: isActive ? 1.02 : 1,
+                  }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                  className={`w-full bg-white rounded-2xl p-6 shadow-sm border flex-1 flex flex-col h-[380px] transition-colors duration-500 cursor-pointer
+                  ${isActive ? 'border-[#0052ff]/40 shadow-xl ring-1 ring-[#0052ff]/20' : 'border-gray-100 hover:border-blue-200 hover:shadow-md'}
+                `}
+                >
                   <h3 className="text-[#071a35] font-black text-xl mb-1">{step.title}</h3>
                   <h4 className="text-gray-500 font-medium text-sm mb-4">{step.subtitle}</h4>
                   <p className="text-gray-600 text-xs leading-relaxed mb-6 flex-1">
@@ -207,7 +212,7 @@ const HowWeWorkSection = () => {
                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="m5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                      </div>
                   </div>
-                </div>
+                </motion.div>
               </div>
             );
           })}

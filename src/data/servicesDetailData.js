@@ -1381,6 +1381,7 @@ const BrandDNA = {
       floatingTags: ['BRAND STRATEGY', 'LOGO DESIGN', 'TYPOGRAPHY', 'GUIDELINES', 'PACKAGING'],
     },
   },
+};
 
 // Showcase & Hero Configurations for all 10 Services matching custom design mockup
 export const SERVICES_SHOWCASE_CONFIG = {
@@ -1807,6 +1808,7 @@ export const SERVICES_SHOWCASE_CONFIG = {
       ],
     },
   },
+};
 // Merge showcase config into SERVICES_DETAIL_DATA
 Object.keys(SERVICES_SHOWCASE_CONFIG).forEach((key) => {
   if (SERVICES_DETAIL_DATA[key]) {
