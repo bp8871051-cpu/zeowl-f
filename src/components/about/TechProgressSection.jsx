@@ -116,7 +116,7 @@ export default function TechProgressSection() {
       />
 
       {/* Ambient Glows */}
-      <div className="absolute top-1/4 -left-20 w-[550px] h-[550px] bg-[#F58220]/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 -left-20 w-[550px] h-[550px] bg-[#0066FF]/15 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 -right-20 w-[600px] h-[600px] bg-[#168CFF]/15 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="max-w-[1360px] mx-auto px-6 lg:px-12 relative z-10">
@@ -127,16 +127,16 @@ export default function TechProgressSection() {
           className="text-center max-w-3xl mx-auto mb-16 flex flex-col items-center"
         >
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-[2px] bg-[#F58220] rounded-full" />
-            <span className="text-[#F58220] uppercase tracking-[0.2em] text-xs font-bold">
+            <div className="w-8 h-[2px] bg-[#0066FF] rounded-full" />
+            <span className="text-[#0066FF] uppercase tracking-[0.2em] text-xs font-bold">
               ENGINEERING DIGITAL VALUE
             </span>
-            <div className="w-8 h-[2px] bg-[#F58220] rounded-full" />
+            <div className="w-8 h-[2px] bg-[#0066FF] rounded-full" />
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[3rem] font-black tracking-tight leading-[1.15] mb-6">
             Technology That Moves{' '}
-            <span className="text-[#F58220]">Businesses Forward.</span>
+            <span className="text-[#0066FF]">Businesses Forward.</span>
           </h2>
 
           <p className="text-white/70 text-base sm:text-lg leading-[1.8] font-normal">
@@ -160,13 +160,13 @@ export default function TechProgressSection() {
                 onClick={() => setActiveTag(tag.name)}
                 className={`group px-5 sm:px-6 py-3.5 rounded-full border text-sm sm:text-base font-semibold flex items-center gap-3 transition-all duration-300 focus:outline-none cursor-pointer ${
                   isSelected
-                    ? 'bg-[#F58220] border-[#F58220] text-white shadow-[0_0_25px_rgba(245,130,32,0.4)] scale-105'
-                    : 'bg-white/[0.06] border-white/10 text-white/80 hover:text-white hover:border-[#F58220]/60 hover:bg-white/[0.1] hover:scale-105'
+                    ? 'bg-[#0066FF] border-[#0066FF] text-white shadow-[0_0_25px_rgba(245,130,32,0.4)] scale-105'
+                    : 'bg-white/[0.06] border-white/10 text-white/80 hover:text-white hover:border-[#0066FF]/60 hover:bg-white/[0.1] hover:scale-105'
                 }`}
               >
                 <IconComp
                   className={`w-4 h-4 transition-transform duration-300 ${
-                    isSelected ? 'scale-110' : 'text-[#F58220] group-hover:scale-110'
+                    isSelected ? 'scale-110' : 'text-[#0066FF] group-hover:scale-110'
                   }`}
                 />
                 <span>{tag.name}</span>

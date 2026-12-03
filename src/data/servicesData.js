@@ -9,7 +9,7 @@ export const servicesData = [
     fullDesc: 'We engineer high-speed, enterprise-grade web applications and bespoke digital platforms. Using modern architecture with Next.js, React, and headless content systems, we build websites that load in milliseconds, scale effortlessly, and turn traffic into recurring revenue.',
     cardType: 'featured', // large featured card
     theme: 'navy',
-    accentColor: '#F47B20',
+    accentColor: '#0066FF',
     tags: ['Next.js', 'React', 'Full-Stack', 'E-Commerce', 'Performance'],
     image: '/images for services/01_web-development-removebg-preview.png',
     metrics: { stat: '0.4s', label: 'Median LCP Load Time' },
@@ -43,7 +43,7 @@ export const servicesData = [
     fullDesc: 'We translate complex user flows into intuitive, visually breathtaking digital products. From deep user research and interactive design systems in Figma to micro-interactions and brand design, we ensure every touchpoint creates genuine emotional resonance.',
     cardType: 'white',
     theme: 'white',
-    accentColor: '#F47B20',
+    accentColor: '#0066FF',
     tags: ['Figma', 'Design Systems', 'User Research', 'Prototyping', 'Visual Identity'],
     image: '/images for services/03_ui-ux-design-removebg-preview.png',
     metrics: { stat: '+185%', label: 'Avg User Engagement' },
@@ -77,7 +77,7 @@ export const servicesData = [
     fullDesc: 'We engineer bespoke enterprise software, internal tools, ERPs, and cloud-native SaaS platforms that eliminate manual operational bottlenecks. Built for security, concurrency, and high transaction volumes.',
     cardType: 'navy',
     theme: 'navy',
-    accentColor: '#F47B20',
+    accentColor: '#0066FF',
     tags: ['Enterprise SaaS', 'Cloud-Native', 'APIs', 'Microservices', 'Database Systems'],
     image: '/images for services/06_custom-software-removebg-preview.png',
     metrics: { stat: '99.99%', label: 'System Reliability' },
@@ -111,7 +111,7 @@ export const servicesData = [
     fullDesc: 'We build full-funnel digital marketing engines that convert cold attention into qualified pipeline. Combining organic technical SEO, precision performance ads, conversion rate optimization, and analytics intelligence.',
     cardType: 'split',
     theme: 'white',
-    accentColor: '#F47B20',
+    accentColor: '#0066FF',
     tags: ['SEO', 'Google Ads', 'Meta Ads', 'Funnel CRO', 'Growth Analytics'],
     image: '/images for services/05_digital-marketing-removebg-preview.png',
     metrics: { stat: '4.2x', label: 'Average Client ROAS' },
@@ -145,7 +145,7 @@ export const servicesData = [
     fullDesc: 'From native Swift and Kotlin applications to cross-platform React Native and Flutter builds, we create mobile experiences that users love. Smooth 60fps animations, offline-first sync, and rock-solid backend integration.',
     cardType: 'navy',
     theme: 'navy',
-    accentColor: '#F47B20',
+    accentColor: '#0066FF',
     tags: ['iOS', 'Android', 'React Native', 'Flutter', 'Offline-First'],
     image: '/images for services/02_mobile-apps-removebg-preview.png',
     metrics: { stat: '4.9★', label: 'Average App Store Rating' },
@@ -179,7 +179,7 @@ export const servicesData = [
     fullDesc: 'We turn passive social feeds into thriving community hubs and customer acquisition engines. We combine thumb-stopping creative reels, cultural trend forecasting, and executive thought leadership.',
     cardType: 'white',
     theme: 'white',
-    accentColor: '#F47B20',
+    accentColor: '#0066FF',
     tags: ['Instagram', 'LinkedIn', 'Content Creation', 'Reels & Shorts', 'Community'],
     image: '/images for services/06_social-media-marketing.jpg',
     metrics: { stat: '10M+', label: 'Organic Impressions Generated' },
@@ -213,7 +213,7 @@ export const servicesData = [
     fullDesc: 'We produce high-impact video assets that captivate audiences within the first 3 seconds. From 3D motion graphics and SaaS product walkthroughs to cinematic brand films and social advertisements.',
     cardType: 'image-based',
     theme: 'navy',
-    accentColor: '#F47B20',
+    accentColor: '#0066FF',
     tags: ['After Effects', 'Premiere Pro', 'Motion Graphics', 'Color Grading', 'Sound Design'],
     image: '/images for services/07_video-editing.jpg',
     metrics: { stat: '82%', label: 'Higher Hook Retention' },
@@ -247,7 +247,7 @@ export const servicesData = [
     fullDesc: 'We build custom AI agents, LLM pipelines, autonomous workflows, and intelligent document processors. By eliminating manual data entry and routine triage, we save your team hundreds of hours each month.',
     cardType: 'featured',
     theme: 'navy',
-    accentColor: '#F47B20',
+    accentColor: '#0066FF',
     tags: ['OpenAI', 'LangChain', 'n8n', 'Autonomous Agents', 'Workflow Pipelines'],
     image: '/images for services/04_ai-automation-removebg-preview.png',
     metrics: { stat: '65%', label: 'Repetitive Labor Eliminated' },
@@ -281,7 +281,7 @@ export const servicesData = [
     fullDesc: 'We forge distinct, unforgettable brand identities that command market authority. From brand positioning and naming to logo design, typography systems, iconography, and exhaustive brand guidelines.',
     cardType: 'split',
     theme: 'white',
-    accentColor: '#F47B20',
+    accentColor: '#0066FF',
     tags: ['Brand Identity', 'Logo Design', 'Brand Guidelines', 'Typography', 'Tone of Voice'],
     image: '/images for services/09_branding.jpg',
     metrics: { stat: '100%', label: 'Trademark Ready' },
@@ -303,40 +303,6 @@ export const servicesData = [
     faqs: [
       { q: 'What files do we receive with our brand package?', a: 'You receive vector sources (.AI, .EPS, .SVG), high-res PNG/JPGs for web and print, font licenses, and a comprehensive brand guide.' },
       { q: 'Can you refresh an established brand without losing recognition?', a: 'Yes! We specialize in modern brand evolutions that modernize your appearance while preserving valuable brand equity.' }
-    ]
-  },
-  {
-    id: '10',
-    number: '10',
-    slug: 'influencer-marketing',
-    title: 'Influencer Marketing',
-    eyebrow: 'ADVOCACY & REACH',
-    shortDesc: 'Influencer campaigns designed to connect brands with relevant audiences.',
-    fullDesc: 'We design high-ROI creator partnerships that build genuine social proof and drive verifiable conversions. From hyper-targeted micro-influencer seeding to tier-1 celebrity brand ambassadorships.',
-    cardType: 'white',
-    theme: 'white',
-    accentColor: '#F47B20',
-    tags: ['Creator Matchmaking', 'Contracting', 'Campaign Management', 'UGC', 'ROI Tracking'],
-    image: '/images for services/10_influencer-marketing.jpg',
-    metrics: { stat: '3.6x', label: 'Average Earned Media Value' },
-    deliverables: [
-      'Data-Backed Creator Discovery & Audience Vetting',
-      'End-to-End Contract & Usage Rights Negotiation',
-      'Creative Briefing & Campaign Narrative Guidance',
-      'UGC (User-Generated Content) Library Generation',
-      'Custom UTM & Promo Code Conversion Attribution',
-      'Full Campaign Compliance & Disclosure Governance'
-    ],
-    technologies: ['Modash', 'Upfluence', 'Grin', 'Meta Creator Studio', 'Google Sheets'],
-    process: [
-      { step: '01', title: 'Creator Discovery', desc: 'Vetting audience authenticity, engagement rates, and demographic fit.' },
-      { step: '02', title: 'Outreach & Contracting', desc: 'Securing deliverable terms, exclusivity windows, and paid ad usage rights.' },
-      { step: '03', title: 'Content Review', desc: 'Coordinating draft reviews, brand safety checks, and publishing timing.' },
-      { step: '04', title: 'Performance Attribution', desc: 'Measuring impressions, CTR, conversion lift, and creator repurposing ROI.' }
-    ],
-    faqs: [
-      { q: 'Do you work with micro-influencers or macro-influencers?', a: 'We strategize both. Micro-influencers (10k-100k) often achieve 3x higher engagement for niche products, while macro-influencers generate mass brand awareness.' },
-      { q: 'Can we run paid ads using creator content (whitelisting)?', a: 'Yes! We negotiate dark posting and Spark Ads rights so you can scale winning creator creative directly through your ad accounts.' }
     ]
   }
 ];

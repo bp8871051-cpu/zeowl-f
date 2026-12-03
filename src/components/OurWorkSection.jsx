@@ -132,10 +132,10 @@ export default function OurWorkSection() {
 
       {/* Background Decor */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(ellipse_at_center,rgba(245,126,32,0.04)_0%,transparent_60%)]"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(ellipse_at_center,rgba(0,102,255,0.04)_0%,transparent_60%)]"></div>
         {/* Subtle curved lines */}
         <svg className="absolute bottom-10 left-0 w-full h-40 opacity-[0.07]" preserveAspectRatio="none" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 60C240 -20 480 140 720 60C960 -20 1200 140 1440 60" stroke="#f57e20" strokeWidth="2" strokeDasharray="8 8" />
+          <path d="M0 60C240 -20 480 140 720 60C960 -20 1200 140 1440 60" stroke="#0066FF" strokeWidth="2" strokeDasharray="8 8" />
         </svg>
       </div>
 
@@ -145,13 +145,13 @@ export default function OurWorkSection() {
         <div className="flex flex-col lg:flex-row justify-between items-center lg:items-end mb-16 gap-8">
           <div className="max-w-xl flex flex-col items-center lg:items-start text-center lg:text-left mx-auto lg:mx-0">
             <div className="flex items-center justify-center lg:justify-start gap-4 mb-4">
-              <div className="w-12 h-[2px] bg-[#f57e20]"></div>
-              <span className="text-[#f57e20] font-black tracking-widest text-sm uppercase">OUR WORK</span>
-              <div className="w-12 h-[2px] bg-[#f57e20]"></div>
+              <div className="w-12 h-[2px] bg-[#0066FF]"></div>
+              <span className="text-[#0066FF] font-black tracking-widest text-sm uppercase">OUR WORK</span>
+              <div className="w-12 h-[2px] bg-[#0066FF]"></div>
             </div>
             <h2 className="text-[#071a35] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight mb-4 text-center lg:text-left">
               Ideas Turned <br />
-              Into <span className="text-[#f57e20]">Real Projects.</span>
+              Into <span className="text-[#0066FF]">Real Projects.</span>
             </h2>
             <p className="text-gray-500 font-medium text-lg max-w-md text-center lg:text-left mx-auto lg:mx-0">
               A glimpse of the solutions we&apos;ve built for startups, businesses and growing brands.
@@ -168,7 +168,7 @@ export default function OurWorkSection() {
                   onClick={() => setActiveCategory(cat)}
                   className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 border
                     ${isActive
-                      ? 'bg-[#f57e20] text-white border-[#f57e20] shadow-lg'
+                      ? 'bg-[#0066FF] text-white border-[#0066FF] shadow-lg'
                       : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300'
                     }
                   `}
@@ -189,7 +189,7 @@ export default function OurWorkSection() {
         <button
           onClick={handlePrev}
           aria-label="Previous project"
-          className="absolute top-1/2 left-1 sm:left-3 md:left-8 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-white/95 backdrop-blur-md rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.15)] border border-gray-100 flex items-center justify-center text-gray-800 hover:text-[#f57e20] hover:scale-110 hover:shadow-xl transition-all cursor-pointer"
+          className="absolute top-1/2 left-1 sm:left-3 md:left-8 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-white/95 backdrop-blur-md rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.15)] border border-gray-100 flex items-center justify-center text-gray-800 hover:text-[#0066FF] hover:scale-110 hover:shadow-xl transition-all cursor-pointer"
         >
           <ChevronLeft size={20} className="sm:w-6 sm:h-6" />
         </button>
@@ -198,7 +198,7 @@ export default function OurWorkSection() {
         <button
           onClick={handleNext}
           aria-label="Next project"
-          className="absolute top-1/2 right-1 sm:right-3 md:right-8 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-white/95 backdrop-blur-md rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.15)] border border-gray-100 flex items-center justify-center text-gray-800 hover:text-[#f57e20] hover:scale-110 hover:shadow-xl transition-all cursor-pointer"
+          className="absolute top-1/2 right-1 sm:right-3 md:right-8 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-white/95 backdrop-blur-md rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.15)] border border-gray-100 flex items-center justify-center text-gray-800 hover:text-[#0066FF] hover:scale-110 hover:shadow-xl transition-all cursor-pointer"
         >
           <ChevronRight size={20} className="sm:w-6 sm:h-6" />
         </button>
@@ -233,10 +233,10 @@ export default function OurWorkSection() {
                 <div className="flex-1">
                   {/* Notch / Pill Badge */}
                   <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white/95 backdrop-blur-md rounded-full shadow-md border border-white/20 mb-3">
-                    <span className="w-5 h-5 rounded-full bg-[#f57e20] text-white flex items-center justify-center text-[10px] font-mono font-black shadow-xs">
+                    <span className="w-5 h-5 rounded-full bg-[#0066FF] text-white flex items-center justify-center text-[10px] font-mono font-black shadow-xs">
                       {project.id}
                     </span>
-                    <span className="text-[11px] font-bold tracking-wider text-[#f57e20] uppercase font-mono">
+                    <span className="text-[11px] font-bold tracking-wider text-[#0066FF] uppercase font-mono">
                       {project.domain}
                     </span>
                   </div>
@@ -261,7 +261,7 @@ export default function OurWorkSection() {
                   </div>
                   <Link
                     href="/portfolio"
-                    className="bg-white hover:bg-[#f57e20] text-[#071a35] hover:text-white px-6 py-3 rounded-full font-bold text-sm flex items-center gap-2 transition-all hover:scale-105 shadow-[0_10px_20px_rgba(0,0,0,0.2)]"
+                    className="bg-white hover:bg-[#0066FF] text-[#071a35] hover:text-white px-6 py-3 rounded-full font-bold text-sm flex items-center gap-2 transition-all hover:scale-105 shadow-[0_10px_20px_rgba(0,0,0,0.2)]"
                   >
                     <span>View Project</span>
                     <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -270,7 +270,7 @@ export default function OurWorkSection() {
               </div>
 
               {/* Active Orange Glow */}
-              <div className="absolute inset-0 border border-transparent rounded-[24px] pointer-events-none group-hover:border-[#f57e20]/30 transition-colors duration-500"></div>
+              <div className="absolute inset-0 border border-transparent rounded-[24px] pointer-events-none group-hover:border-[#0066FF]/30 transition-colors duration-500"></div>
             </div>
           ))}
         </div>
@@ -284,19 +284,19 @@ export default function OurWorkSection() {
               <button
                 key={i}
                 onClick={() => setActiveIndex(i)}
-                className={`font-bold text-sm pb-2 relative transition-colors ${activeIndex === i ? 'text-[#f57e20]' : 'text-gray-400 hover:text-gray-600'}`}
+                className={`font-bold text-sm pb-2 relative transition-colors ${activeIndex === i ? 'text-[#0066FF]' : 'text-gray-400 hover:text-gray-600'}`}
               >
                 0{i + 1}
                 {activeIndex === i && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-0.5 bg-[#f57e20] rounded-full"></span>
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-0.5 bg-[#0066FF] rounded-full"></span>
                 )}
               </button>
             ))}
           </div>
 
           <div className="absolute right-0 top-0 -translate-y-4 flex flex-col items-end rotate-[-5deg] hidden md:flex">
-            <span className="text-[#f57e20] font-bold text-xl" style={{ fontFamily: 'cursive' }}>More Projects <br /> Coming Soon...</span>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mt-2 -scale-x-100 text-[#f57e20]">
+            <span className="text-[#0066FF] font-bold text-xl" style={{ fontFamily: 'cursive' }}>More Projects <br /> Coming Soon...</span>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mt-2 -scale-x-100 text-[#0066FF]">
               <path d="M5 12C5 12 8 4 16 4M16 4L12 8M16 4L20 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
@@ -305,7 +305,7 @@ export default function OurWorkSection() {
         {/* Bottom Feature Highlights */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto border-t border-gray-200/60 pt-16">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-orange-50 text-[#f57e20] flex items-center justify-center shrink-0 border border-orange-100 shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0066FF] flex items-center justify-center shrink-0 border border-blue-100 shadow-sm">
               <Layers size={24} />
             </div>
             <div>
@@ -315,7 +315,7 @@ export default function OurWorkSection() {
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-orange-50 text-[#f57e20] flex items-center justify-center shrink-0 border border-orange-100 shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0066FF] flex items-center justify-center shrink-0 border border-blue-100 shadow-sm">
               <Lightbulb size={24} />
             </div>
             <div>
@@ -325,7 +325,7 @@ export default function OurWorkSection() {
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-orange-50 text-[#f57e20] flex items-center justify-center shrink-0 border border-orange-100 shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0066FF] flex items-center justify-center shrink-0 border border-blue-100 shadow-sm">
               <TrendingUp size={24} />
             </div>
             <div>

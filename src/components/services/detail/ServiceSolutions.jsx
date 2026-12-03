@@ -78,13 +78,13 @@ export default function ServiceSolutions({ service }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 lg:mb-20 pb-8 border-b border-[#071D35]/10">
           <div>
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#071D35]/5 border border-[#071D35]/10 text-xs font-mono-tech uppercase tracking-widest text-[#071D35] font-semibold mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F58220]" />
+              <span className="w-2 h-2 rounded-full bg-[#0066FF]" />
               <span>TAILORED ARCHITECTURES</span>
             </div>
 
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-[#071D35]">
               FROM IDEAS <br className="hidden sm:inline" />
-              <span className="text-[#F58220]">TO REAL PRODUCTS.</span>
+              <span className="text-[#0066FF]">TO REAL PRODUCTS.</span>
             </h2>
           </div>
 
@@ -102,7 +102,7 @@ export default function ServiceSolutions({ service }) {
               <div
                 key={item.number}
                 ref={(el) => (cardsRef.current[index] = el)}
-                className="group relative flex flex-col justify-between p-8 rounded-3xl bg-[#F7F7F4] border border-[#071D35]/8 hover:border-[#F58220]/60 shadow-[0_10px_30px_rgba(7,29,53,0.03)] hover:shadow-[0_20px_50px_rgba(245,130,32,0.12)] transition-all duration-500 hover:-translate-y-2 overflow-hidden cursor-pointer"
+                className="group relative flex flex-col justify-between p-8 rounded-3xl bg-[#F7F7F4] border border-[#071D35]/8 hover:border-[#0066FF]/60 shadow-[0_10px_30px_rgba(7,29,53,0.03)] hover:shadow-[0_20px_50px_rgba(245,130,32,0.12)] transition-all duration-500 hover:-translate-y-2 overflow-hidden cursor-pointer"
               >
                 {/* Subtle Hover Gradient Sheen */}
                 <div
@@ -111,16 +111,16 @@ export default function ServiceSolutions({ service }) {
                 />
 
                 {/* Animated Bottom Orange Accent Line */}
-                <div className="absolute bottom-0 left-0 w-0 h-1 bg-[#F58220] group-hover:w-full transition-all duration-500 rounded-b-3xl" />
+                <div className="absolute bottom-0 left-0 w-0 h-1 bg-[#0066FF] group-hover:w-full transition-all duration-500 rounded-b-3xl" />
 
                 <div>
                   {/* Top Row: Number, Icon, Arrow */}
                   <div className="flex items-center justify-between gap-4 mb-8">
-                    <span className="text-sm font-mono-tech font-bold text-[#071D35]/40 group-hover:text-[#F58220] transition-colors duration-300">
+                    <span className="text-sm font-mono-tech font-bold text-[#071D35]/40 group-hover:text-[#0066FF] transition-colors duration-300">
                       // {item.number}
                     </span>
 
-                    <div className="w-12 h-12 rounded-2xl bg-white border border-[#071D35]/8 shadow-sm flex items-center justify-center text-[#071D35] group-hover:bg-[#F58220] group-hover:text-white transition-all duration-300 group-hover:scale-110">
+                    <div className="w-12 h-12 rounded-2xl bg-white border border-[#071D35]/8 shadow-sm flex items-center justify-center text-[#071D35] group-hover:bg-[#0066FF] group-hover:text-white transition-all duration-300 group-hover:scale-110">
                       <Icon className="w-5 h-5" />
                     </div>
                   </div>
@@ -142,7 +142,7 @@ export default function ServiceSolutions({ service }) {
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full bg-white text-[#071D35]/70 border border-[#071D35]/8 group-hover:border-[#F58220]/30 transition-colors"
+                        className="text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full bg-white text-[#071D35]/70 border border-[#071D35]/8 group-hover:border-[#0066FF]/30 transition-colors"
                       >
                         {tag}
                       </span>
@@ -150,10 +150,10 @@ export default function ServiceSolutions({ service }) {
                   </div>
 
                   <div className="pt-4 border-t border-[#071D35]/8 flex items-center justify-between text-xs font-button font-bold text-[#071D35]">
-                    <span className="group-hover:text-[#F58220] transition-colors">
+                    <span className="group-hover:text-[#0066FF] transition-colors">
                       Learn Solution
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#F58220] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-4 h-4 text-[#0066FF] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
               </div>

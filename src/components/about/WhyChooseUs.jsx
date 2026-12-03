@@ -105,7 +105,7 @@ export default function WhyChooseUs() {
       className="relative w-full py-20 lg:py-32 bg-[#F7F9FC] font-sans overflow-hidden"
     >
       {/* Background Subtle Accent Blur */}
-      <div className="absolute top-1/4 right-10 w-[500px] h-[500px] bg-[#F57E20]/[0.03] rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-1/4 right-10 w-[500px] h-[500px] bg-[#0066FF]/[0.03] rounded-full blur-[130px] pointer-events-none" />
 
       <div className="max-w-[1360px] mx-auto px-6 lg:px-12 relative z-10">
         
@@ -115,11 +115,11 @@ export default function WhyChooseUs() {
           className="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center"
         >
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-6 h-[2px] bg-[#F57E20] rounded-full" />
-            <span className="text-[#F57E20] uppercase tracking-[0.2em] text-xs font-bold">
-              THE ZEOWL ADVANTAGE
+            <div className="w-6 h-[2px] bg-[#0066FF] rounded-full" />
+            <span className="text-[#0066FF] uppercase tracking-[0.2em] text-xs font-bold">
+              THE RYVIOM ADVANTAGE
             </span>
-            <div className="w-6 h-[2px] bg-[#F57E20] rounded-full" />
+            <div className="w-6 h-[2px] bg-[#0066FF] rounded-full" />
           </div>
 
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.6rem] font-black text-[#06182F] tracking-tight leading-[1.15] mb-4">
@@ -142,11 +142,11 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={feature.id}
-                className="group relative bg-white rounded-[2rem] p-8 sm:p-9 border border-[#06182F]/[0.08] hover:border-[#F57E20]/40 shadow-[0_10px_30px_rgba(6,24,47,0.04)] hover:shadow-[0_20px_50px_rgba(245,126,32,0.12)] transition-all duration-400 hover:-translate-y-2 flex flex-col justify-between"
+                className="group relative bg-white rounded-[2rem] p-8 sm:p-9 border border-[#06182F]/[0.08] hover:border-[#0066FF]/40 shadow-[0_10px_30px_rgba(6,24,47,0.04)] hover:shadow-[0_20px_50px_rgba(0,102,255,0.12)] transition-all duration-400 hover:-translate-y-2 flex flex-col justify-between"
               >
                 <div>
                   {/* Minimal Line Icon Container */}
-                  <div className="w-14 h-14 rounded-2xl bg-[#06182F]/[0.03] border border-[#06182F]/[0.08] flex items-center justify-center text-[#06182F] mb-6 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#F57E20] group-hover:text-white group-hover:border-[#F57E20] group-hover:shadow-[0_0_20px_rgba(245,126,32,0.3)]">
+                  <div className="w-14 h-14 rounded-2xl bg-[#06182F]/[0.03] border border-[#06182F]/[0.08] flex items-center justify-center text-[#06182F] mb-6 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0066FF] group-hover:text-white group-hover:border-[#0066FF] group-hover:shadow-[0_0_20px_rgba(0,102,255,0.3)]">
                     <IconComp className="w-6 h-6" strokeWidth={1.8} />
                   </div>
 
@@ -162,9 +162,9 @@ export default function WhyChooseUs() {
                 </div>
 
                 {/* Subtle Indicator Number */}
-                <div className="mt-8 pt-4 border-t border-[#06182F]/[0.06] flex items-center justify-between text-xs font-bold text-[#06182F]/40 group-hover:text-[#F57E20] transition-colors">
+                <div className="mt-8 pt-4 border-t border-[#06182F]/[0.06] flex items-center justify-between text-xs font-bold text-[#06182F]/40 group-hover:text-[#0066FF] transition-colors">
                   <span>PILLAR 0{index + 1}</span>
-                  <span className="w-2 h-2 rounded-full bg-slate-200 group-hover:bg-[#F57E20] transition-colors" />
+                  <span className="w-2 h-2 rounded-full bg-slate-200 group-hover:bg-[#0066FF] transition-colors" />
                 </div>
               </div>
             );

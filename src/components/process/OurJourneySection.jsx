@@ -1,590 +1,262 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
+import { motion } from 'framer-motion';
 import {
-  Lightbulb,
-  FileText,
+  Compass,
   Palette,
   Code2,
-  CheckCircle2,
+  ShieldCheck,
   Rocket,
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Play,
-  Pause,
   Sparkles,
 } from 'lucide-react';
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-// 6 Structured Process Stages mapped DIRECTLY to the illuminated zigzag line waypoints in public/journey-bg.jpg
-const journeyStages = [
+const processSteps = [
   {
-    step: '01',
-    title: 'Understand',
-    tagline: 'Discovery & Scope',
-    shortDesc: 'Analyze ideas, goals & requirements in detail.',
-    points: [
-      'Requirement analysis & scope definition',
-      'Business goal & stakeholder mapping',
-      'Market & competitor research',
-    ],
-    icon: Lightbulb,
-    image: '/journey/stage-1-hd.png',
-    // Exact percentage coordinates on the illuminated zigzag line in journey-bg.jpg (16:9)
-    xPercent: 42.5,
-    yPercent: 87.5,
-    blockSide: 'left', // Small block placed on the LEFT of the waypoint
-    elevation: '1,200 m',
+    id: '01',
+    label: 'OPTION 01',
+    title: 'Discovery & Strategy',
+    subtitle: 'Research & Roadmap',
+    desc: 'We deep-dive into your business goals, target audience, and technical requirements to craft a clear, actionable product roadmap.',
+    icon: Compass,
+    color: '#0066FF', // Ryviom Electric Blue
+    align: 'right',
   },
   {
-    step: '02',
-    title: 'Plan',
-    tagline: 'Strategic Architecture',
-    shortDesc: 'Roadmap, tech stack & scalability blueprint.',
-    points: [
-      'Project planning & sprint milestones',
-      'Modern technology stack selection',
-      'Risk assessment & architecture',
-    ],
-    icon: FileText,
-    image: '/journey/stage-2-hd.png',
-    xPercent: 57.0,
-    yPercent: 79.5,
-    blockSide: 'right', // Small block placed on the RIGHT of the waypoint
-    elevation: '2,400 m',
-  },
-  {
-    step: '03',
-    title: 'Design',
-    tagline: 'UI/UX & Prototypes',
-    shortDesc: 'Intuitive wireframes & interactive mockups.',
-    points: [
-      'Intuitive UI/UX wireframes & layouts',
-      'Brand consistency & design system',
-      'Interactive high-fidelity prototypes',
-    ],
+    id: '02',
+    label: 'OPTION 02',
+    title: 'UI/UX & Prototyping',
+    subtitle: 'Human-Centered Design',
+    desc: 'Crafting intuitive wireframes, interactive Figma prototypes, and scalable design systems that elevate user engagement.',
     icon: Palette,
-    image: '/journey/stage-3-hd.png',
-    xPercent: 54.4,
-    yPercent: 71.5,
-    blockSide: 'left', // Small block placed on the LEFT of the waypoint
-    elevation: '3,800 m',
+    color: '#0D9488', // Modern Teal
+    align: 'left',
   },
   {
-    step: '04',
-    title: 'Develop',
-    tagline: 'Clean Code & Sprints',
-    shortDesc: 'Secure, modern agile full-stack engineering.',
-    points: [
-      'Agile sprints & weekly demo builds',
-      'Clean, secure & scalable codebase',
-      'Continuous integration & delivery',
-    ],
+    id: '03',
+    label: 'OPTION 03',
+    title: 'Agile Development',
+    subtitle: 'Clean Modular Code',
+    desc: 'High-velocity full-stack engineering using Next.js, cloud APIs, and microservices delivered in transparent two-week sprints.',
     icon: Code2,
-    image: '/journey/stage-4-hd.png',
-    xPercent: 63.8,
-    yPercent: 62.5,
-    blockSide: 'right', // Small block placed on the RIGHT of the waypoint
-    elevation: '5,100 m',
+    color: '#4F46E5', // Royal Indigo
+    align: 'right',
   },
   {
-    step: '05',
-    title: 'Test',
-    tagline: 'QA & Security',
-    shortDesc: 'End-to-end automated tests & audit checks.',
-    points: [
-      'Automated & manual QA verification',
-      'Speed, responsiveness & SEO tuning',
-      'Vulnerability & security penetration',
-    ],
-    icon: CheckCircle2,
-    image: '/journey/stage-5-hd.png',
-    xPercent: 63.0,
-    yPercent: 45.5,
-    blockSide: 'left', // Small block placed on the LEFT of the waypoint
-    elevation: '6,600 m',
+    id: '04',
+    label: 'OPTION 04',
+    title: 'QA & Security Testing',
+    subtitle: 'Zero-Defect Assurance',
+    desc: 'Rigorous automated testing, performance benchmarking, and enterprise security audits before any code reaches production.',
+    icon: ShieldCheck,
+    color: '#00B4D8', // Vivid Cyan
+    align: 'left',
   },
   {
-    step: '06',
-    title: 'Launch & Support',
-    tagline: 'Digital Summit',
-    shortDesc: 'Zero-downtime deployment & ongoing SLA.',
-    points: [
-      'Zero-downtime production deployment',
-      'Team training & documentation handover',
-      '24/7 SLA maintenance & scaling',
-    ],
+    id: '05',
+    label: 'OPTION 05',
+    title: 'Launch & Scale',
+    subtitle: 'Deployment & Growth',
+    desc: 'Zero-downtime cloud deployment, 24/7 proactive telemetry monitoring, and continuous optimization for long-term scale.',
     icon: Rocket,
-    image: '/journey/stage-6-hd.png',
-    xPercent: 74.2,
-    yPercent: 25.8,
-    blockSide: 'right', // Small block placed on the RIGHT of the waypoint
-    elevation: '8,848 m (Summit)',
-    isSummit: true,
+    color: '#7C3AED', // Deep Violet
+    align: 'right',
   },
 ];
 
 export default function OurJourneySection() {
-  const sectionRef = useRef(null);
-  const [activeStep, setActiveStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-
-  // Auto-advance climb through the 6 points every 5 seconds
-  useEffect(() => {
-    if (!isPlaying) return;
-    const timer = setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % journeyStages.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [isPlaying]);
-
-  // Entrance animations
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.journey-header-anim',
-        { opacity: 0, y: 25 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 80%',
-            toggleActions: 'play none none none',
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  const currentStage = journeyStages[activeStep];
-  const CurrentIcon = currentStage.icon;
-
   return (
     <section
-      ref={sectionRef}
       id="our-journey"
-      className="relative w-full bg-[#040C1A] text-white pt-32 sm:pt-40 lg:pt-44 pb-20 sm:pb-28 overflow-hidden select-none"
+      className="relative w-full py-16 sm:py-20 lg:py-28 overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-[#FFFFFF] to-[#F1F5F9]/60 text-[#06182F] font-sans select-none"
     >
-      {/* Ambient background glow spots */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[350px] bg-[#f57e20]/8 blur-[140px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-[#f57e20]/10 blur-[150px] rounded-full pointer-events-none" />
+      {/* Subtle Ambient Ryviom Background */}
+      <div className="absolute inset-0 pointer-events-none select-none z-0">
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-[#0066FF]/[0.04] blur-[130px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-[#00D2FF]/[0.05] blur-[130px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(#06182F08_1.2px,transparent_1.2px)] [background-size:28px_28px] opacity-75" />
+      </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* ==========================================================
-            SECTION HEADER
-            Top padding guarantees navbar NEVER covers or touches it!
-            ========================================================== */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
-          <div className="max-w-2xl flex flex-col items-center md:items-start text-center md:text-left mx-auto md:mx-0">
-            {/* Eyebrow */}
-            <div className="journey-header-anim inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f57e20]/10 border border-[#f57e20]/30 text-xs font-bold uppercase tracking-[0.2em] text-[#f57e20] font-['Space_Grotesk',sans-serif] mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-[#f57e20]" />
-              <span>OUR PROVEN JOURNEY</span>
-            </div>
-
-            {/* Main Heading */}
-            <h2 className="journey-header-anim text-3xl sm:text-4xl lg:text-5xl font-['Space_Grotesk',sans-serif] font-bold text-white tracking-tight leading-[1.15] mb-4 text-center md:text-left">
-              A Structured Process <br className="hidden sm:inline" />
-              for Your{' '}
-              <span className="bg-gradient-to-r from-[#f57e20] via-[#f57e20] to-[#E06714] bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(249,185,32,0.4)]">
-                Digital Success
-              </span>
-            </h2>
-
-            {/* Subtitle */}
-            <p className="journey-header-anim text-sm sm:text-base text-white/80 font-['Inter',sans-serif] leading-relaxed text-center md:text-left mx-auto md:mx-0">
-              We follow a result-driven approach that ensures clarity, quality and long-term growth for your business.
-            </p>
+      <div className="max-w-[1360px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        {/* ======================================================== */}
+        {/* SECTION HEADER                                           */}
+        {/* ======================================================== */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-center text-center mb-14 sm:mb-20"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/20 text-xs font-mono font-bold uppercase tracking-widest text-[#0066FF] mb-3.5 shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#0066FF]" />
+            <span>OUR PROVEN JOURNEY</span>
           </div>
 
-          {/* Quick milestone selector tabs */}
-          <div className="journey-header-anim flex items-center justify-center gap-2 p-1.5 rounded-2xl bg-white/[0.05] border border-white/10 backdrop-blur-md mx-auto md:mx-0">
-            {journeyStages.map((stage, idx) => {
-              const isActive = activeStep === idx;
-              return (
-                <button
-                  key={`tab-${stage.step}`}
-                  onClick={() => {
-                    setActiveStep(idx);
-                    setIsPlaying(false);
-                  }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-gradient-to-r from-[#f57e20] to-[#f57e20] text-[#040C1A] shadow-[0_0_15px_rgba(249,185,32,0.5)]'
-                      : 'text-white/70 hover:text-white hover:bg-white/10'
-                  }`}
-                  title={`${stage.step} ${stage.title}`}
-                >
-                  {stage.step}
-                </button>
-              );
-            })}
+          <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-[#06182F] tracking-tight leading-[1.12] mb-3">
+            A Structured 5-Step Process{' '}
+            <span className="bg-gradient-to-r from-[#0066FF] via-[#00B4D8] to-[#7C3AED] bg-clip-text text-transparent">
+              for Digital Success
+            </span>
+          </h2>
 
-            <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              title={isPlaying ? 'Pause auto-climb' : 'Play auto-climb'}
-              className="p-1.5 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors ml-1 cursor-pointer"
-            >
-              {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            </button>
-          </div>
-        </div>
+          <p className="font-body text-[#64748B] text-sm sm:text-base max-w-xl">
+            From initial discovery to global cloud scale, every milestone is engineered for clarity, speed, and measurable business impact.
+          </p>
+        </motion.div>
 
-        {/* ==========================================================
-            THE MOUNTAIN EXPEDITION SHOWCASE
-            Displays public/journey-bg.jpg with pristine 16:9 ratio.
-            Every point on the image's illuminated zigzag line has its
-            own SMALL BLOCK placed directly on the side of that line!
-            ========================================================== */}
-        <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 shadow-[0_25px_80px_rgba(0,0,0,0.85)] bg-[#040C1A] min-h-[560px] sm:min-h-[640px] lg:min-h-[720px] aspect-[16/9] flex items-center">
-          
-          {/* Pristine 16:9 Mountain Image (Native aspect ratio preserved, zero stretching) */}
-          <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
-            <img
-              src="/journey-bg.jpg"
-              alt="Zeowl Mountain Expedition Trail"
-              className="w-full h-full object-cover object-[70%_center] lg:object-center"
-            />
-            {/* Subtle soft dark gradient strictly on the far left so the active card has contrast */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(4,12,26,0.92)_0%,rgba(4,12,26,0.65)_35%,rgba(4,12,26,0.15)_55%,transparent_70%)] pointer-events-none" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#040C1A]/80 via-transparent to-[#040C1A]/30 pointer-events-none" />
-          </div>
+        {/* ======================================================== */}
+        {/* DESKTOP: 5-STEP DIAGONAL ASCENDING INFOGRAPHIC           */}
+        {/* (Step 01 bottom-left ascending to Step 05 top-right)     */}
+        {/* ======================================================== */}
+        <div className="hidden lg:block relative w-full h-[760px] my-6">
+          {/* Diagonal Ascending Track Line */}
+          <div
+            className="absolute left-[12%] right-[12%] top-[85%] bottom-[12%] pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(to top right, transparent calc(50% - 2px), rgba(6, 24, 47, 0.12) calc(50% - 2px), rgba(6, 24, 47, 0.12) calc(50% + 2px), transparent calc(50% + 2px))',
+            }}
+          />
 
-          {/* ========================================================
-              ACTIVE STAGE DETAIL CARD (Positioned on the Left Sky)
-              Shows rich deliverables & preview for the currently selected stage
-              ======================================================== */}
-          <div className="relative z-10 w-full max-w-md lg:max-w-lg px-5 sm:px-8 py-6 pointer-events-auto">
-            <div
-              className="rounded-2xl sm:rounded-3xl p-5 sm:p-6 transition-all duration-300 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
-              style={{
-                background: 'rgba(5, 17, 33, 0.92)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
-              }}
-            >
-              {/* Card Eyebrow */}
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#f57e20] animate-pulse" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#f57e20]">
-                    MILESTONE {currentStage.step} OF 06
-                  </span>
-                </div>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/10">
-                  {currentStage.elevation}
-                </span>
-              </div>
-
-              {/* Title & Icon */}
-              <div className="flex items-center gap-3.5 mb-2.5">
-                <div className="w-11 h-11 rounded-2xl bg-white flex items-center justify-center text-[#E06714] shadow-md shrink-0">
-                  <CurrentIcon className="w-5 h-5 text-[#E06714]" />
-                </div>
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-bold font-['Space_Grotesk',sans-serif] text-white">
-                    {currentStage.title}
-                  </h3>
-                  <p className="text-xs text-[#f57e20] font-['Space_Grotesk',sans-serif] font-medium">
-                    {currentStage.tagline}
-                  </p>
-                </div>
-              </div>
-
-              {/* Short Description */}
-              <p className="text-xs sm:text-[13px] text-white/85 font-['Inter',sans-serif] leading-relaxed mb-3.5">
-                {currentStage.shortDesc}
-              </p>
-
-              {/* Deliverables + Thumbnail Split */}
-              <div className="flex flex-col sm:flex-row items-center sm:items-stretch gap-3.5 pt-3 border-t border-white/10 mb-4">
-                <div className="flex-1 min-w-0">
-                  <ul className="space-y-1.5">
-                    {currentStage.points.map((pt, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start text-[11px] sm:text-xs text-white/90 font-['Inter',sans-serif] leading-tight"
-                      >
-                        <span className="text-[#f57e20] text-[9px] mr-2 shrink-0 select-none mt-0.5">
-                          ◆
-                        </span>
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="w-full sm:w-[120px] h-[85px] sm:h-auto rounded-xl overflow-hidden border border-white/15 shrink-0 shadow-md relative">
-                  <img
-                    src={currentStage.image}
-                    alt={currentStage.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-
-              {/* Controls */}
-              <div className="flex items-center justify-between pt-1">
-                <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={() => {
-                      setActiveStep((prev) =>
-                        prev === 0 ? journeyStages.length - 1 : prev - 1
-                      );
-                      setIsPlaying(false);
-                    }}
-                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/80 hover:text-white transition-colors cursor-pointer"
-                    title="Previous milestone"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => {
-                      setActiveStep((prev) => (prev + 1) % journeyStages.length);
-                      setIsPlaying(false);
-                    }}
-                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/80 hover:text-white transition-colors cursor-pointer"
-                    title="Next milestone"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {currentStage.isSummit ? (
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#f57e20] via-[#f57e20] to-[#E06714] text-[#040C1A] font-['Space_Grotesk',sans-serif] font-bold text-xs hover:shadow-[0_0_15px_rgba(249,185,32,0.6)] hover:scale-105 transition-all cursor-pointer"
-                  >
-                    <span>Reach The Summit</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                ) : (
-                  <button
-                    onClick={() => {
-                      setActiveStep((prev) => (prev + 1) % journeyStages.length);
-                      setIsPlaying(false);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#f57e20] text-white hover:text-[#040C1A] font-['Space_Grotesk',sans-serif] font-bold text-xs transition-all cursor-pointer"
-                  >
-                    <span>Next: {journeyStages[(activeStep + 1) % journeyStages.length].title}</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* ========================================================
-              THE 6 WAYPOINTS & SMALL BLOCKS ON THE IMAGE'S ZIGZAG LINE
-              Each point on the illuminated line in journey-bg.jpg has its
-              own compact, stylish small block placed on its side!
-              ======================================================== */}
-          {journeyStages.map((stage, idx) => {
-            const isSelected = activeStep === idx;
-            const IconComponent = stage.icon;
-            const isLeft = stage.blockSide === 'left';
+          {/* 5 Ascending Nodes */}
+          {[...processSteps].map((step, idx) => {
+            const Icon = step.icon;
+            // Ascending positions: idx 0 = bottom-left (16%, 80%), idx 4 = top-right (84%, 14%)
+            const leftPct = 16 + idx * 17;
+            const topPct = 80 - idx * 16.5;
+            const isLeftText = step.align === 'left';
 
             return (
-              <div
-                key={`mountain-node-${stage.step}`}
-                style={{
-                  left: `${stage.xPercent}%`,
-                  top: `${stage.yPercent}%`,
+              <motion.div
+                key={step.id}
+                initial={{ opacity: 0, scale: 0.85, y: 30 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{
+                  duration: 0.65,
+                  delay: idx * 0.14,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-                className="absolute z-20 pointer-events-auto"
+                style={{ left: `${leftPct}%`, top: `${topPct}%` }}
+                className="absolute -translate-x-1/2 -translate-y-1/2 group z-20"
               >
-                {/* 1. WAYPOINT PIN (Directly on top of the glowing dot in the image) */}
-                <button
-                  onClick={() => {
-                    setActiveStep(idx);
-                    setIsPlaying(false);
-                  }}
-                  className="relative -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none group"
-                  title={`Milestone ${stage.step}: ${stage.title} (${stage.elevation})`}
+                {/* Outer Colored Half-Arc Ring + White Inner Circle */}
+                <motion.div
+                  whileHover={{ scale: 1.08 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+                  className="relative w-28 h-28 flex items-center justify-center cursor-pointer"
                 >
-                  {/* Pulsing halo when selected */}
-                  {isSelected && (
-                    <>
-                      <span className="absolute -inset-3.5 rounded-full bg-[#f57e20]/40 animate-ping pointer-events-none" />
-                      <span className="absolute -inset-2 rounded-full bg-[#f57e20]/50 blur-sm pointer-events-none" />
-                    </>
-                  )}
-
-                  {/* Waypoint circle pin */}
+                  {/* Colored Arc Ring */}
                   <div
-                    className={`relative flex items-center justify-center rounded-full font-mono font-bold transition-all duration-300 ${
-                      isSelected
-                        ? 'w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-[#f57e20] to-[#E06714] text-[#040C1A] text-xs sm:text-sm shadow-[0_0_25px_rgba(249,185,32,1)] scale-110 border-2 border-white'
-                        : 'w-6 h-6 sm:w-7 sm:h-7 bg-[#040C1A]/90 hover:bg-[#f57e20] text-white hover:text-[#040C1A] text-[10px] sm:text-xs border border-[#f57e20] shadow-[0_0_12px_rgba(249,185,32,0.5)] hover:scale-110'
-                    }`}
-                  >
-                    <span>{stage.step}</span>
-                  </div>
-                </button>
+                    className="absolute inset-0 rounded-full border-[12px] border-b-transparent border-r-transparent -rotate-45 transition-transform duration-500 group-hover:rotate-0"
+                    style={{ borderTopColor: step.color, borderLeftColor: step.color }}
+                  />
 
-                {/* 2. SMALL BLOCK (Placed directly on the side of that line point) */}
+                  {/* White Inner Circle */}
+                  <div className="relative w-20 h-20 rounded-full bg-white shadow-[0_10px_30px_rgba(6,24,47,0.14)] border border-slate-100 flex flex-col items-center justify-center z-10">
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-400">
+                      STEP
+                    </span>
+                    <span
+                      className="text-2xl font-heading font-black leading-none my-0.5"
+                      style={{ color: step.color }}
+                    >
+                      {step.id}
+                    </span>
+                    <Icon className="w-4 h-4 mt-0.5" style={{ color: step.color }} />
+                  </div>
+                </motion.div>
+
+                {/* Horizontal Connector Line + Dot + Text Block */}
                 <div
-                  onClick={() => {
-                    setActiveStep(idx);
-                    setIsPlaying(false);
-                  }}
-                  className={`hidden sm:flex absolute items-center gap-2.5 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl transition-all duration-300 cursor-pointer ${
-                    isLeft
-                      ? '-translate-x-full -translate-y-1/2 -ml-3 sm:-ml-4'
-                      : 'translate-x-3 sm:translate-x-4 -translate-y-1/2'
-                  } ${
-                    isSelected
-                      ? 'bg-[#07192F]/95 border-2 border-[#f57e20] shadow-[0_0_25px_rgba(249,185,32,0.4)] scale-105 z-30'
-                      : 'bg-[#07192F]/85 border border-white/15 hover:border-[#f57e20]/60 hover:bg-[#07192F]/95 shadow-[0_10px_25px_rgba(0,0,0,0.6)] z-20'
+                  className={`absolute top-1/2 -translate-y-1/2 flex items-center ${
+                    isLeftText
+                      ? 'right-full mr-2 flex-row-reverse'
+                      : 'left-full ml-2 flex-row'
                   }`}
-                  style={{
-                    backdropFilter: 'blur(16px)',
-                    WebkitBackdropFilter: 'blur(16px)',
-                    width: 'max-content',
-                    maxWidth: '190px',
-                  }}
                 >
-                  {/* Small icon badge */}
+                  {/* Connector Line */}
                   <div
-                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 shadow-sm ${
-                      isSelected
-                        ? 'bg-[#f57e20] text-[#040C1A]'
-                        : 'bg-white/10 text-[#f57e20]'
+                    className="w-16 xl:w-24 h-[2px] shrink-0"
+                    style={{ backgroundColor: step.color }}
+                  />
+                  {/* Connector Dot */}
+                  <div
+                    className="w-3 h-3 rounded-full shrink-0 shadow-xs ring-2 ring-white"
+                    style={{ backgroundColor: step.color }}
+                  />
+
+                  {/* Text Content */}
+                  <div
+                    className={`w-[240px] xl:w-[270px] shrink-0 ${
+                      isLeftText ? 'pr-4 text-right' : 'pl-4 text-left'
                     }`}
                   >
-                    <IconComponent className="w-4 h-4" />
-                  </div>
-
-                  {/* Title & Short Tag */}
-                  <div className="min-w-0 pr-1">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] font-mono font-bold text-[#f57e20]">
-                        {stage.step}
-                      </span>
-                      <span className="text-[9px] font-mono text-white/50">
-                        {stage.elevation}
-                      </span>
-                    </div>
-                    <div className="text-xs font-bold font-['Space_Grotesk',sans-serif] text-white truncate leading-tight">
-                      {stage.title}
-                    </div>
-                    <div className="text-[10px] text-white/70 font-['Inter',sans-serif] truncate leading-tight">
-                      {stage.tagline}
-                    </div>
+                    <h3
+                      className="font-heading font-black text-lg tracking-tight uppercase mb-1"
+                      style={{ color: step.color }}
+                    >
+                      {step.title}
+                    </h3>
+                    <p className="font-body text-[#64748B] text-xs leading-relaxed">
+                      {step.desc}
+                    </p>
                   </div>
                 </div>
-
-              </div>
+              </motion.div>
             );
           })}
-
         </div>
 
-        {/* ==========================================================
-            COMPLETE 6-STAGE ROADMAP (ALL BLOCKS IN CLEAN GRID)
-            ========================================================== */}
-        <div className="mt-16 sm:mt-20">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#f57e20] mb-1">
-                DETAILED ROADMAP
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold font-['Space_Grotesk',sans-serif] text-white">
-                All 6 Milestones at a Glance
-              </h3>
-            </div>
-            <div className="hidden sm:block text-xs text-white/60 font-mono">
-              Basecamp ➔ Digital Summit
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {journeyStages.map((stage, idx) => {
-              const StageIcon = stage.icon;
-              const isSelected = activeStep === idx;
-
-              return (
+        {/* ======================================================== */}
+        {/* MOBILE & TABLET: RESPONSIVE VERTICAL CONNECTED TIMELINE  */}
+        {/* ======================================================== */}
+        <div className="lg:hidden relative flex flex-col gap-8 pl-4 sm:pl-6 before:content-[''] before:absolute before:left-[38px] sm:before:left-[46px] before:top-6 before:bottom-6 before:w-[2px] before:bg-slate-200">
+          {processSteps.map((step, idx) => {
+            const Icon = step.icon;
+            return (
+              <motion.div
+                key={step.id}
+                initial={{ opacity: 0, x: -25 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: idx * 0.1 }}
+                className="relative flex items-start gap-5 sm:gap-6"
+              >
+                {/* Circle Node */}
                 <div
-                  key={`card-grid-${stage.step}`}
-                  onClick={() => {
-                    setActiveStep(idx);
-                    setIsPlaying(false);
-                  }}
-                  className={`group relative rounded-2xl p-5 sm:p-6 transition-all duration-300 cursor-pointer ${
-                    isSelected
-                      ? 'border-2 border-[#f57e20] bg-[#07192F] shadow-[0_12px_40px_rgba(249,185,32,0.25)]'
-                      : 'border border-white/10 bg-[#07192F]/60 hover:bg-[#07192F]/90 hover:border-white/20 shadow-md'
-                  }`}
-                  style={{
-                    backdropFilter: 'blur(16px)',
-                    WebkitBackdropFilter: 'blur(16px)',
-                  }}
+                  className="relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white shadow-[0_8px_24px_rgba(6,24,47,0.1)] border-4 flex flex-col items-center justify-center shrink-0"
+                  style={{ borderColor: step.color }}
                 >
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#f57e20] group-hover:bg-[#f57e20] group-hover:text-[#040C1A] transition-colors">
-                      <StageIcon className="w-5 h-5" />
-                    </div>
-                    <div className="text-right">
-                      <span className="text-xs font-mono font-bold text-[#f57e20]">
-                        {stage.step}
-                      </span>
-                      <div className="text-[10px] text-white/50 font-mono">
-                        {stage.elevation}
-                      </div>
-                    </div>
-                  </div>
-
-                  <h4 className="text-lg font-bold font-['Space_Grotesk',sans-serif] text-white mb-1">
-                    {stage.title}
-                  </h4>
-                  <div className="text-xs text-[#f57e20] font-medium mb-3">
-                    {stage.tagline}
-                  </div>
-
-                  <p className="text-xs text-white/70 font-['Inter',sans-serif] leading-relaxed mb-4">
-                    {stage.shortDesc}
-                  </p>
-
-                  <ul className="space-y-1 pt-3 border-t border-white/10">
-                    {stage.points.map((pt, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start text-[11px] text-white/80 font-['Inter',sans-serif] leading-tight"
-                      >
-                        <span className="text-[#f57e20] text-[8px] mr-1.5 mt-0.5 select-none">
-                          ◆
-                        </span>
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <span
+                    className="text-base sm:text-lg font-heading font-black leading-none"
+                    style={{ color: step.color }}
+                  >
+                    {step.id}
+                  </span>
+                  <Icon className="w-3.5 h-3.5 mt-0.5" style={{ color: step.color }} />
                 </div>
-              );
-            })}
-          </div>
-        </div>
 
+                {/* Card Content */}
+                <div className="flex-1 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-[0_6px_20px_rgba(6,24,47,0.05)]">
+                  <span
+                    className="text-[10px] font-mono font-bold uppercase tracking-widest block mb-1"
+                    style={{ color: step.color }}
+                  >
+                    {step.subtitle}
+                  </span>
+                  <h3 className="font-heading font-black text-lg text-[#06182F] mb-1.5">
+                    {step.title}
+                  </h3>
+                  <p className="font-body text-[#64748B] text-xs sm:text-sm leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -130,14 +130,14 @@ export default function ServiceCapabilities({ service }) {
       <div className="max-w-[88rem] w-full mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
         <div ref={headerRef} className="max-w-3xl mb-12 sm:mb-16 lg:mb-20">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-orange-200/80 text-xs font-mono uppercase tracking-widest text-[#FF7900] font-bold mb-3 sm:mb-4 shadow-sm backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-[#FF7900] animate-pulse" />
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-blue-200/80 text-xs font-mono uppercase tracking-widest text-[#0066FF] font-bold mb-3 sm:mb-4 shadow-sm backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-pulse" />
             <span>WHAT WE DO</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-[#0A1C30] leading-tight">
             EVERYTHING YOU NEED <br className="hidden sm:inline" />
-            <span className="text-[#FF7900]">TO GROW DIGITALLY.</span>
+            <span className="text-[#0066FF]">TO GROW DIGITALLY.</span>
           </h2>
         </div>
 
@@ -162,7 +162,7 @@ export default function ServiceCapabilities({ service }) {
                 >
                   {/* Active Orange Left Indicator Bar */}
                   <div
-                    className={`absolute left-0 top-2 bottom-2 w-1.5 bg-[#FF7900] transition-all duration-300 rounded-r ${
+                    className={`absolute left-0 top-2 bottom-2 w-1.5 bg-[#0066FF] transition-all duration-300 rounded-r ${
                       isActive ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0'
                     }`}
                   />
@@ -173,7 +173,7 @@ export default function ServiceCapabilities({ service }) {
                       <span
                         className={`text-lg sm:text-2xl font-mono font-bold transition-all duration-300 ${
                           isActive
-                            ? 'text-[#FF7900] translate-x-0.5 sm:translate-x-1'
+                            ? 'text-[#0066FF] translate-x-0.5 sm:translate-x-1'
                             : 'text-slate-400 group-hover:text-slate-600'
                         }`}
                       >
@@ -194,7 +194,7 @@ export default function ServiceCapabilities({ service }) {
                     <div
                       className={`w-9 sm:w-10 h-9 sm:h-10 rounded-full flex items-center justify-center transition-all duration-300 shrink-0 ${
                         isActive
-                          ? 'bg-[#FF7900] text-white rotate-45 shadow-[0_4px_16px_rgba(255,121,0,0.4)]'
+                          ? 'bg-[#0066FF] text-white rotate-45 shadow-[0_4px_16px_rgba(0,102,255,0.4)]'
                           : 'bg-slate-100 text-slate-400 group-hover:text-[#0A1C30] group-hover:bg-slate-200/80'
                       }`}
                     >
@@ -230,9 +230,9 @@ export default function ServiceCapabilities({ service }) {
                           {cap.details.map((detail) => (
                             <span
                               key={detail}
-                              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-orange-50/90 text-[11px] sm:text-xs font-mono font-semibold text-[#0A1C30] border border-orange-200/70 shadow-2xs"
+                              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-blue-50/90 text-[11px] sm:text-xs font-mono font-semibold text-[#0A1C30] border border-blue-200/70 shadow-2xs"
                             >
-                              <CheckCircle2 className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#FF7900]" />
+                              <CheckCircle2 className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#0066FF]" />
                               <span>{detail}</span>
                             </span>
                           ))}
@@ -262,7 +262,7 @@ export default function ServiceCapabilities({ service }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#041525] via-[#041525]/30 to-transparent" />
 
                 <div className="absolute top-4 left-4">
-                  <span className="px-3 py-1 rounded-full bg-[#041525]/85 backdrop-blur-md text-[11px] font-mono text-[#FF7900] border border-[#FF7900]/40 font-bold uppercase shadow-sm">
+                  <span className="px-3 py-1 rounded-full bg-[#041525]/85 backdrop-blur-md text-[11px] font-mono text-[#0066FF] border border-[#0066FF]/40 font-bold uppercase shadow-sm">
                     CAPABILITY {activeCap.number || '01'} // ACTIVE
                   </span>
                 </div>

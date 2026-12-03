@@ -67,9 +67,9 @@ export default function ServiceCTA({ service }) {
         {/* Thin Animated Rotating Orbit */}
         <div
           ref={orbitRef}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[850px] h-[600px] sm:h-[850px] rounded-full border border-[#FF7900]/20 border-dashed will-change-transform"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[850px] h-[600px] sm:h-[850px] rounded-full border border-[#0066FF]/20 border-dashed will-change-transform"
         >
-          <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#FF7900] shadow-[0_0_20px_#FF7900]" />
+          <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#0066FF] shadow-[0_0_20px_#0066FF]" />
           <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-3 h-3 rounded-full bg-[#3B82F6] shadow-[0_0_15px_#3B82F6]" />
         </div>
       </div>
@@ -92,7 +92,7 @@ export default function ServiceCTA({ service }) {
               ref={(el) => (tagsRef.current[idx] = el)}
               className={`absolute ${positions[idx % positions.length]} px-4 py-2 rounded-full bg-white/85 border border-slate-200/90 backdrop-blur-md text-xs font-mono font-bold text-[#0A1C30] uppercase tracking-widest shadow-[0_8px_24px_rgba(10,28,48,0.06)] will-change-transform`}
             >
-              <span className="text-[#FF7900] mr-1.5">//</span>
+              <span className="text-[#0066FF] mr-1.5">//</span>
               <span>{tag}</span>
             </div>
           );
@@ -102,15 +102,15 @@ export default function ServiceCTA({ service }) {
       {/* Content Container */}
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
         {/* Eyebrow */}
-        <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/90 border border-orange-200/80 text-xs font-mono font-bold uppercase tracking-widest text-[#FF7900] shadow-sm mb-5 sm:mb-8 backdrop-blur-md">
-          <span className="w-2 h-2 rounded-full bg-[#FF7900] animate-ping" />
+        <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/90 border border-blue-200/80 text-xs font-mono font-bold uppercase tracking-widest text-[#0066FF] shadow-sm mb-5 sm:mb-8 backdrop-blur-md">
+          <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-ping" />
           <span>START A CONVERSATION</span>
         </div>
 
         {/* Main Heading */}
         <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-black tracking-tight text-[#0A1C30] leading-[1.14] sm:leading-[1.12] mb-4 sm:mb-8">
           READY TO BUILD <br className="hidden sm:inline" />
-          <span className="text-[#FF7900]">SOMETHING EXCEPTIONAL?</span>
+          <span className="text-[#0066FF]">SOMETHING EXCEPTIONAL?</span>
         </h2>
 
         {/* Supporting Text */}
@@ -122,7 +122,7 @@ export default function ServiceCTA({ service }) {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-6 w-full sm:w-auto">
           <Link
             href="/services#contact"
-            className="inline-flex items-center justify-center gap-3 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#FF7900] hover:bg-[#e66c00] text-white font-bold text-sm tracking-wider uppercase transition-all duration-300 shadow-[0_12px_32px_rgba(255,121,0,0.35)] hover:shadow-[0_16px_40px_rgba(255,121,0,0.5)] hover:-translate-y-0.5 group cursor-pointer text-center w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-3 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-sm tracking-wider uppercase transition-all duration-300 shadow-[0_12px_32px_rgba(0,102,255,0.35)] hover:shadow-[0_16px_40px_rgba(0,102,255,0.5)] hover:-translate-y-0.5 group cursor-pointer text-center w-full sm:w-auto"
           >
             <span>START YOUR PROJECT</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -132,7 +132,7 @@ export default function ServiceCTA({ service }) {
             href="/contact"
             className="inline-flex items-center justify-center gap-2.5 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-white/90 hover:bg-white text-[#0A1C30] border border-slate-200/90 hover:border-slate-300 font-bold text-sm tracking-wider uppercase transition-all duration-300 shadow-sm hover:shadow hover:-translate-y-0.5 backdrop-blur-md cursor-pointer text-center w-full sm:w-auto"
           >
-            <MessageSquare className="w-4 h-4 text-[#FF7900]" />
+            <MessageSquare className="w-4 h-4 text-[#0066FF]" />
             <span>TALK TO AN EXPERT</span>
           </Link>
         </div>

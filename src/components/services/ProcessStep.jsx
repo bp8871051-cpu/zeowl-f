@@ -22,8 +22,8 @@ export default function ProcessStep({
       <span
         className={`step-number text-[13px] sm:text-[14px] font-bold mb-2 tracking-widest transition-colors duration-300 ${
           isActive
-            ? 'text-[#FF7A18]'
-            : 'text-white/70 group-hover:text-[#FF7A18]'
+            ? 'text-[#0066FF]'
+            : 'text-white/70 group-hover:text-[#0066FF]'
         }`}
         style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
       >
@@ -34,16 +34,16 @@ export default function ProcessStep({
       <div
         className={`step-circle relative w-[60px] h-[60px] sm:w-[64px] sm:h-[64px] rounded-full flex items-center justify-center transition-colors duration-300 z-10 ${
           isActive
-            ? 'border-2 border-[#FF7A18] bg-[#102035] shadow-[0_0_18px_rgba(255,122,24,0.45)]'
-            : 'border border-[rgba(255,122,24,0.45)] bg-[#071629] group-hover:border-[#FF7A18] group-hover:bg-[#0c1f38]'
+            ? 'border-2 border-[#0066FF] bg-[#102035] shadow-[0_0_18px_rgba(255,122,24,0.45)]'
+            : 'border border-[rgba(255,122,24,0.45)] bg-[#071629] group-hover:border-[#0066FF] group-hover:bg-[#0c1f38]'
         }`}
       >
         {/* Icon Component (Static size, no scaling) */}
         <IconComponent
           className={`w-6 h-6 sm:w-7 sm:h-7 transition-colors duration-300 ${
             isActive
-              ? 'text-[#FF7A18]'
-              : 'text-white/90 group-hover:text-[#FF7A18]'
+              ? 'text-[#0066FF]'
+              : 'text-white/90 group-hover:text-[#0066FF]'
           }`}
           strokeWidth={1.85}
         />

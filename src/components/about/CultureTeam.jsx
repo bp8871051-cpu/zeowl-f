@@ -110,11 +110,11 @@ export default function CultureTeam() {
           className="text-center max-w-3xl mx-auto mb-16 flex flex-col items-center"
         >
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-6 h-[2px] bg-[#F58220] rounded-full" />
-            <span className="text-[#F58220] uppercase tracking-[0.2em] text-xs font-bold">
-              THE ZEOWL TEAM
+            <div className="w-6 h-[2px] bg-[#0066FF] rounded-full" />
+            <span className="text-[#0066FF] uppercase tracking-[0.2em] text-xs font-bold">
+              THE RYVIOM TEAM
             </span>
-            <div className="w-6 h-[2px] bg-[#F58220] rounded-full" />
+            <div className="w-6 h-[2px] bg-[#0066FF] rounded-full" />
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-black text-[#071A33] tracking-tight leading-[1.15] mb-4">
@@ -153,7 +153,7 @@ export default function CultureTeam() {
                 {/* Content Overlay */}
                 <div className="absolute inset-0 p-6 sm:p-7 flex flex-col justify-end text-left">
                   {/* Icon Badge */}
-                  <div className="w-10 h-10 rounded-xl bg-[#F58220]/20 border border-[#F58220]/30 backdrop-blur-md flex items-center justify-center text-[#F58220] mb-3 transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#F58220] group-hover:text-white">
+                  <div className="w-10 h-10 rounded-xl bg-[#0066FF]/20 border border-[#0066FF]/30 backdrop-blur-md flex items-center justify-center text-[#0066FF] mb-3 transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#0066FF] group-hover:text-white">
                     <IconComp className="w-5 h-5" />
                   </div>
 
@@ -161,7 +161,7 @@ export default function CultureTeam() {
                     {pillar.role}
                   </h3>
 
-                  <p className="text-[#F58220] text-xs font-semibold uppercase tracking-wider mb-2">
+                  <p className="text-[#0066FF] text-xs font-semibold uppercase tracking-wider mb-2">
                     {pillar.subtitle}
                   </p>
 

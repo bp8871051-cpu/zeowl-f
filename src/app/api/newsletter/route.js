@@ -28,7 +28,7 @@ export async function POST(request) {
       {
         success: true,
         status: 'success',
-        message: 'Thank you for subscribing to Zeowl Infotech newsletter!',
+        message: 'Thank you for subscribing to Ryviom IT Solutions newsletter!',
         fallback: true,
       },
       { status: 200 }

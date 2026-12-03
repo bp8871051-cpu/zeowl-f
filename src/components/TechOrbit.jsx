@@ -1,4 +1,6 @@
+'use client';
 import React from 'react';
+import { motion } from 'framer-motion';
 
 // Using Iconify API for full-color brand logos
 const innerTech = [
@@ -23,13 +25,13 @@ const outerTech = [
 ];
 
 const OrbitRing = ({ items, radiusClass, duration, reverse }) => {
-  // Using inline styles for reliable animation playback
-  const spinStyle = { animation: `${reverse ? 'reverse-spin' : 'orbit-spin'} ${duration}s linear infinite` };
-  const counterSpinStyle = { animation: `${reverse ? 'orbit-spin' : 'reverse-spin'} ${duration}s linear infinite` };
-
   return (
     <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-brand-navy/20 ${radiusClass}`}>
-      <div className="w-full h-full relative" style={spinStyle}>
+      <motion.div
+        className="w-full h-full relative"
+        animate={{ rotate: reverse ? -360 : 360 }}
+        transition={{ duration, repeat: Infinity, ease: 'linear' }}
+      >
         {items.map((tech, i) => {
           const angle = (i / items.length) * 360;
           // Math to position items perfectly on the circle border
@@ -43,16 +45,17 @@ const OrbitRing = ({ items, radiusClass, duration, reverse }) => {
               style={{ top, left, transform: 'translate(-50%, -50%)' }}
               title={tech.name}
             >
-              <div 
+              <motion.div 
                 className="w-full h-full bg-white rounded-full shadow-lg flex items-center justify-center p-1.5 sm:p-2.5 md:p-3 border border-neutral-100"
-                style={counterSpinStyle}
+                animate={{ rotate: reverse ? 360 : -360 }}
+                transition={{ duration, repeat: Infinity, ease: 'linear' }}
               >
                 <img src={tech.icon} alt={tech.name} className="w-full h-full object-contain" />
-              </div>
+              </motion.div>
             </div>
           );
         })}
-      </div>
+      </motion.div>
     </div>
   );
 };
@@ -62,8 +65,8 @@ export default function TechOrbit() {
     <div className="relative w-[270px] h-[270px] sm:w-[400px] sm:h-[400px] md:w-[500px] md:h-[500px] lg:w-[560px] lg:h-[560px] max-w-full mx-auto flex items-center justify-center pointer-events-none mt-6 sm:mt-12 lg:mt-16">
       
       {/* Center Logo */}
-      <div className="absolute z-10 w-16 h-16 sm:w-24 sm:h-24 md:w-32 md:h-32 bg-white rounded-full shadow-[0_10px_50px_rgba(6,24,47,0.15)] flex items-center justify-center border border-neutral-100">
-        <img src="/logo/favicon.png" alt="Zeowl Core" className="w-full h-full object-contain scale-[1.3] sm:scale-[1.5] md:scale-[1.8]" />
+      <div className="absolute z-10 w-16 h-16 sm:w-24 sm:h-24 md:w-32 md:h-32 bg-white rounded-full shadow-[0_10px_50px_rgba(0,102,255,0.15)] flex items-center justify-center p-3 sm:p-4 md:p-5 border border-neutral-100 overflow-hidden">
+        <img src="/logo/favicon.png" alt="Ryviom Core" className="w-full h-full object-contain" />
       </div>
 
       {/* Rings */}

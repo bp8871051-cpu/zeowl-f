@@ -11,7 +11,7 @@ const mockTestimonials = [
     avatar: '/testimonials/avatar-jay.jpg',
     rating: 5,
     content:
-      'Zeowl Infotech delivered our website with excellent quality and on time. Their team is professional, responsive and truly understands business needs.',
+      'Ryviom IT Solutions delivered our website with excellent quality and on time. Their team is professional, responsive and truly understands business needs.',
   },
   {
     id: 2,
@@ -20,7 +20,7 @@ const mockTestimonials = [
     avatar: '/testimonials/avatar-priya.jpg',
     rating: 5,
     content:
-      'Working with Zeowl was a great experience. They built a powerful and user-friendly solution for our business. Highly recommended!',
+      'Working with Ryviom was a great experience. They built a powerful and user-friendly solution for our business. Highly recommended!',
     featured: true,
   },
   {
@@ -30,7 +30,7 @@ const mockTestimonials = [
     avatar: '/testimonials/avatar-karan.jpg',
     rating: 5,
     content:
-      'Excellent communication, creative design and technical expertise. Zeowl Infotech is a reliable partner for any digital project.',
+      'Excellent communication, creative design and technical expertise. Ryviom IT Solutions is a reliable partner for any digital project.',
   },
   {
     id: 4,
@@ -48,7 +48,7 @@ const mockTestimonials = [
     avatar: '/testimonials/avatar-priya.jpg',
     rating: 5,
     content:
-      'Zeowl transformed our outdated mobile app into an intuitive, high-speed modern digital experience. Our user retention has increased by over 40%.',
+      'Ryviom transformed our outdated mobile app into an intuitive, high-speed modern digital experience. Our user retention has increased by over 40%.',
   },
 ];
 
@@ -81,22 +81,22 @@ export default function TestimonialsGrid() {
           <div className="max-w-2xl text-left">
             {/* Eyebrow */}
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-8 h-[2px] bg-[#FF7900]" />
-              <span className="text-[#FF7900] font-bold text-xs sm:text-sm uppercase tracking-[0.25em]">
+              <span className="w-8 h-[2px] bg-[#0066FF]" />
+              <span className="text-[#0066FF] font-bold text-xs sm:text-sm uppercase tracking-[0.25em]">
                 CLIENT FEEDBACK
               </span>
-              <span className="w-8 h-[2px] bg-[#FF7900]" />
+              <span className="w-8 h-[2px] bg-[#0066FF]" />
             </div>
 
             {/* Main Heading */}
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0A1C30] tracking-tight leading-[1.15] mb-4">
-              What Our <span className="text-[#FF7900]">Clients</span> Say
+              What Our <span className="text-[#0066FF]">Clients</span> Say
             </h2>
 
             {/* Subtitle */}
             <p className="font-body text-[#475569] text-base sm:text-lg leading-relaxed font-normal">
               We&apos;re proud to have worked with amazing businesses and individuals.
-              Here&apos;s what they have to say about their experience with Zeowl Infotech.
+              Here&apos;s what they have to say about their experience with Ryviom IT Solutions.
             </p>
           </div>
 
@@ -105,7 +105,7 @@ export default function TestimonialsGrid() {
             <button
               onClick={handlePrev}
               type="button"
-              className="w-12 h-12 rounded-full border border-slate-300 bg-white text-[#0A1C30] flex items-center justify-center hover:border-[#FF7900] hover:text-[#FF7900] hover:bg-orange-50/50 transition-all duration-300 shadow-xs cursor-pointer active:scale-95"
+              className="w-12 h-12 rounded-full border border-slate-300 bg-white text-[#0A1C30] flex items-center justify-center hover:border-[#0066FF] hover:text-[#0066FF] hover:bg-blue-50/50 transition-all duration-300 shadow-xs cursor-pointer active:scale-95"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
@@ -113,7 +113,7 @@ export default function TestimonialsGrid() {
             <button
               onClick={handleNext}
               type="button"
-              className="w-12 h-12 rounded-full bg-[#FF7900] text-white flex items-center justify-center hover:bg-[#0A1C30] transition-all duration-300 shadow-[0_6px_20px_rgba(255,121,0,0.35)] cursor-pointer active:scale-95"
+              className="w-12 h-12 rounded-full bg-[#0066FF] text-white flex items-center justify-center hover:bg-[#0A1C30] transition-all duration-300 shadow-[0_6px_20px_rgba(0,102,255,0.35)] cursor-pointer active:scale-95"
               aria-label="Next testimonial"
             >
               <ChevronRight className="w-5 h-5 stroke-[2.5]" />
@@ -131,13 +131,13 @@ export default function TestimonialsGrid() {
               <div
                 key={`${card.id}-${index}`}
                 className={`relative flex flex-col justify-between bg-white rounded-2xl p-7 sm:p-8 transition-all duration-300 group ${isCenter
-                    ? 'shadow-[0_20px_50px_rgba(255,121,0,0.12)] border-2 border-[#FF7900]/30 -translate-y-1'
+                    ? 'shadow-[0_20px_50px_rgba(0,102,255,0.12)] border-2 border-[#0066FF]/30 -translate-y-1'
                     : 'shadow-[0_10px_35px_rgba(10,28,48,0.06)] border border-slate-100 hover:shadow-[0_15px_40px_rgba(10,28,48,0.1)] hover:-translate-y-1'
                   }`}
               >
                 {/* Watermark Quote Mark in Bottom Right */}
                 <div
-                  className="absolute bottom-4 right-6 text-slate-100 group-hover:text-orange-50 text-8xl font-serif font-black select-none pointer-events-none transition-colors duration-300 leading-none"
+                  className="absolute bottom-4 right-6 text-slate-100 group-hover:text-blue-50 text-8xl font-serif font-black select-none pointer-events-none transition-colors duration-300 leading-none"
                   aria-hidden="true"
                 >
                   &rdquo;
@@ -146,14 +146,14 @@ export default function TestimonialsGrid() {
                 <div>
                   {/* Top Quote Icon & 5 Star Rating */}
                   <div className="flex items-start justify-between gap-4 mb-5">
-                    <span className="text-[#FF7900] text-5xl font-serif leading-none select-none">
+                    <span className="text-[#0066FF] text-5xl font-serif leading-none select-none">
                       &ldquo;
                     </span>
                     <div className="flex items-center gap-1 mt-1">
                       {[...Array(card.rating || 5)].map((_, i) => (
                         <Star
                           key={i}
-                          className="w-4 h-4 fill-[#FF7900] text-[#FF7900]"
+                          className="w-4 h-4 fill-[#0066FF] text-[#0066FF]"
                         />
                       ))}
                     </div>

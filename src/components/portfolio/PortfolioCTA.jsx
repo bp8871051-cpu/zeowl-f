@@ -29,15 +29,15 @@ export default function PortfolioCTA() {
 
           <div className="relative z-10 max-w-2xl text-left">
             {/* Pill Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06182f]/50 border border-white/20 text-[#f57e20] text-xs font-bold font-mono tracking-wider uppercase mb-5 backdrop-blur-md shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#f57e20]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06182f]/50 border border-white/20 text-[#0066FF] text-xs font-bold font-mono tracking-wider uppercase mb-5 backdrop-blur-md shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#0066FF]" />
               <span>LET'S BUILD TOGETHER</span>
             </div>
 
             {/* Heading */}
             <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.12] mb-5 drop-shadow-[0_4px_14px_rgba(6,24,47,0.7)]">
               Ready to Turn Your Vision Into{' '}
-              <span className="text-[#f57e20]">Real Impact?</span>
+              <span className="text-[#0066FF]">Real Impact?</span>
             </h2>
 
             {/* Description */}
@@ -50,7 +50,7 @@ export default function PortfolioCTA() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 w-full">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2.5 px-8 py-4 bg-[#f57e20] hover:bg-white text-white hover:text-[#06182f] font-bold text-sm sm:text-base rounded-full shadow-[0_10px_25px_rgba(245,126,32,0.45)] transition-all duration-300 group cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-8 py-4 bg-[#0066FF] hover:bg-white text-white hover:text-[#06182f] font-bold text-sm sm:text-base rounded-full shadow-[0_10px_25px_rgba(0,102,255,0.45)] transition-all duration-300 group cursor-pointer"
               >
                 <span>Start Your Project</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5] group-hover:translate-x-1 transition-transform" />

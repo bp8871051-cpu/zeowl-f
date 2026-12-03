@@ -16,36 +16,36 @@ export async function generateMetadata({ params }) {
 
   if (!post) {
     return {
-      title: 'Article Not Found | Zeowl Infotech',
+      title: 'Article Not Found | Ryviom IT Solutions',
       description: 'The requested blog article could not be found.',
     };
   }
 
   return {
-    title: `${post.title} | Zeowl Infotech Blog`,
+    title: `${post.title} | Ryviom IT Solutions Blog`,
     description: post.excerpt,
     keywords: [
       post.category,
       ...(post.tags || []),
-      'Zeowl Infotech',
+      'Ryviom IT Solutions',
       'Technology Insights',
       'Software Engineering',
       'Digital Transformation',
     ],
     openGraph: {
-      title: `${post.title} | Zeowl Infotech Blog`,
+      title: `${post.title} | Ryviom IT Solutions Blog`,
       description: post.excerpt,
       type: 'article',
-      url: `https://zeowlinfotech.com/blog/${post.slug}`,
-      siteName: 'Zeowl Infotech',
+      url: `https://ryviom.com/blog/${post.slug}`,
+      siteName: 'Ryviom IT Solutions',
       publishedTime: post.date,
-      authors: [post.author?.name || 'Zeowl Tech Team'],
+      authors: [post.author?.name || 'Ryviom Tech Team'],
       images: [
         {
-          url: post.coverImage || '/logo/zeowl-logo.png',
+          url: post.coverImage || '/logo/ryviom-logo.png',
           width: 1200,
           height: 630,
-          alt: `${post.title} - Zeowl Infotech`,
+          alt: `${post.title} - Ryviom IT Solutions`,
         },
       ],
     },

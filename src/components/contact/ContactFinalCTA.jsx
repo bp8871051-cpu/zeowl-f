@@ -66,14 +66,14 @@ export default function ContactFinalCTA() {
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
         <img
           src="/lets-build-bg.png"
-          alt="Zeowl Infotech Summit"
+          alt="Ryviom IT Solutions Summit"
           className="w-full h-full object-cover object-center opacity-20 mix-blend-luminosity"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#06182f] via-[#06182f]/85 to-[#06182f]/95" />
       </div>
 
       {/* Ambient Orange & Navy Radial Glows */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-[#f57e20]/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-[#0066FF]/15 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Grid Pattern Mesh */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
@@ -84,15 +84,15 @@ export default function ContactFinalCTA() {
           className="max-w-3xl mx-auto flex flex-col items-center justify-center"
         >
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-[#f57e20] uppercase tracking-[0.2em] mb-6 backdrop-blur-md font-button shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#f57e20]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-[#0066FF] uppercase tracking-[0.2em] mb-6 backdrop-blur-md font-button shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#0066FF]" />
             <span>HAVE A BIGGER IDEA?</span>
           </div>
 
           {/* Heading */}
           <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12] mb-6">
             Let’s Make It <br className="hidden sm:inline" />
-            <span className="text-[#f57e20]">Happen Together.</span>
+            <span className="text-[#0066FF]">Happen Together.</span>
           </h2>
 
           {/* Description */}
@@ -105,7 +105,7 @@ export default function ContactFinalCTA() {
           <button
             type="button"
             onClick={handleStartProject}
-            className="font-button inline-flex items-center justify-center gap-3 px-9 py-4.5 bg-[#f57e20] hover:bg-white text-white hover:text-[#06182f] font-black text-base rounded-full shadow-[0_0_35px_rgba(245,126,32,0.4)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] transition-all duration-300 group cursor-pointer"
+            className="font-button inline-flex items-center justify-center gap-3 px-9 py-4.5 bg-[#0066FF] hover:bg-white text-white hover:text-[#06182f] font-black text-base rounded-full shadow-[0_0_35px_rgba(0,102,255,0.4)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] transition-all duration-300 group cursor-pointer"
           >
             <span>Start Your Project</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

@@ -89,14 +89,14 @@ export default function TechnologyStackSection() {
       className="relative w-full py-24 lg:py-32 bg-[#F6F7F9] text-[#10243E] overflow-hidden"
     >
       {/* Background ambient accents */}
-      <div className="absolute top-20 right-10 w-96 h-96 rounded-full bg-[#F47B20]/5 blur-[120px] pointer-events-none" />
+      <div className="absolute top-20 right-10 w-96 h-96 rounded-full bg-[#0066FF]/5 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-20 left-10 w-[500px] h-[500px] rounded-full bg-[#071A2F]/5 blur-[150px] pointer-events-none" />
 
       <div className="max-w-[88rem] w-full mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#071A2F]/10 text-xs font-mono-tech uppercase tracking-widest text-[#F47B20] font-semibold mb-4 shadow-sm">
-            <Atom className="w-3.5 h-3.5 text-[#F47B20] animate-spin" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#071A2F]/10 text-xs font-mono-tech uppercase tracking-widest text-[#0066FF] font-semibold mb-4 shadow-sm">
+            <Atom className="w-3.5 h-3.5 text-[#0066FF] animate-spin" />
             <span>MODERN STACK ECOSYSTEM</span>
           </div>
 
@@ -108,20 +108,20 @@ export default function TechnologyStackSection() {
           </p>
         </div>
 
-        {/* Central Visual Node: ZEOWL DIGITAL ENGINEERING */}
+        {/* Central Visual Node: RYVIOM DIGITAL ENGINEERING */}
         <div
           ref={centralHubRef}
           className="relative max-w-2xl mx-auto mb-16 p-8 rounded-3xl bg-[#071A2F] text-white border border-white/10 shadow-[0_20px_60px_rgba(7,26,47,0.25)] flex flex-col items-center justify-center text-center overflow-hidden"
         >
           {/* Subtle Rotating Orbital Glow Rings */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-[380px] h-[380px] rounded-full border border-dashed border-[#F47B20]/30 animate-spin opacity-40 duration-1000" />
+            <div className="w-[380px] h-[380px] rounded-full border border-dashed border-[#0066FF]/30 animate-spin opacity-40 duration-1000" />
             <div className="w-[260px] h-[260px] rounded-full border border-white/10 animate-reverse-spin opacity-30" />
           </div>
 
           <div className="relative z-10">
-            <span className="text-xs uppercase font-mono-tech tracking-[0.3em] text-[#F47B20] font-semibold block mb-2">
-              ZEOWL INFOTECH
+            <span className="text-xs uppercase font-mono-tech tracking-[0.3em] text-[#0066FF] font-semibold block mb-2">
+              RYVIOM IT SOLUTIONS
             </span>
             <h3 className="text-2xl sm:text-3xl font-heading font-black tracking-tight text-white mb-2">
               DIGITAL ENGINEERING
@@ -140,8 +140,8 @@ export default function TechnologyStackSection() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 sm:px-5 py-2 rounded-full text-xs font-mono-tech font-semibold tracking-wider transition-all duration-300 cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#F47B20] text-white shadow-[0_4px_15px_rgba(244,123,32,0.35)]'
-                  : 'bg-white text-[#071A2F]/75 border border-[#071A2F]/10 hover:border-[#F47B20]/50 hover:text-[#071A2F]'
+                  ? 'bg-[#0066FF] text-white shadow-[0_4px_15px_rgba(0,102,255,0.35)]'
+                  : 'bg-white text-[#071A2F]/75 border border-[#071A2F]/10 hover:border-[#0066FF]/50 hover:text-[#071A2F]'
               }`}
             >
               {cat}
@@ -154,7 +154,7 @@ export default function TechnologyStackSection() {
           {filteredCategories.map((catGroup) => (
             <div key={catGroup.category} className="space-y-4">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-mono-tech font-bold uppercase tracking-widest text-[#F47B20]">
+                <span className="text-xs font-mono-tech font-bold uppercase tracking-widest text-[#0066FF]">
                   {catGroup.category}
                 </span>
                 <div className="flex-1 h-[1px] bg-[#071A2F]/10" />
@@ -171,14 +171,14 @@ export default function TechnologyStackSection() {
                       key={tech.name}
                       onMouseEnter={() => setHoveredTech(tech.name)}
                       onMouseLeave={() => setHoveredTech(null)}
-                      className="tech-node-item group relative p-4 rounded-2xl bg-white border border-[#071A2F]/8 hover:border-[#F47B20] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(244,123,32,0.18)] transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5 cursor-pointer overflow-hidden"
+                      className="tech-node-item group relative p-4 rounded-2xl bg-white border border-[#071A2F]/8 hover:border-[#0066FF] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(0,102,255,0.18)] transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5 cursor-pointer overflow-hidden"
                     >
                       {/* Top Row: Tech Name & Badge */}
                       <div className="flex items-start justify-between gap-1 mb-2">
-                        <span className="text-sm font-heading font-bold text-[#071A2F] group-hover:text-[#F47B20] transition-colors">
+                        <span className="text-sm font-heading font-bold text-[#071A2F] group-hover:text-[#0066FF] transition-colors">
                           {tech.name}
                         </span>
-                        <span className="text-[10px] font-mono-tech text-[#10243E]/50 bg-[#F6F7F9] px-1.5 py-0.5 rounded border border-[#071A2F]/5 group-hover:border-[#F47B20]/30 transition-colors">
+                        <span className="text-[10px] font-mono-tech text-[#10243E]/50 bg-[#F6F7F9] px-1.5 py-0.5 rounded border border-[#071A2F]/5 group-hover:border-[#0066FF]/30 transition-colors">
                           {tech.badge}
                         </span>
                       </div>
@@ -189,9 +189,9 @@ export default function TechnologyStackSection() {
                       </p>
 
                       {/* Bottom glowing indicator */}
-                      <div className="mt-3 pt-2 border-t border-[#071A2F]/5 flex items-center justify-between text-[10px] font-mono-tech text-[#10243E]/40 group-hover:text-[#F47B20]">
+                      <div className="mt-3 pt-2 border-t border-[#071A2F]/5 flex items-center justify-between text-[10px] font-mono-tech text-[#10243E]/40 group-hover:text-[#0066FF]">
                         <span>Verified</span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 group-hover:bg-[#F47B20] transition-colors" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 group-hover:bg-[#0066FF] transition-colors" />
                       </div>
                     </div>
                   );

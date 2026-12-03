@@ -10,7 +10,7 @@ if (typeof window !== 'undefined') {
 }
 
 // Bespoke SVGs matching Figma/Design Mockup exactly
-function TargetMissionIcon({ className = 'w-7 h-7 text-[#F57E20]' }) {
+function TargetMissionIcon({ className = 'w-7 h-7 text-[#0066FF]' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="10" />
@@ -22,7 +22,7 @@ function TargetMissionIcon({ className = 'w-7 h-7 text-[#F57E20]' }) {
   );
 }
 
-function VisionEyeIcon({ className = 'w-7 h-7 text-[#F57E20]' }) {
+function VisionEyeIcon({ className = 'w-7 h-7 text-[#0066FF]' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
@@ -32,7 +32,7 @@ function VisionEyeIcon({ className = 'w-7 h-7 text-[#F57E20]' }) {
   );
 }
 
-function CodeBracketIcon({ className = 'w-5 h-5 text-[#F57E20]' }) {
+function CodeBracketIcon({ className = 'w-5 h-5 text-[#0066FF]' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="16 18 22 12 16 6" />
@@ -41,7 +41,7 @@ function CodeBracketIcon({ className = 'w-5 h-5 text-[#F57E20]' }) {
   );
 }
 
-function LayersIcon({ className = 'w-5 h-5 text-[#F57E20]' }) {
+function LayersIcon({ className = 'w-5 h-5 text-[#0066FF]' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -51,7 +51,7 @@ function LayersIcon({ className = 'w-5 h-5 text-[#F57E20]' }) {
   );
 }
 
-function ChartBarIcon({ className = 'w-5 h-5 text-[#F57E20]' }) {
+function ChartBarIcon({ className = 'w-5 h-5 text-[#0066FF]' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <line x1="18" y1="20" x2="18" y2="10" />
@@ -153,7 +153,7 @@ export default function MissionVision() {
       </div>
 
       {/* Ambient warm glows */}
-      <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[450px] h-[350px] bg-[#F57E20]/[0.035] rounded-full blur-[130px] pointer-events-none z-0" />
+      <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[450px] h-[350px] bg-[#0066FF]/[0.035] rounded-full blur-[130px] pointer-events-none z-0" />
       <div className="absolute top-1/2 right-10 -translate-y-1/2 w-[400px] h-[300px] bg-[#06182F]/[0.02] rounded-full blur-[120px] pointer-events-none z-0" />
 
       {/* Main Container Container Box */}
@@ -166,7 +166,7 @@ export default function MissionVision() {
           <div ref={leftColRef} className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
             {/* Tagline pill badge */}
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-8 h-[2.5px] bg-[#F57E20] rounded-full inline-block" />
+              <span className="w-8 h-[2.5px] bg-[#0066FF] rounded-full inline-block" />
               <span className="text-[12px] sm:text-xs font-black uppercase tracking-[0.22em] text-[#06182F]/80">
                 OUR PURPOSE
               </span>
@@ -174,7 +174,7 @@ export default function MissionVision() {
 
             {/* Main Heading */}
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-black text-[#06182F] tracking-tight leading-[1.12] mb-4">
-              Our Mission <span className="text-[#F57E20]">&amp;</span>
+              Our Mission <span className="text-[#0066FF]">&amp;</span>
               <br />
               Vision
             </h2>
@@ -185,11 +185,11 @@ export default function MissionVision() {
             </p>
 
             {/* 3 Pillars / Values with Orange Accent line on left */}
-            <div className="w-full flex items-center justify-center lg:justify-start gap-4 sm:gap-7 border-l-0 lg:border-l-[2.5px] lg:border-[#F57E20] lg:pl-5 py-1">
+            <div className="w-full flex items-center justify-center lg:justify-start gap-4 sm:gap-7 border-l-0 lg:border-l-[2.5px] lg:border-[#0066FF] lg:pl-5 py-1">
               {/* Pillar 1 */}
               <div className="flex flex-col items-center lg:items-start">
-                <div className="w-8 h-8 rounded-lg bg-[#F57E20]/10 flex items-center justify-center mb-1.5 text-[#F57E20]">
-                  <CodeBracketIcon className="w-4 h-4 text-[#F57E20]" />
+                <div className="w-8 h-8 rounded-lg bg-[#0066FF]/10 flex items-center justify-center mb-1.5 text-[#0066FF]">
+                  <CodeBracketIcon className="w-4 h-4 text-[#0066FF]" />
                 </div>
                 <span className="text-xs sm:text-[13px] font-bold text-[#06182F]">Build</span>
                 <span className="text-[10px] sm:text-[11px] text-[#718096] whitespace-nowrap">Digital Solutions</span>
@@ -197,8 +197,8 @@ export default function MissionVision() {
 
               {/* Pillar 2 */}
               <div className="flex flex-col items-center lg:items-start">
-                <div className="w-8 h-8 rounded-lg bg-[#F57E20]/10 flex items-center justify-center mb-1.5 text-[#F57E20]">
-                  <LayersIcon className="w-4 h-4 text-[#F57E20]" />
+                <div className="w-8 h-8 rounded-lg bg-[#0066FF]/10 flex items-center justify-center mb-1.5 text-[#0066FF]">
+                  <LayersIcon className="w-4 h-4 text-[#0066FF]" />
                 </div>
                 <span className="text-xs sm:text-[13px] font-bold text-[#06182F]">Innovate</span>
                 <span className="text-[10px] sm:text-[11px] text-[#718096] whitespace-nowrap">With Technology</span>
@@ -206,8 +206,8 @@ export default function MissionVision() {
 
               {/* Pillar 3 */}
               <div className="flex flex-col items-center lg:items-start">
-                <div className="w-8 h-8 rounded-lg bg-[#F57E20]/10 flex items-center justify-center mb-1.5 text-[#F57E20]">
-                  <ChartBarIcon className="w-4 h-4 text-[#F57E20]" />
+                <div className="w-8 h-8 rounded-lg bg-[#0066FF]/10 flex items-center justify-center mb-1.5 text-[#0066FF]">
+                  <ChartBarIcon className="w-4 h-4 text-[#0066FF]" />
                 </div>
                 <span className="text-xs sm:text-[13px] font-bold text-[#06182F]">Grow</span>
                 <span className="text-[10px] sm:text-[11px] text-[#718096] whitespace-nowrap">Your Business</span>
@@ -229,7 +229,7 @@ export default function MissionVision() {
                     cy="100"
                     r="88"
                     fill="none"
-                    stroke="#F57E20"
+                    stroke="#0066FF"
                     strokeWidth="1.2"
                     strokeDasharray="4 6"
                     opacity="0.45"
@@ -237,13 +237,13 @@ export default function MissionVision() {
                 </svg>
 
                 {/* Satellite Orange Dots orbiting around */}
-                <div className="absolute top-2 right-10 w-2.5 h-2.5 rounded-full bg-[#F57E20] shadow-[0_0_10px_#F57E20]" />
-                <div className="absolute bottom-5 left-10 w-2 h-2 rounded-full bg-[#F57E20] shadow-[0_0_8px_#F57E20]" />
-                <div className="absolute top-1/2 -right-1 w-2.5 h-2.5 rounded-full bg-[#F57E20] shadow-[0_0_10px_#F57E20]" />
+                <div className="absolute top-2 right-10 w-2.5 h-2.5 rounded-full bg-[#0066FF] shadow-[0_0_10px_#0066FF]" />
+                <div className="absolute bottom-5 left-10 w-2 h-2 rounded-full bg-[#0066FF] shadow-[0_0_8px_#0066FF]" />
+                <div className="absolute top-1/2 -right-1 w-2.5 h-2.5 rounded-full bg-[#0066FF] shadow-[0_0_10px_#0066FF]" />
               </div>
 
               {/* 3D Glowing Gradient Ring (Smooth Infinite Gentle Pulse & Slow Rotation) */}
-              <div className="absolute inset-3 sm:inset-4 rounded-full p-[4px] bg-gradient-to-tr from-[#F57E20] via-orange-300 to-transparent shadow-[0_12px_36px_rgba(245,126,32,0.22)] animate-[spin_18s_linear_infinite]">
+              <div className="absolute inset-3 sm:inset-4 rounded-full p-[4px] bg-gradient-to-tr from-[#0066FF] via-blue-300 to-transparent shadow-[0_12px_36px_rgba(0,102,255,0.22)] animate-[spin_18s_linear_infinite]">
                 <div className="w-full h-full rounded-full bg-white flex items-center justify-center shadow-inner p-1">
                   {/* Outer White Raised Bezel */}
                   <div className="w-full h-full rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#F8FAFC] shadow-[0_8px_20px_rgba(0,0,0,0.06)]" />
@@ -253,15 +253,15 @@ export default function MissionVision() {
               {/* Inner Core: Keep Logo Stable/Upright so brand is always perfectly readable */}
               <div className="relative z-10 w-28 h-28 sm:w-34 sm:h-34 rounded-full bg-white flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.06),inset_0_2px_8px_rgba(0,0,0,0.03)] border border-slate-100 p-3 sm:p-4 overflow-hidden group hover:scale-105 transition-transform duration-300">
                 <img
-                  src="/logo/header-logo-clean.png"
-                  alt="Zeowl Header Logo"
-                  className="w-full h-auto max-h-16 sm:max-h-18 object-contain drop-shadow-[0_2px_10px_rgba(245,126,32,0.18)]"
+                  src="/logo/ryviom-logo.png"
+                  alt="Ryviom Header Logo"
+                  className="w-full h-auto max-h-16 sm:max-h-18 object-contain drop-shadow-[0_2px_10px_rgba(0,102,255,0.18)]"
                 />
               </div>
 
               {/* Horizontal Connecting Nodes on Desktop */}
-              <div className="hidden lg:block absolute -right-8 top-1/3 w-8 h-[1px] bg-gradient-to-r from-[#F57E20]/60 to-transparent pointer-events-none" />
-              <div className="hidden lg:block absolute -right-8 bottom-1/3 w-8 h-[1px] bg-gradient-to-r from-[#F57E20]/60 to-transparent pointer-events-none" />
+              <div className="hidden lg:block absolute -right-8 top-1/3 w-8 h-[1px] bg-gradient-to-r from-[#0066FF]/60 to-transparent pointer-events-none" />
+              <div className="hidden lg:block absolute -right-8 bottom-1/3 w-8 h-[1px] bg-gradient-to-r from-[#0066FF]/60 to-transparent pointer-events-none" />
             </div>
           </div>
 
@@ -271,9 +271,9 @@ export default function MissionVision() {
           <div ref={cardsRef} className="lg:col-span-4 flex flex-col gap-5 sm:gap-6 w-full">
             
             {/* --- CARD 1: Our Mission --- */}
-            <div className="relative group bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 sm:pl-8 border border-orange-200/50 shadow-[0_12px_32px_rgba(245,126,32,0.1)] hover:shadow-[0_20px_45px_rgba(245,126,32,0.18)] transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+            <div className="relative group bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 sm:pl-8 border border-blue-200/50 shadow-[0_12px_32px_rgba(0,102,255,0.1)] hover:shadow-[0_20px_45px_rgba(0,102,255,0.18)] transition-all duration-300 hover:-translate-y-1 overflow-hidden">
               {/* Subtle Slanted Accent Edge at right */}
-              <div className="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-[#F57E20] to-orange-400 opacity-90 rounded-r-2xl" />
+              <div className="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-[#0066FF] to-cyan-400 opacity-90 rounded-r-2xl" />
 
               {/* Huge Background Ghost Number "01" */}
               <span className="absolute top-3 right-6 text-5xl sm:text-6xl font-black text-[#06182F]/[0.07] select-none pointer-events-none font-sans">
@@ -282,8 +282,8 @@ export default function MissionVision() {
 
               <div className="relative z-10 flex items-start gap-4">
                 {/* Mission Icon Badge */}
-                <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <TargetMissionIcon className="w-5 h-5 text-[#F57E20]" />
+                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <TargetMissionIcon className="w-5 h-5 text-[#0066FF]" />
                 </div>
 
                 {/* Content */}
@@ -299,9 +299,9 @@ export default function MissionVision() {
             </div>
 
             {/* --- CARD 2: Our Vision --- */}
-            <div className="relative group bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 sm:pl-8 border border-orange-200/50 shadow-[0_12px_32px_rgba(245,126,32,0.1)] hover:shadow-[0_20px_45px_rgba(245,126,32,0.18)] transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+            <div className="relative group bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 sm:pl-8 border border-blue-200/50 shadow-[0_12px_32px_rgba(0,102,255,0.1)] hover:shadow-[0_20px_45px_rgba(0,102,255,0.18)] transition-all duration-300 hover:-translate-y-1 overflow-hidden">
               {/* Subtle Slanted Accent Edge at right */}
-              <div className="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-[#F57E20] to-orange-400 opacity-90 rounded-r-2xl" />
+              <div className="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-[#0066FF] to-cyan-400 opacity-90 rounded-r-2xl" />
 
               {/* Huge Background Ghost Number "02" */}
               <span className="absolute top-3 right-6 text-5xl sm:text-6xl font-black text-[#06182F]/[0.07] select-none pointer-events-none font-sans">
@@ -310,8 +310,8 @@ export default function MissionVision() {
 
               <div className="relative z-10 flex items-start gap-4">
                 {/* Vision Icon Badge */}
-                <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <VisionEyeIcon className="w-5 h-5 text-[#F57E20]" />
+                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <VisionEyeIcon className="w-5 h-5 text-[#0066FF]" />
                 </div>
 
                 {/* Content */}

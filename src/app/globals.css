@@ -3,14 +3,14 @@
 :root {
   --background: #ffffff;
   --foreground: #06182f;
-  --brand-orange: #f57e20;
+  --brand-orange: #0066FF;
   --brand-navy: #06182f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand-orange: var(--brand-orange);
+  --color-[#0066FF]: var(--brand-orange);
   --color-brand-navy: var(--brand-navy);
   --font-sans: var(--font-inter), var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-jetbrains-mono), var(--font-geist-mono), monospace;
@@ -84,10 +84,10 @@
 
   0%,
   15% {
-    border-color: #FF7A18;
+    border-color: #0066FF;
     box-shadow: 0 0 15px rgba(255, 122, 24, 0.4);
     transform: scale(1.15);
-    color: #FF7A18;
+    color: #0066FF;
   }
 
   20%,
@@ -111,7 +111,7 @@
   15% {
     opacity: 1;
     transform: translateX(5px);
-    color: #FF7A18;
+    color: #0066FF;
   }
 
   20%,
@@ -224,8 +224,8 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
   outline: none;
-  border-color: #f57e20 !important;
-  box-shadow: 0 0 0 3px rgba(245, 126, 32, 0.18) !important;
+  border-color: #0066FF !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.18) !important;
 }
 
 /* Button & interactive CTA tactile feedback */
@@ -292,4 +292,47 @@ article,
 .brand-marquee-wrapper:hover .brand-marquee-left,
 .brand-marquee-wrapper:hover .brand-marquee-right {
   animation-play-state: paused !important;
+}
+
+/* Premium Backside-to-Upside 3D Stack Animation */
+@keyframes cardFromBack {
+  0% {
+    opacity: 0.15;
+    transform: translateY(-80px) scale(0.86) rotateX(12deg);
+    filter: blur(4px);
+  }
+  65% {
+    transform: translateY(8px) scale(1.02) rotateX(-2deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes cardFromFront {
+  0% {
+    opacity: 0.2;
+    transform: translateY(80px) scale(0.88) rotateX(-12deg);
+    filter: blur(4px);
+  }
+  65% {
+    transform: translateY(-6px) scale(1.02) rotateX(2deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+    filter: blur(0px);
+  }
+}
+
+.animate-card-from-back {
+  animation: cardFromBack 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-card-from-front {
+  animation: cardFromFront 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

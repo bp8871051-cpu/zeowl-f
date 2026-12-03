@@ -63,12 +63,12 @@ export default function TechnologyExpertise() {
 
       {/* Oversized Owl Watermark */}
       <div className="absolute top-[70%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none z-0 flex items-center justify-center">
-        <img src="/logo/ZEOWL.png" alt="Watermark" className="w-[600px] h-[600px] lg:w-[1000px] lg:h-[1000px] object-contain filter grayscale" />
+        <img src="/logo/ryviom-logo.png" alt="Watermark" className="w-[600px] h-[600px] lg:w-[1000px] lg:h-[1000px] object-contain filter grayscale" />
       </div>
 
       {/* Side Decorative Texts */}
       <div className="hidden lg:flex absolute top-1/3 left-12 flex-col gap-1 z-0 pointer-events-none text-[#071a35]/40 font-bold tracking-[0.3em] text-xs">
-         <div className="w-6 h-[2px] bg-[#FF7A18] mb-4"></div>
+         <div className="w-6 h-[2px] bg-[#0066FF] mb-4"></div>
          <span>BUILD</span>
          <span>AUTOMATE</span>
          <span>GROW</span>
@@ -78,7 +78,7 @@ export default function TechnologyExpertise() {
          <span>TECHNOLOGY</span>
          <span>PEOPLE</span>
          <span>GROWTH</span>
-         <div className="w-6 h-[2px] bg-[#FF7A18] mt-4"></div>
+         <div className="w-6 h-[2px] bg-[#0066FF] mt-4"></div>
       </div>
       
       {/* --- MAIN CONTENT --- */}
@@ -87,12 +87,12 @@ export default function TechnologyExpertise() {
         {/* Header Section */}
         <div className="text-center mb-16 relative w-full flex flex-col items-center">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-[2px] bg-[#FF7A18] hidden md:block"></div>
+            <div className="w-12 h-[2px] bg-[#0066FF] hidden md:block"></div>
             <span className="text-gray-500 font-semibold tracking-widest text-sm uppercase">Technology & Expertise</span>
-            <div className="w-12 h-[2px] bg-[#FF7A18] hidden md:block"></div>
+            <div className="w-12 h-[2px] bg-[#0066FF] hidden md:block"></div>
           </div>
           <h2 className="text-[#071a35] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight mb-4 sm:mb-6">
-            Technology <span className="text-[#FF7A18]">& Expertise</span>
+            Technology <span className="text-[#0066FF]">& Expertise</span>
           </h2>
           <p className="text-gray-500 text-sm md:text-base font-medium">
             Modern technologies. Real-world expertise. <br /> Future-ready solutions.
@@ -143,28 +143,28 @@ export default function TechnologyExpertise() {
                >
                  {/* Orange Bottom Border Highlight */}
                  {item.type !== 'center' && (
-                   <div className="absolute inset-0 bg-[#FF7A18] hexagon-shape transform translate-y-[3px] transition-all duration-300 group-hover:translate-y-[6px] group-hover:drop-shadow-[0_10px_15px_rgba(255,122,24,0.4)]"></div>
+                   <div className="absolute inset-0 bg-[#0066FF] hexagon-shape transform translate-y-[3px] transition-all duration-300 group-hover:translate-y-[6px] group-hover:drop-shadow-[0_10px_15px_rgba(255,122,24,0.4)]"></div>
                  )}
                  
                  {/* Main Hexagon */}
                  <div className={`absolute inset-0 flex flex-col items-center justify-center hexagon-shape transition-colors duration-300
                    ${item.type === 'center' 
                      ? 'bg-[#071a35] text-white hover:bg-[#0c2447]' 
-                     : 'bg-white text-[#071a35] group-hover:bg-orange-50/20'
+                     : 'bg-white text-[#071a35] group-hover:bg-blue-50/20'
                    }
                  `}>
                     
                     {item.type === 'center' ? (
                       <div className="flex flex-col items-center mt-2">
-                        <img src="/logo/ZEOWL.png" alt="Zeowl" className="w-16 h-16 object-contain mb-2 brightness-0 invert" />
+                        <img src="/logo/ryviom-logo.png" alt="Ryviom" className="w-16 h-16 object-contain mb-2 brightness-0 invert" />
                         <span className="font-extrabold text-[10px] tracking-[0.2em] text-center uppercase text-white/90">{item.title}</span>
                       </div>
                     ) : (
                       <div className="flex flex-col items-center p-4 mt-2">
-                        <div className="w-10 h-10 mb-2 text-[#071a35] group-hover:text-[#FF7A18] transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_8px_12px_rgba(255,122,24,0.4)]">
+                        <div className="w-10 h-10 mb-2 text-[#071a35] group-hover:text-[#0066FF] transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_8px_12px_rgba(255,122,24,0.4)]">
                           {iconHtml && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: iconHtml }} />}
                         </div>
-                        <span className="font-extrabold text-[10px] text-center uppercase tracking-wider leading-tight whitespace-pre-line transition-colors duration-300 group-hover:text-[#FF7A18]">{item.title}</span>
+                        <span className="font-extrabold text-[10px] text-center uppercase tracking-wider leading-tight whitespace-pre-line transition-colors duration-300 group-hover:text-[#0066FF]">{item.title}</span>
                       </div>
                     )}
                  </div>
@@ -179,7 +179,7 @@ export default function TechnologyExpertise() {
            {/* Center card displayed prominently at top on mobile */}
            <div className="flex justify-center mb-8">
              <Link href="/services" className="flex flex-col items-center justify-center p-8 rounded-2xl shadow-xl bg-[#071a35] text-white w-full max-w-xs border border-gray-800 hover:scale-102 transition-transform cursor-pointer">
-                <img src="/logo/ZEOWL.png" alt="Zeowl" className="w-24 h-24 object-contain mb-4 brightness-0 invert" />
+                <img src="/logo/ryviom-logo.png" alt="Ryviom" className="w-24 h-24 object-contain mb-4 brightness-0 invert" />
                 <span className="font-black text-sm tracking-widest text-center uppercase text-white/90">OUR<br/>EXPERTISE</span>
              </Link>
            </div>
@@ -188,11 +188,11 @@ export default function TechnologyExpertise() {
              {techItems.filter(item => item.type !== 'center').map(item => {
                const iconHtml = item.icon;
                return (
-                 <Link key={item.id} href={item.href || '/services'} className="flex flex-col items-center justify-center p-6 md:p-8 rounded-2xl shadow-sm border bg-white text-[#071a35] border-gray-100 hover:border-[#FF7A18]/40 hover:shadow-md transition-all duration-300 group cursor-pointer active:scale-95">
-                    <div className="w-10 h-10 mb-4 text-[#071a35] group-hover:text-[#FF7A18] transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_8px_12px_rgba(255,122,24,0.4)]">
+                 <Link key={item.id} href={item.href || '/services'} className="flex flex-col items-center justify-center p-6 md:p-8 rounded-2xl shadow-sm border bg-white text-[#071a35] border-gray-100 hover:border-[#0066FF]/40 hover:shadow-md transition-all duration-300 group cursor-pointer active:scale-95">
+                    <div className="w-10 h-10 mb-4 text-[#071a35] group-hover:text-[#0066FF] transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_8px_12px_rgba(255,122,24,0.4)]">
                       {iconHtml && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: iconHtml }} />}
                     </div>
-                    <span className="font-bold text-[10px] md:text-[11px] text-center uppercase tracking-wider leading-tight whitespace-pre-line group-hover:text-[#FF7A18] transition-colors">{item.title}</span>
+                    <span className="font-bold text-[10px] md:text-[11px] text-center uppercase tracking-wider leading-tight whitespace-pre-line group-hover:text-[#0066FF] transition-colors">{item.title}</span>
                  </Link>
                );
              })}

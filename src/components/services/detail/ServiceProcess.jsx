@@ -102,19 +102,19 @@ export default function ServiceProcess({ service }) {
       <div className="absolute inset-0 bg-gradient-to-b from-[#041525] via-[#041525]/90 to-[#041525] pointer-events-none" />
 
       {/* Ambient Glows */}
-      <div className="absolute top-1/2 left-1/4 w-[500px] h-[500px] rounded-full bg-[#F58220]/10 blur-[180px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/4 w-[500px] h-[500px] rounded-full bg-[#0066FF]/10 blur-[180px] pointer-events-none" />
 
       <div className="max-w-[88rem] w-full mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-16 lg:mb-24">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono-tech uppercase tracking-widest text-[#F58220] font-bold mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#F58220]" />
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono-tech uppercase tracking-widest text-[#0066FF] font-bold mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#0066FF]" />
             <span>OUR PROCESS</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-white leading-tight">
             FROM STRATEGY <br className="hidden sm:inline" />
-            <span className="text-[#F58220]">TO SUCCESS.</span>
+            <span className="text-[#0066FF]">TO SUCCESS.</span>
           </h2>
         </div>
 
@@ -126,7 +126,7 @@ export default function ServiceProcess({ service }) {
           <div className="absolute top-8 left-6 right-6 h-0.5 bg-white/15 z-0">
             <div
               ref={lineProgressRef}
-              className="w-full h-full bg-gradient-to-r from-[#F58220] via-[#ffaa64] to-[#F58220] shadow-[0_0_15px_#F58220] will-change-transform"
+              className="w-full h-full bg-gradient-to-r from-[#0066FF] via-[#00D2FF] to-[#0066FF] shadow-[0_0_15px_#0066FF] will-change-transform"
             />
           </div>
 
@@ -142,14 +142,14 @@ export default function ServiceProcess({ service }) {
                 className="group flex flex-col items-start pr-2"
               >
                 {/* Glowing Node Circle */}
-                <div className="w-16 h-16 rounded-full bg-[#071D35] border-2 border-white/20 group-hover:border-[#F58220] flex items-center justify-center text-sm font-mono-tech font-bold text-white shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(245,130,32,0.5)] mb-6 bg-gradient-to-b from-[#0B2544] to-[#041525]">
-                  <span className="group-hover:text-[#F58220] transition-colors">
+                <div className="w-16 h-16 rounded-full bg-[#071D35] border-2 border-white/20 group-hover:border-[#0066FF] flex items-center justify-center text-sm font-mono-tech font-bold text-white shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(245,130,32,0.5)] mb-6 bg-gradient-to-b from-[#0B2544] to-[#041525]">
+                  <span className="group-hover:text-[#0066FF] transition-colors">
                     {step.step}
                   </span>
                 </div>
 
                 {/* Step Title */}
-                <h3 className="text-base font-heading font-extrabold text-white tracking-tight mb-2 group-hover:text-[#F58220] transition-colors">
+                <h3 className="text-base font-heading font-extrabold text-white tracking-tight mb-2 group-hover:text-[#0066FF] transition-colors">
                   {step.title}
                 </h3>
 
@@ -165,18 +165,18 @@ export default function ServiceProcess({ service }) {
         {/* ========================================================================= */}
         {/* MOBILE & TABLET TIMELINE (Vertical Progress)                             */}
         {/* ========================================================================= */}
-        <div className="block lg:hidden relative pl-6 sm:pl-8 border-l-2 border-[#F58220]/40 space-y-10">
+        <div className="block lg:hidden relative pl-6 sm:pl-8 border-l-2 border-[#0066FF]/40 space-y-10">
           {processSteps.map((step, idx) => (
             <div
               key={step.step}
               className="mobile-process-step relative pl-6"
             >
               {/* Bullet Node on Border */}
-              <div className="absolute -left-[31px] sm:-left-[39px] top-1 w-6 h-6 rounded-full bg-[#041525] border-2 border-[#F58220] flex items-center justify-center">
-                <span className="w-2 h-2 rounded-full bg-[#F58220]" />
+              <div className="absolute -left-[31px] sm:-left-[39px] top-1 w-6 h-6 rounded-full bg-[#041525] border-2 border-[#0066FF] flex items-center justify-center">
+                <span className="w-2 h-2 rounded-full bg-[#0066FF]" />
               </div>
 
-              <span className="text-xs font-mono-tech text-[#F58220] font-bold block mb-1">
+              <span className="text-xs font-mono-tech text-[#0066FF] font-bold block mb-1">
                 PHASE // {step.step}
               </span>
 

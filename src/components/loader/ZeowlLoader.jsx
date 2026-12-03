@@ -8,7 +8,7 @@ import ZeowlWall from './ZeowlWall';
 
 gsap.registerPlugin(useGSAP);
 
-export default function ZeowlLoader({ onComplete }) {
+export default function RyviomLoader({ onComplete }) {
   const containerRef = useRef(null);
   const percentRef = useRef(null);
   const movingSceneRef = useRef(null);
@@ -17,7 +17,7 @@ export default function ZeowlLoader({ onComplete }) {
 
   useEffect(() => {
     try {
-      const seen = sessionStorage.getItem('zeowl_loader_seen');
+      const seen = sessionStorage.getItem('ryviom_loader_seen');
       if (!seen) {
         setIsDone(false);
       }
@@ -37,7 +37,7 @@ export default function ZeowlLoader({ onComplete }) {
           onComplete: () => {
             setIsDone(true);
             try {
-              sessionStorage.setItem('zeowl_loader_seen', 'true');
+              sessionStorage.setItem('ryviom_loader_seen', 'true');
             } catch (e) {}
             if (onComplete) onComplete();
           }

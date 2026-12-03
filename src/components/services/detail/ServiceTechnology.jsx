@@ -54,13 +54,13 @@ export default function ServiceTechnology({ service }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 lg:mb-20 pb-8 border-b border-[#071D35]/10">
           <div>
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#071D35]/5 border border-[#071D35]/10 text-xs font-mono-tech uppercase tracking-widest text-[#071D35] font-semibold mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F58220]" />
+              <span className="w-2 h-2 rounded-full bg-[#0066FF]" />
               <span>TECHNOLOGY</span>
             </div>
 
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-[#071D35]">
               BUILT WITH <br className="hidden sm:inline" />
-              <span className="text-[#F58220]">MODERN TECHNOLOGY.</span>
+              <span className="text-[#0066FF]">MODERN TECHNOLOGY.</span>
             </h2>
           </div>
 
@@ -84,7 +84,7 @@ export default function ServiceTechnology({ service }) {
               <div
                 key={tech.name}
                 ref={(el) => (cardsRef.current[idx] = el)}
-                className={`${colSpan} group relative flex flex-col justify-between p-7 rounded-3xl bg-[#F7F7F4] border border-[#071D35]/8 hover:border-[#F58220]/60 shadow-sm hover:shadow-[0_20px_45px_rgba(245,130,32,0.14)] transition-all duration-400 hover:-translate-y-2 overflow-hidden`}
+                className={`${colSpan} group relative flex flex-col justify-between p-7 rounded-3xl bg-[#F7F7F4] border border-[#071D35]/8 hover:border-[#0066FF]/60 shadow-sm hover:shadow-[0_20px_45px_rgba(245,130,32,0.14)] transition-all duration-400 hover:-translate-y-2 overflow-hidden`}
               >
                 {/* Subtle Orange Glow on Hover */}
                 <div
@@ -98,12 +98,12 @@ export default function ServiceTechnology({ service }) {
                       {tech.category}
                     </span>
 
-                    <span className="text-xs font-mono-tech text-[#F58220] font-bold">
+                    <span className="text-xs font-mono-tech text-[#0066FF] font-bold">
                       {tech.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#071D35] tracking-tight mb-2 group-hover:text-[#F58220] transition-colors duration-300">
+                  <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#071D35] tracking-tight mb-2 group-hover:text-[#0066FF] transition-colors duration-300">
                     {tech.name}
                   </h3>
 

@@ -93,20 +93,20 @@ export default function ServiceProjects({ service }) {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-14 lg:mb-18 pb-6 sm:pb-8 border-b border-slate-200/80">
           <div>
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200/80 text-xs font-mono uppercase tracking-widest text-[#FF7900] font-bold mb-3 sm:mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#FF7900] animate-pulse" />
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-xs font-mono uppercase tracking-widest text-[#0066FF] font-bold mb-3 sm:mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-pulse" />
               <span>PORTFOLIO // SELECTED WORK</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-[#0A1C30]">
               WORK THAT <br className="hidden sm:inline" />
-              <span className="text-[#FF7900]">SPEAKS FOR ITSELF.</span>
+              <span className="text-[#0066FF]">SPEAKS FOR ITSELF.</span>
             </h2>
           </div>
 
           <Link
             href="/portfolio"
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-orange-50 border border-slate-200/90 hover:border-orange-200 text-sm font-bold text-[#FF7900] shadow-sm hover:shadow transition-all duration-300 group cursor-pointer w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-blue-50 border border-slate-200/90 hover:border-blue-200 text-sm font-bold text-[#0066FF] shadow-sm hover:shadow transition-all duration-300 group cursor-pointer w-full sm:w-auto"
           >
             <span>Explore Complete Portfolio</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -134,7 +134,7 @@ export default function ServiceProjects({ service }) {
                 key={proj.title + idx}
                 href="/portfolio"
                 ref={(el) => (cardsRef.current[idx] = el)}
-                className={`${colSpan} group relative rounded-[24px] sm:rounded-[28px] overflow-hidden bg-[#0A1C30] text-white border border-slate-200/80 shadow-[0_20px_50px_rgba(10,28,48,0.08)] hover:shadow-[0_28px_60px_rgba(255,121,0,0.18)] transition-all duration-500 hover:-translate-y-2 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[440px] lg:min-h-[490px] p-5 sm:p-8 lg:p-10`}
+                className={`${colSpan} group relative rounded-[24px] sm:rounded-[28px] overflow-hidden bg-[#0A1C30] text-white border border-slate-200/80 shadow-[0_20px_50px_rgba(10,28,48,0.08)] hover:shadow-[0_28px_60px_rgba(0,102,255,0.18)] transition-all duration-500 hover:-translate-y-2 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[440px] lg:min-h-[490px] p-5 sm:p-8 lg:p-10`}
               >
                 {/* Background Image Container with Zoom on Hover */}
                 <div className="absolute inset-0 z-0 overflow-hidden">
@@ -155,7 +155,7 @@ export default function ServiceProjects({ service }) {
                     {proj.number || `0${idx + 1}`} // {proj.category}
                   </span>
 
-                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white group-hover:bg-[#FF7900] group-hover:border-[#FF7900] group-hover:scale-110 transition-all duration-300 group-hover:rotate-45 shadow-md shrink-0">
+                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white group-hover:bg-[#0066FF] group-hover:border-[#0066FF] group-hover:scale-110 transition-all duration-300 group-hover:rotate-45 shadow-md shrink-0">
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>
@@ -164,14 +164,14 @@ export default function ServiceProjects({ service }) {
                 <div className="relative z-10 pt-10 sm:pt-16">
                   {/* Result / Impact Highlight */}
                   {proj.result && (
-                    <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-[#FF7900]/25 border border-[#FF7900]/45 backdrop-blur-md text-[11px] sm:text-xs font-bold text-[#FF7900] mb-2.5 sm:mb-3 shadow-sm">
+                    <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-[#0066FF]/25 border border-[#0066FF]/45 backdrop-blur-md text-[11px] sm:text-xs font-bold text-[#0066FF] mb-2.5 sm:mb-3 shadow-sm">
                       <Sparkles className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
                       <span>{proj.result}</span>
                     </div>
                   )}
 
                   {/* Project Title */}
-                  <h3 className="text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-heading font-black text-white tracking-tight leading-snug mb-2 sm:mb-3 group-hover:text-[#FF7900] transition-colors">
+                  <h3 className="text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-heading font-black text-white tracking-tight leading-snug mb-2 sm:mb-3 group-hover:text-[#0066FF] transition-colors">
                     {proj.title}
                   </h3>
 
@@ -201,9 +201,9 @@ export default function ServiceProjects({ service }) {
           </p>
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#FF7900] hover:text-[#e66c00] transition-colors shrink-0 group"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#0066FF] hover:text-[#0052CC] transition-colors shrink-0 group"
           >
-            <span>View All Zeowl Case Studies</span>
+            <span>View All Ryviom Case Studies</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>

@@ -52,8 +52,8 @@ export default function Navbar() {
           {/* Left: Logo with proper scale */}
           <Link href="/" className="flex items-center shrink-0 group z-10">
             <img
-              src="/logo/ZEOWL.png"
-              alt="Zeowl Infotech Logo"
+              src="/logo/ryviom-logo.png"
+              alt="Ryviom IT Solutions Logo"
               className="h-10 sm:h-11 md:h-12 lg:h-[48px] xl:h-[50px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
             />
           </Link>
@@ -75,12 +75,12 @@ export default function Navbar() {
                     }
                   }}
                   className={`transition-all duration-300 relative py-1 group tracking-[-0.01em] hover:-translate-y-0.5 ${
-                    isActive ? 'text-[#F47B20]' : 'hover:text-[#F47B20]'
+                    isActive ? 'text-[#0066FF]' : 'hover:text-[#0066FF]'
                   }`}
                 >
                   <span>{link.name}</span>
                   <span
-                    className={`absolute bottom-0 left-0 h-[2.5px] bg-[#F47B20] transition-all duration-300 rounded-full ${
+                    className={`absolute bottom-0 left-0 h-[2.5px] bg-[#0066FF] transition-all duration-300 rounded-full ${
                       isActive ? 'w-full' : 'w-0 group-hover:w-full'
                     }`}
                   />
@@ -174,12 +174,12 @@ export default function Navbar() {
                       }}
                       className={`px-4 py-2.5 text-base font-semibold rounded-xl transition-all flex items-center justify-between ${
                         isActive
-                          ? 'text-[#F47B20] bg-[#F47B20]/10 font-bold'
-                          : 'text-[#071A2F]/85 hover:text-[#F47B20] hover:bg-white/60'
+                          ? 'text-[#0066FF] bg-[#0066FF]/10 font-bold'
+                          : 'text-[#071A2F]/85 hover:text-[#0066FF] hover:bg-white/60'
                       }`}
                     >
                       <span>{link.name}</span>
-                      <span className="text-xs text-[#F47B20] font-bold">→</span>
+                      <span className="text-xs text-[#0066FF] font-bold">→</span>
                     </Link>
                   </motion.div>
                 );

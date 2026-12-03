@@ -39,7 +39,7 @@ export default function BlogCTA() {
     <section className="relative w-full py-16 sm:py-20 lg:py-24 bg-white font-sans text-[#06182f] overflow-hidden">
       <div className="max-w-[1420px] w-[92%] mx-auto relative z-10 flex flex-col gap-10 lg:gap-12">
         {/* ========================================================================= */}
-        {/* 1. TOP ROW: "WHY ZEOWL INSIGHTS" + 3 FEATURE PILLARS                      */}
+        {/* 1. TOP ROW: "WHY RYVIOM INSIGHTS" + 3 FEATURE PILLARS                      */}
         {/* ========================================================================= */}
         <motion.div
           initial={{ opacity: 0, y: 35 }}
@@ -51,15 +51,15 @@ export default function BlogCTA() {
           {/* Left: Heading & Eyebrow */}
           <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left mx-auto lg:mx-0">
             <div className="flex items-center justify-center lg:justify-start gap-2 mb-2 select-none">
-              <span className="text-[#f57e20] text-xs font-mono font-bold tracking-wider uppercase">
-                WHY ZEOWL INSIGHTS
+              <span className="text-[#0066FF] text-xs font-mono font-bold tracking-wider uppercase">
+                WHY RYVIOM INSIGHTS
               </span>
-              <span className="w-8 h-[2px] bg-[#f57e20] rounded-full inline-block" />
+              <span className="w-8 h-[2px] bg-[#0066FF] rounded-full inline-block" />
             </div>
 
             <h3 className="font-heading font-black text-3xl sm:text-4xl text-[#06182f] tracking-tight leading-[1.12] text-center lg:text-left">
               Learn. Build. <br />
-              <span className="text-[#f57e20]">Grow Smarter.</span>
+              <span className="text-[#0066FF]">Grow Smarter.</span>
             </h3>
           </div>
 
@@ -70,9 +70,9 @@ export default function BlogCTA() {
               return (
                 <div
                   key={idx}
-                  className="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#06182f]/[0.06] hover:border-[#f57e20]/40 shadow-xs hover:shadow-md transition-all duration-300 group hover:-translate-y-1"
+                  className="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#06182f]/[0.06] hover:border-[#0066FF]/40 shadow-xs hover:shadow-md transition-all duration-300 group hover:-translate-y-1"
                 >
-                  <div className="w-10 h-10 rounded-full bg-white border border-[#06182f]/[0.08] shadow-xs flex items-center justify-center text-[#f57e20] shrink-0 group-hover:scale-110 group-hover:bg-[#f57e20] group-hover:text-white transition-all duration-300">
+                  <div className="w-10 h-10 rounded-full bg-white border border-[#06182f]/[0.08] shadow-xs flex items-center justify-center text-[#0066FF] shrink-0 group-hover:scale-110 group-hover:bg-[#0066FF] group-hover:text-white transition-all duration-300">
                     <IconComp className="w-5 h-5" />
                   </div>
                   <div>
@@ -144,11 +144,11 @@ export default function BlogCTA() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="w-full sm:w-[260px] md:w-[290px] lg:w-[320px] px-5 py-3.5 rounded-full bg-white text-[#06182f] placeholder-[#94A3B8] text-xs sm:text-sm outline-none shadow-md font-medium border border-transparent focus:border-[#f57e20] transition-colors"
+                    className="w-full sm:w-[260px] md:w-[290px] lg:w-[320px] px-5 py-3.5 rounded-full bg-white text-[#06182f] placeholder-[#94A3B8] text-xs sm:text-sm outline-none shadow-md font-medium border border-transparent focus:border-[#0066FF] transition-colors"
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#f57e20] hover:bg-white text-white hover:text-[#06182f] font-bold text-xs sm:text-sm rounded-full shadow-[0_8px_20px_rgba(245,126,32,0.4)] transition-all duration-300 group cursor-pointer shrink-0 hover:scale-[1.02]"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#0066FF] hover:bg-white text-white hover:text-[#06182f] font-bold text-xs sm:text-sm rounded-full shadow-[0_8px_20px_rgba(0,102,255,0.4)] transition-all duration-300 group cursor-pointer shrink-0 hover:scale-[1.02]"
                   >
                     <span>Subscribe</span>
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.5] group-hover:translate-x-1 transition-transform" />

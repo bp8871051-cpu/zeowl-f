@@ -67,7 +67,7 @@ export default function FeaturedArticle() {
                   whileInView={{ scale: 1, opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.2 }}
-                  className="px-3.5 py-1 rounded-full bg-[#f57e20] text-white text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase shadow-[0_2px_12px_rgba(245,126,32,0.4)]"
+                  className="px-3.5 py-1 rounded-full bg-[#0066FF] text-white text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase shadow-[0_2px_12px_rgba(0,102,255,0.4)]"
                 >
                   FEATURED
                 </motion.span>
@@ -91,11 +91,11 @@ export default function FeaturedArticle() {
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs sm:text-sm text-white/80 font-medium mb-7">
                 {/* Author Avatar + Name */}
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-full bg-[#f57e20] text-white flex items-center justify-center text-xs font-black shadow-xs">
+                  <div className="w-7 h-7 rounded-full bg-[#0066FF] text-white flex items-center justify-center text-xs font-black shadow-xs">
                     Z
                   </div>
                   <span className="font-bold text-white tracking-wide">
-                    By ZEOWL INFOTECH
+                    By RYVIOM IT SOLUTIONS
                   </span>
                 </div>
 
@@ -103,7 +103,7 @@ export default function FeaturedArticle() {
 
                 {/* Date */}
                 <div className="flex items-center gap-1.5 text-white/80">
-                  <Calendar className="w-3.5 h-3.5 text-[#f57e20]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#0066FF]" />
                   <span>Oct 7, 2026</span>
                 </div>
 
@@ -111,7 +111,7 @@ export default function FeaturedArticle() {
 
                 {/* Read Time */}
                 <div className="flex items-center gap-1.5 text-white/80">
-                  <Clock className="w-3.5 h-3.5 text-[#f57e20]" />
+                  <Clock className="w-3.5 h-3.5 text-[#0066FF]" />
                   <span>8 min read</span>
                 </div>
               </div>
@@ -120,7 +120,7 @@ export default function FeaturedArticle() {
               <div className="w-full flex justify-center lg:justify-start">
                 <Link
                   href="/blog/ai-automation-transforming-businesses"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#f57e20] hover:bg-white text-white hover:text-[#06182f] font-bold text-sm sm:text-base rounded-full shadow-[0_10px_25px_rgba(245,126,32,0.4)] transition-all duration-300 group/btn cursor-pointer hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#0066FF] hover:bg-white text-white hover:text-[#06182f] font-bold text-sm sm:text-base rounded-full shadow-[0_10px_25px_rgba(0,102,255,0.4)] transition-all duration-300 group/btn cursor-pointer hover:scale-[1.02]"
                 >
                   <span>Read Article</span>
                   <ArrowRight className="w-4 h-4 stroke-[2.5] group-hover/btn:translate-x-1 transition-transform duration-300" />

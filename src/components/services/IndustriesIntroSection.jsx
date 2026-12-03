@@ -147,14 +147,14 @@ export default function IndustriesIntroSection() {
           {/* LEFT / MAIN TEXT AREA */}
           <div className="max-w-[720px] flex flex-col text-left">
             
-            {/* 1. EYEBROW: Manrope, 12-13px, 700 weight, 0.14em tracking, #f57e20 */}
+            {/* 1. EYEBROW: Manrope, 12-13px, 700 weight, 0.14em tracking, #0066FF */}
             <div
               ref={eyebrowRef}
               className="inline-flex items-center gap-2.5 mb-4 sm:mb-5 select-none"
             >
-              <span className="w-2 h-2 rounded-full bg-[#f57e20]" />
+              <span className="w-2 h-2 rounded-full bg-[#0066FF]" />
               <span
-                className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#f57e20]"
+                className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#0066FF]"
                 style={{ fontFamily: 'var(--font-manrope), sans-serif' }}
               >
                 INDUSTRIES & BUSINESSES WE WORK WITH
@@ -190,7 +190,7 @@ export default function IndustriesIntroSection() {
                 >
                   <span
                     ref={highlightRef}
-                    className="text-[#f57e20] inline-block"
+                    className="text-[#0066FF] inline-block"
                   >
                     All Sectors
                   </span>
@@ -220,7 +220,7 @@ export default function IndustriesIntroSection() {
             className="flex items-center gap-3 self-start lg:self-end lg:pb-3 select-none flex-shrink-0"
           >
             <div
-              className="text-[20px] sm:text-[22px] lg:text-[24px] font-normal text-[#f57e20] leading-[1.15] tracking-wide -rotate-2"
+              className="text-[20px] sm:text-[22px] lg:text-[24px] font-normal text-[#0066FF] leading-[1.15] tracking-wide -rotate-2"
               style={{ fontFamily: 'var(--font-caveat), cursive' }}
             >
               No matter
@@ -233,7 +233,7 @@ export default function IndustriesIntroSection() {
             {/* Small elegant hand-drawn curved SVG arrow */}
             <svg
               viewBox="0 0 54 44"
-              className="w-11 sm:w-12 h-9 text-[#f57e20] rotate-6 pointer-events-none flex-shrink-0"
+              className="w-11 sm:w-12 h-9 text-[#0066FF] rotate-6 pointer-events-none flex-shrink-0"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.8"

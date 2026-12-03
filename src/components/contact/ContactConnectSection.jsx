@@ -26,7 +26,7 @@ const connectCards = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="w-8 h-8 text-[#f57e20]"
+        className="w-8 h-8 text-[#0066FF]"
       >
         <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />
         <circle cx="8" cy="12" r="0.9" fill="currentColor" />
@@ -42,7 +42,7 @@ const connectCards = [
     image: '/connect-card-2.png',
     actionType: 'link',
     target:
-      'mailto:info.zeowlinfotech@gmail.com?subject=Partnership%20Inquiry%20-%20Zeowl%20Infotech',
+      'mailto:info.ryviom@gmail.com?subject=Partnership%20Inquiry%20-%20Ryviom%20Infotech',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -51,7 +51,7 @@ const connectCards = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="w-8 h-8 text-[#f57e20]"
+        className="w-8 h-8 text-[#0066FF]"
       >
         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
         <circle cx="9" cy="7" r="4" />
@@ -67,7 +67,7 @@ const connectCards = [
     image: '/connect-card-3.png',
     actionType: 'link',
     target:
-      'mailto:info.zeowlinfotech@gmail.com?subject=General%20Inquiry%20-%20Zeowl%20Infotech',
+      'mailto:info.ryviom@gmail.com?subject=General%20Inquiry%20-%20Ryviom%20Infotech',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -76,7 +76,7 @@ const connectCards = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="w-8 h-8 text-[#f57e20]"
+        className="w-8 h-8 text-[#0066FF]"
       >
         <rect width="20" height="14" x="2" y="7" rx="3" />
         <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
@@ -166,21 +166,21 @@ export default function ContactConnectSection() {
       className="relative w-full py-16 sm:py-20 lg:py-24 bg-white font-sans overflow-hidden"
     >
       {/* Ambient decorative glow at top-right echoing the hero artwork */}
-      <div className="absolute -top-24 right-0 w-[550px] h-[350px] bg-gradient-to-bl from-[#f57e20]/15 via-purple-500/5 to-transparent rounded-full blur-[100px] pointer-events-none select-none" />
+      <div className="absolute -top-24 right-0 w-[550px] h-[350px] bg-gradient-to-bl from-[#0066FF]/15 via-purple-500/5 to-transparent rounded-full blur-[100px] pointer-events-none select-none" />
 
       <div className="max-w-[1400px] w-[92%] mx-auto relative z-10">
         {/* Section Header: Left-aligned with Eyebrow and accent line */}
         <div ref={headerRef} className="max-w-xl mb-10 sm:mb-14">
           <div className="flex items-center gap-3 mb-3">
-            <span className="text-[#f57e20] text-xs font-bold uppercase tracking-[0.2em] font-button">
+            <span className="text-[#0066FF] text-xs font-bold uppercase tracking-[0.2em] font-button">
               CONNECT WITH US
             </span>
-            <span className="w-10 h-[2px] bg-[#f57e20] rounded-full inline-block" />
+            <span className="w-10 h-[2px] bg-[#0066FF] rounded-full inline-block" />
           </div>
 
           <h2 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-black text-[#0B1528] tracking-tight leading-[1.12]">
             Choose <br />
-            How to <span className="text-[#f57e20]">Connect</span>
+            How to <span className="text-[#0066FF]">Connect</span>
           </h2>
         </div>
 
@@ -193,7 +193,7 @@ export default function ContactConnectSection() {
             <div
               key={card.id}
               onClick={(e) => handleCardClick(card, e)}
-              className="relative p-[1px] rounded-tl-[24px] rounded-bl-[24px] rounded-br-[24px] bg-neutral-800/80 hover:bg-[#f57e20]/80 transition-all duration-300 hover:shadow-[0_22px_55px_rgba(245,126,32,0.22)] hover:-translate-y-2 group cursor-pointer"
+              className="relative p-[1px] rounded-tl-[24px] rounded-bl-[24px] rounded-br-[24px] bg-neutral-800/80 hover:bg-[#0066FF]/80 transition-all duration-300 hover:shadow-[0_22px_55px_rgba(0,102,255,0.22)] hover:-translate-y-2 group cursor-pointer"
               style={{
                 clipPath:
                   'polygon(0 0, calc(100% - 56px) 0, 100% 56px, 100% 100%, 0 100%)',
@@ -224,7 +224,7 @@ export default function ContactConnectSection() {
                   <div>
                     <div className="mb-5 sm:mb-6">{card.icon}</div>
 
-                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-white mb-1.5 tracking-tight group-hover:text-[#f57e20] transition-colors duration-200">
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-white mb-1.5 tracking-tight group-hover:text-[#0066FF] transition-colors duration-200">
                       {card.title}
                     </h3>
                     <p className="font-body text-xs sm:text-sm text-neutral-300/80 leading-relaxed font-normal">
@@ -234,7 +234,7 @@ export default function ContactConnectSection() {
 
                   {/* Bottom: Circular Arrow Button */}
                   <div className="pt-6">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#f57e20] bg-[#0B1528]/80 text-[#f57e20] flex items-center justify-center group-hover:bg-[#f57e20] group-hover:text-[#0B1528] group-hover:shadow-[0_0_20px_rgba(245,126,32,0.45)] transition-all duration-300">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#0066FF] bg-[#0B1528]/80 text-[#0066FF] flex items-center justify-center group-hover:bg-[#0066FF] group-hover:text-[#0B1528] group-hover:shadow-[0_0_20px_rgba(0,102,255,0.45)] transition-all duration-300">
                       <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                     </div>
                   </div>

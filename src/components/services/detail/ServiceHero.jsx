@@ -265,7 +265,7 @@ export default function ServiceHero({ service }) {
                 SERVICES
               </Link>
               <span className="text-slate-300">/</span>
-              <span className="text-[#FF7900] font-bold tracking-wider">
+              <span className="text-[#0066FF] font-bold tracking-wider">
                 {service.title.toUpperCase()}
               </span>
             </div>
@@ -273,11 +273,11 @@ export default function ServiceHero({ service }) {
             {/* Eyebrow */}
             <div
               ref={eyebrowRef}
-              className="flex items-center justify-center lg:justify-start gap-2 text-xs sm:text-[13px] font-bold tracking-[0.2em] text-[#FF7900] uppercase mb-3.5 sm:mb-4 mx-auto lg:mx-0"
+              className="flex items-center justify-center lg:justify-start gap-2 text-xs sm:text-[13px] font-bold tracking-[0.2em] text-[#0066FF] uppercase mb-3.5 sm:mb-4 mx-auto lg:mx-0"
             >
-              <span className="w-4 sm:w-6 h-[2px] bg-[#FF7900] inline-block rounded-full" />
+              <span className="w-4 sm:w-6 h-[2px] bg-[#0066FF] inline-block rounded-full" />
               <span>{service.eyebrow || `${service.title.toUpperCase()} SERVICES`}</span>
-              <span className="w-4 sm:w-6 h-[2px] bg-[#FF7900] inline-block rounded-full" />
+              <span className="w-4 sm:w-6 h-[2px] bg-[#0066FF] inline-block rounded-full" />
             </div>
 
             {/* Headline */}
@@ -288,7 +288,7 @@ export default function ServiceHero({ service }) {
               {service.heroHeadlineClean?.line1 || service.heroHeadline?.line1 || 'Websites Built to'}
               <br className="hidden sm:inline" />{' '}
               {service.heroHeadlineClean?.line2 || service.heroHeadline?.line2 || 'Move Your Business'}{' '}
-              <span className="text-[#FF7900]">
+              <span className="text-[#0066FF]">
                 {service.heroHeadlineClean?.highlightWord ||
                   service.heroHeadline?.highlightWord1 ||
                   'Forward'}
@@ -310,7 +310,7 @@ export default function ServiceHero({ service }) {
             >
               <Link
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#FF7900] hover:bg-[#e66c00] text-white font-bold text-sm tracking-wide shadow-[0_12px_28px_rgba(255,121,0,0.35)] hover:shadow-[0_16px_36px_rgba(255,121,0,0.48)] hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer text-center w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-sm tracking-wide shadow-[0_12px_28px_rgba(0,102,255,0.35)] hover:shadow-[0_16px_36px_rgba(0,102,255,0.48)] hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer text-center w-full sm:w-auto"
               >
                 <span>Discuss Your Project</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -337,15 +337,15 @@ export default function ServiceHero({ service }) {
       >
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center justify-center gap-2 text-xs font-bold tracking-[0.2em] text-[#FF7900] uppercase mb-3">
-            <span className="w-5 h-[2px] bg-[#FF7900] inline-block rounded-full" />
+          <div className="inline-flex items-center justify-center gap-2 text-xs font-bold tracking-[0.2em] text-[#0066FF] uppercase mb-3">
+            <span className="w-5 h-[2px] bg-[#0066FF] inline-block rounded-full" />
             <span>{expertise.eyebrow || '— OUR EXPERTISE —'}</span>
-            <span className="w-5 h-[2px] bg-[#FF7900] inline-block rounded-full" />
+            <span className="w-5 h-[2px] bg-[#0066FF] inline-block rounded-full" />
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-[#0A1C30] tracking-tight mb-4">
             {expertise.title || 'What We'}{' '}
-            <span className="text-[#FF7900]">{expertise.highlightWord || 'Build'}</span>
+            <span className="text-[#0066FF]">{expertise.highlightWord || 'Build'}</span>
           </h2>
 
           <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed">
@@ -360,12 +360,12 @@ export default function ServiceHero({ service }) {
             return (
               <div
                 key={card.number || cIdx}
-                className="expertise-card group relative bg-white rounded-2xl p-7 sm:p-8 border border-slate-100 shadow-[0_10px_30px_rgba(10,28,48,0.04)] hover:shadow-[0_20px_45px_rgba(255,121,0,0.12)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+                className="expertise-card group relative bg-white rounded-2xl p-7 sm:p-8 border border-slate-100 shadow-[0_10px_30px_rgba(10,28,48,0.04)] hover:shadow-[0_20px_45px_rgba(0,102,255,0.12)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Top Row: Icon Badge & 01/02/03 Number */}
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-xl bg-orange-50/80 border border-orange-100 flex items-center justify-center text-[#FF7900] group-hover:bg-[#FF7900] group-hover:text-white transition-all duration-300 group-hover:scale-105 shadow-sm">
+                    <div className="w-12 h-12 rounded-xl bg-blue-50/80 border border-blue-100 flex items-center justify-center text-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white transition-all duration-300 group-hover:scale-105 shadow-sm">
                       <IconComp className="w-6 h-6 transition-colors" />
                     </div>
                     <span className="text-slate-300 font-mono font-bold text-sm tracking-widest">
@@ -374,7 +374,7 @@ export default function ServiceHero({ service }) {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl font-heading font-bold text-[#0A1C30] group-hover:text-[#FF7900] transition-colors mb-2.5">
+                  <h3 className="text-xl font-heading font-bold text-[#0A1C30] group-hover:text-[#0066FF] transition-colors mb-2.5">
                     {card.title}
                   </h3>
 
@@ -388,7 +388,7 @@ export default function ServiceHero({ service }) {
                 <div className="pt-2">
                   <Link
                     href={card.link || '#contact'}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FF7900] hover:text-[#e66c00] transition-colors group-hover:gap-2.5"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0066FF] hover:text-[#0052CC] transition-colors group-hover:gap-2.5"
                   >
                     <span>Learn More</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-300" />

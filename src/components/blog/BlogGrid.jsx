@@ -43,13 +43,13 @@ export default function BlogGrid({
         {/* ========================================================================= */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 pb-8 border-b border-[#06182f]/[0.08]">
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f57e20]/10 border border-[#f57e20]/25 text-[#f57e20] text-xs font-bold font-mono uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/25 text-[#0066FF] text-xs font-bold font-mono uppercase tracking-wider mb-3">
               <Layers className="w-3.5 h-3.5" />
               <span>EXPLORE ARTICLES</span>
             </div>
             <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-[#06182f] tracking-tight">
               Latest Insights &{' '}
-              <span className="text-[#f57e20]">Engineering Articles</span>
+              <span className="text-[#0066FF]">Engineering Articles</span>
             </h2>
             <p className="text-sm font-medium text-[#64748B] max-w-lg mt-3 mx-auto sm:mx-0">
               Showing{' '}
@@ -71,13 +71,13 @@ export default function BlogGrid({
                   onClick={() => setActiveCategory?.(cat)}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 border cursor-pointer select-none ${
                     isActive
-                      ? 'bg-[#f57e20] text-white border-[#f57e20] shadow-[0_6px_20px_rgba(245,126,32,0.35)] scale-[1.02]'
-                      : 'bg-white hover:bg-[#F8FAFC] text-[#06182f] border-[#06182f]/10 hover:border-[#f57e20]/50 shadow-xs'
+                      ? 'bg-[#0066FF] text-white border-[#0066FF] shadow-[0_6px_20px_rgba(0,102,255,0.35)] scale-[1.02]'
+                      : 'bg-white hover:bg-[#F8FAFC] text-[#06182f] border-[#06182f]/10 hover:border-[#0066FF]/50 shadow-xs'
                   }`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isActive ? 'bg-white' : 'bg-[#f57e20]'
+                      isActive ? 'bg-white' : 'bg-[#0066FF]'
                     }`}
                   />
                   <span>{cat}</span>
@@ -104,28 +104,28 @@ export default function BlogGrid({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative bg-white rounded-[24px] border border-[#06182f]/[0.08] hover:border-[#f57e20]/50 shadow-[0_6px_25px_rgba(6,24,47,0.04)] hover:shadow-[0_20px_50px_rgba(6,24,47,0.12)] transition-all duration-500 overflow-hidden flex flex-col justify-between hover:-translate-y-2"
+                  className="group relative bg-white rounded-[24px] border border-[#06182f]/[0.08] hover:border-[#0066FF]/50 shadow-[0_6px_25px_rgba(6,24,47,0.04)] hover:shadow-[0_20px_50px_rgba(6,24,47,0.12)] transition-all duration-500 overflow-hidden flex flex-col justify-between hover:-translate-y-2"
                 >
                   {/* Top Glowing Brand Accent Line */}
-                  <div className="absolute top-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#f57e20] via-[#FFA84A] to-[#f57e20] group-hover:w-full transition-all duration-500 ease-out z-20" />
+                  <div className="absolute top-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#0066FF] via-[#00D2FF] to-[#0066FF] group-hover:w-full transition-all duration-500 ease-out z-20" />
 
                   {/* Card Body */}
                   <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
                     <div>
                       {/* Meta: Category & Read Time */}
                       <div className="flex items-center justify-between gap-3 mb-4">
-                        <span className="px-3 py-1 rounded-full bg-[#f57e20]/10 text-[#f57e20] text-xs font-mono font-bold tracking-wider uppercase">
+                        <span className="px-3 py-1 rounded-full bg-[#0066FF]/10 text-[#0066FF] text-xs font-mono font-bold tracking-wider uppercase">
                           {post.category}
                         </span>
                         <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-mono">
-                          <Clock className="w-3.5 h-3.5 text-[#f57e20]" />
+                          <Clock className="w-3.5 h-3.5 text-[#0066FF]" />
                           <span>{post.readTime}</span>
                         </div>
                       </div>
 
                       {/* Title */}
                       <Link href={`/blog/${post.slug}`} className="block group/title">
-                        <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#06182f] tracking-tight group-hover/title:text-[#f57e20] transition-colors duration-300 mb-3 line-clamp-2">
+                        <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#06182f] tracking-tight group-hover/title:text-[#0066FF] transition-colors duration-300 mb-3 line-clamp-2">
                           {post.title}
                         </h3>
                       </Link>
@@ -153,7 +153,7 @@ export default function BlogGrid({
                       {/* Author & Action Link */}
                       <div className="pt-4 border-t border-[#06182f]/[0.06] flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-full bg-[#f57e20]/10 border border-[#f57e20]/20 flex items-center justify-center text-xs font-bold text-[#f57e20]">
+                          <div className="w-8 h-8 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/20 flex items-center justify-center text-xs font-bold text-[#0066FF]">
                             {post.author.name.charAt(0)}
                           </div>
                           <div>
@@ -168,7 +168,7 @@ export default function BlogGrid({
 
                         <Link
                           href={`/blog/${post.slug}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#f57e20] hover:text-[#06182f] group-hover:translate-x-1 transition-all cursor-pointer select-none"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0066FF] hover:text-[#06182f] group-hover:translate-x-1 transition-all cursor-pointer select-none"
                         >
                           <span>Read</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -196,7 +196,7 @@ export default function BlogGrid({
                 setActiveCategory?.('All Articles');
                 setSearchQuery?.('');
               }}
-              className="px-6 py-2.5 rounded-full bg-[#f57e20] text-white font-bold text-xs hover:bg-[#06182f] transition-all cursor-pointer shadow-xs"
+              className="px-6 py-2.5 rounded-full bg-[#0066FF] text-white font-bold text-xs hover:bg-[#06182f] transition-all cursor-pointer shadow-xs"
             >
               Reset Filters
             </button>

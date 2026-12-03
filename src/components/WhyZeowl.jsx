@@ -1,137 +1,220 @@
 'use client';
-import React, { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
+import React from 'react';
+import { motion } from 'framer-motion';
+import { 
+  Code2, 
+  Bot, 
+  Layers, 
+  Rocket, 
+  Sparkles,
+  ArrowRight,
+  TrendingUp,
+  ShieldCheck
+} from 'lucide-react';
 
 const capabilities = [
-  { id: '01', title: 'Web Development' },
-  { id: '02', title: 'AI & Automation' },
-  { id: '03', title: 'UI/UX Design' },
-  { id: '04', title: 'Digital Solutions' },
+  { 
+    id: '01', 
+    title: 'Web Engineering', 
+    desc: 'High-velocity Next.js, scalable cloud APIs & distributed microservices.',
+    icon: Code2,
+    gradient: 'from-[#0066FF] to-[#00D2FF]',
+    accent: '#0066FF',
+    badge: '99.9% Uptime'
+  },
+  { 
+    id: '02', 
+    title: 'AI & Automation', 
+    desc: 'Autonomous multi-agent workflows, LLM pipelines & smart data intelligence.',
+    icon: Bot,
+    gradient: 'from-[#7928CA] to-[#0066FF]',
+    accent: '#7928CA',
+    badge: 'AI Workflows'
+  },
+  { 
+    id: '03', 
+    title: 'Experience Design', 
+    desc: 'Human-centered UI/UX systems, clickable prototypes & WCAG accessibility.',
+    icon: Layers,
+    gradient: 'from-[#00D2FF] to-[#0066FF]',
+    accent: '#00D2FF',
+    badge: 'Design Systems'
+  },
+  { 
+    id: '04', 
+    title: 'Scale & Performance', 
+    desc: 'Sub-second response latencies, cloud telemetry & enterprise infrastructure.',
+    icon: Rocket,
+    gradient: 'from-[#0066FF] to-[#7928CA]',
+    accent: '#0066FF',
+    badge: 'Sub-50ms Latency'
+  },
 ];
 
-export default function WhyZeowl() {
-  const sectionRef = useRef(null);
-
-  useGSAP(
-    () => {
-      const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
-      if (prefersReducedMotion) return;
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      });
-
-      // 1. Eyebrow reveal
-      tl.fromTo(
-        '[data-why-eyebrow]',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
-      )
-        // 2. Heading reveal
-        .fromTo(
-          '[data-why-heading]',
-          { opacity: 0, y: 32 },
-          { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' },
-          '-=0.4'
-        )
-        // 3. Description reveal
-        .fromTo(
-          '[data-why-desc]',
-          { opacity: 0, y: 24 },
-          { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' },
-          '-=0.45'
-        )
-        // 4. Capability labels appear sequentially
-        .fromTo(
-          '[data-why-cap]',
-          { opacity: 0, y: 25 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.65,
-            stagger: 0.12,
-            ease: 'power3.out',
-          },
-          '-=0.35'
-        );
+// Framer Motion Animation Variants
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.1,
     },
-    { scope: sectionRef }
-  );
+  },
+};
 
+const cardVariants = {
+  hidden: { 
+    opacity: 0, 
+    y: 50, 
+    scale: 0.94,
+    rotateX: 10
+  },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    scale: 1,
+    rotateX: 0,
+    transition: { 
+      duration: 0.7, 
+      ease: [0.22, 1, 0.36, 1] 
+    } 
+  },
+};
+
+const headerVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    transition: { 
+      duration: 0.8, 
+      ease: [0.22, 1, 0.36, 1] 
+    } 
+  },
+};
+
+export default function WhyZeowl() {
   return (
     <section
-      ref={sectionRef}
-      id="why-zeowl"
-      className="relative w-full bg-[#FFFFFF] py-20 sm:py-28 lg:py-36 overflow-hidden font-sans text-[#071A36]"
+      id="why-ryviom"
+      className="relative w-full bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#FFFFFF] py-18 sm:py-24 lg:py-28 overflow-hidden font-sans text-[#07132B] select-none"
     >
-      <div className="max-w-[1280px] w-[90%] mx-auto relative z-10 text-center flex flex-col items-center">
-        {/* Small Orange Eyebrow */}
-        <div
-          data-why-eyebrow
-          className="inline-flex items-center gap-3.5 mb-5 sm:mb-6"
-        >
-          <div className="w-8 sm:w-10 h-[2px] bg-[#FF7A00] rounded-full" />
-          <span className="text-[#FF7A00] uppercase text-[13px] sm:text-[14px] font-bold tracking-[0.14em] font-mono">
-            WHY ZEOWL
-          </span>
-          <div className="w-8 sm:w-10 h-[2px] bg-[#FF7A00] rounded-full" />
-        </div>
+      {/* Background Ambient Ryviom Blue Glows */}
+      <div className="absolute inset-0 pointer-events-none select-none z-0">
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.08, 1],
+            opacity: [0.05, 0.08, 0.05]
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[400px] bg-gradient-to-r from-[#0066FF] via-[#7928CA] to-[#00D2FF] rounded-full blur-[140px]" 
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(#07132B08_1.2px,transparent_1.2px)] [background-size:24px_24px] opacity-70" />
+      </div>
 
-        {/* Strong Dark Navy Headline */}
-        <h2
-          data-why-heading
-          className="font-extrabold tracking-[-0.03em] leading-[1.08] sm:leading-[1.06] text-[28px] sm:text-[42px] md:text-[52px] lg:text-[62px] xl:text-[66px] text-[#071A36] max-w-4xl mx-auto"
+      <div className="max-w-[1440px] w-[92%] sm:w-[90%] mx-auto relative z-10 flex flex-col items-center">
+        
+        {/* Header with Framer Motion scroll trigger */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.3 }}
+          variants={headerVariants}
+          className="flex flex-col items-center text-center max-w-4xl mx-auto mb-14 sm:mb-18"
         >
-          Built for Results.{' '}
-          <span className="text-[#071A36] block sm:inline">
-            Designed for Growth.
-          </span>
-        </h2>
+          {/* Eyebrow Pill */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/25 shadow-xs mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-[#0066FF]" />
+            <span className="text-[#0066FF] uppercase text-xs font-bold tracking-widest font-mono">
+              WHY RYVIOM IT SOLUTIONS
+            </span>
+          </div>
 
-        {/* Short Refined Supporting Paragraph */}
-        <p
-          data-why-desc
-          className="text-[#64748B] text-[16px] sm:text-[18px] lg:text-[19.5px] leading-[1.65] max-w-2xl mx-auto mt-6 mb-14 sm:mb-20 font-normal"
+          {/* Headline */}
+          <h2 className="font-extrabold tracking-tight leading-[1.08] text-3xl sm:text-4xl md:text-5xl lg:text-[58px] text-[#07132B] mb-4">
+            Built for Results.{' '}
+            <span className="bg-gradient-to-r from-[#0066FF] via-[#00D2FF] to-[#7928CA] bg-clip-text text-transparent">
+              Engineered for Growth.
+            </span>
+          </h2>
+
+          {/* Paragraph */}
+          <p className="text-[#64748B] text-base sm:text-lg lg:text-[18px] leading-relaxed max-w-2xl font-normal">
+            We unite advanced engineering precision, intuitive product design, and intelligent AI automation to develop digital ecosystems that elevate modern enterprises.
+          </p>
+        </motion.div>
+
+        {/* 4 Ryviom Capability Cards with Framer Motion Stagger */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.2 }}
+          variants={containerVariants}
+          className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 items-stretch"
         >
-          We bring together engineering excellence, intuitive design, and intelligent
-          automation to build modern technology solutions that drive lasting business momentum.
-        </p>
+          {capabilities.map((cap) => {
+            const Icon = cap.icon;
+            return (
+              <motion.div
+                key={cap.id}
+                variants={cardVariants}
+                whileHover={{ 
+                  y: -8, 
+                  scale: 1.02,
+                  transition: { duration: 0.3, ease: 'easeOut' }
+                }}
+                whileTap={{ scale: 0.98 }}
+                className="group relative p-6 sm:p-7 rounded-[24px] bg-white border border-slate-200/90 shadow-[0_8px_25px_rgba(7,19,43,0.05)] hover:shadow-[0_20px_45px_rgba(0,102,255,0.15)] hover:border-[#0066FF]/50 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer"
+              >
+                {/* Top Border Accent Line on Hover */}
+                <div className={`absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r ${cap.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
 
-        {/* 4 Minimal Capability Labels with subtle typography hierarchy */}
-        <div
-          data-why-capabilities
-          className="w-full max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 lg:gap-14 pt-2"
-        >
-          {capabilities.map((cap) => (
-            <div
-              key={cap.id}
-              data-why-cap
-              className="group flex flex-col items-center text-center cursor-default select-none transition-transform duration-300 hover:-translate-y-1"
-            >
-              {/* Subtle Numeric Index in Orange Monospace */}
-              <span className="text-[12px] sm:text-[13px] font-mono font-bold text-[#FF7A00] tracking-widest mb-2 sm:mb-2.5 block">
-                {cap.id}
-              </span>
+                <div>
+                  {/* Top Bar: Icon Container + Badge */}
+                  <div className="flex items-center justify-between mb-5">
+                    <motion.div 
+                      whileHover={{ rotate: [0, -10, 10, 0] }}
+                      transition={{ duration: 0.5 }}
+                      className="w-13 h-13 rounded-2xl flex items-center justify-center shadow-xs"
+                      style={{ 
+                        backgroundColor: `${cap.accent}14`,
+                        color: cap.accent 
+                      }}
+                    >
+                      <Icon className="w-6 h-6 stroke-[2.2]" />
+                    </motion.div>
 
-              {/* Minimal Capability Label */}
-              <h3 className="text-[17px] sm:text-[19px] lg:text-[21px] font-bold text-[#071A36] group-hover:text-[#FF7A00] transition-colors duration-300 tracking-tight leading-snug">
-                {cap.title}
-              </h3>
-            </div>
-          ))}
-        </div>
+                    <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-[#07132B]/80 group-hover:bg-[#0066FF]/10 group-hover:text-[#0066FF] transition-colors">
+                      {cap.badge}
+                    </span>
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-xl font-heading font-black text-[#07132B] tracking-tight mb-2 group-hover:text-[#0066FF] transition-colors">
+                    {cap.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-[#64748B] text-xs sm:text-[13.5px] leading-relaxed">
+                    {cap.desc}
+                  </p>
+                </div>
+
+                {/* Bottom Bar: Index and Animated Arrow */}
+                <div className="pt-4 mt-6 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0066FF]">
+                  <span className="font-mono text-slate-400">STAGE {cap.id}</span>
+                  <div className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    <span>Explore</span>
+                    <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+
       </div>
     </section>
   );

@@ -54,7 +54,7 @@ export default function AboutCTA() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
       {/* Vibrant Ambient Glows */}
-      <div className="absolute -top-24 left-1/3 w-[600px] h-[600px] bg-[#F57E20]/20 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute -top-24 left-1/3 w-[600px] h-[600px] bg-[#0066FF]/20 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute -bottom-24 right-1/4 w-[500px] h-[500px] bg-[#168CFF]/15 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="max-w-[1360px] mx-auto px-6 lg:px-12 relative z-10">
@@ -63,7 +63,7 @@ export default function AboutCTA() {
           className="max-w-3xl mx-auto text-center flex flex-col items-center"
         >
           {/* Eyebrow Label */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10 text-xs font-bold text-[#F57E20] uppercase tracking-[0.2em] mb-6 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10 text-xs font-bold text-[#0066FF] uppercase tracking-[0.2em] mb-6 backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5" />
             <span>LET&apos;S BUILD SOMETHING TOGETHER</span>
           </div>
@@ -71,7 +71,7 @@ export default function AboutCTA() {
           {/* Heading from Prompt */}
           <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] mb-6">
             Have an Idea? <br className="hidden sm:inline" />
-            <span className="text-[#F57E20]">Let&apos;s Build It.</span>
+            <span className="text-[#0066FF]">Let&apos;s Build It.</span>
           </h2>
 
           {/* Supporting Text */}
@@ -83,8 +83,8 @@ export default function AboutCTA() {
           {/* CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 w-full sm:w-auto mb-10">
             <a
-              href="mailto:info.zeowlinfotech@gmail.com"
-              className="font-button inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#F57E20] text-white font-bold text-base rounded-full shadow-[0_0_35px_rgba(245,126,32,0.4)] hover:bg-white hover:text-[#06182F] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] transition-all duration-300 group cursor-pointer"
+              href="mailto:info.ryviom@gmail.com"
+              className="font-button inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#0066FF] text-white font-bold text-base rounded-full shadow-[0_0_35px_rgba(0,102,255,0.4)] hover:bg-white hover:text-[#06182F] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] transition-all duration-300 group cursor-pointer"
             >
               <span>Start a Conversation</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -94,7 +94,7 @@ export default function AboutCTA() {
               href="tel:+916352524266"
               className="font-button inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 text-white border border-white/20 font-bold text-base rounded-full hover:bg-white/20 hover:border-white/40 transition-all duration-300 cursor-pointer backdrop-blur-md"
             >
-              <Phone className="w-4 h-4 text-[#F57E20]" />
+              <Phone className="w-4 h-4 text-[#0066FF]" />
               <span>Contact Us</span>
             </a>
           </div>

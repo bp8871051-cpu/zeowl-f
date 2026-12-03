@@ -165,7 +165,7 @@ export default function ServicesHero() {
         <div
           className="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full blur-[140px] opacity-25"
           style={{
-            background: 'radial-gradient(circle, #F47B20 0%, rgba(7, 26, 47, 0) 70%)',
+            background: 'radial-gradient(circle, #0066FF 0%, rgba(7, 26, 47, 0) 70%)',
           }}
         />
         <div
@@ -177,7 +177,7 @@ export default function ServicesHero() {
         <div
           className="absolute -bottom-40 left-1/3 w-[800px] h-[400px] rounded-full blur-[180px] opacity-20"
           style={{
-            background: 'radial-gradient(circle, #F47B20 0%, rgba(7, 26, 47, 0) 75%)',
+            background: 'radial-gradient(circle, #0066FF 0%, rgba(7, 26, 47, 0) 75%)',
           }}
         />
 
@@ -198,7 +198,7 @@ export default function ServicesHero() {
         <div ref={leftContentRef} className="lg:col-span-6 flex flex-col justify-center items-center lg:items-start text-center lg:text-left">
           {/* Eyebrow badge */}
           <div className="hero-stagger-item inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/15 backdrop-blur-md w-fit mb-6 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#F47B20] animate-pulse shadow-[0_0_8px_#F47B20]" />
+            <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-pulse shadow-[0_0_8px_#0066FF]" />
             <span className="text-xs font-mono-tech tracking-wider uppercase text-white/90 font-medium">
               OUR SERVICES
             </span>
@@ -210,10 +210,10 @@ export default function ServicesHero() {
             className="hero-stagger-item text-4xl sm:text-5xl xl:text-6xl font-heading font-extrabold tracking-tight text-white leading-[1.1] mb-6 text-center lg:text-left"
           >
             Powering Businesses <br />
-            With <span className="text-[#F47B20] relative inline-block">
+            With <span className="text-[#0066FF] relative inline-block">
               Digital Solutions
               <svg
-                className="absolute -bottom-2 left-0 w-full h-3 text-[#F47B20]/40 -z-10"
+                className="absolute -bottom-2 left-0 w-full h-3 text-[#0066FF]/40 -z-10"
                 viewBox="0 0 200 12"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -237,7 +237,7 @@ export default function ServicesHero() {
           <div className="hero-stagger-item flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-12 w-full">
             <MagneticButton
               href="#services-grid"
-              className="px-7 py-3.5 bg-[#F47B20] hover:bg-[#ff8930] text-white rounded-full shadow-[0_10px_30px_rgba(244,123,32,0.35)] hover:shadow-[0_15px_35px_rgba(244,123,32,0.5)] transition-all flex items-center gap-2 group text-sm md:text-base"
+              className="px-7 py-3.5 bg-[#0066FF] hover:bg-[#0066FF] text-white rounded-full shadow-[0_10px_30px_rgba(0,102,255,0.35)] hover:shadow-[0_15px_35px_rgba(0,102,255,0.5)] transition-all flex items-center gap-2 group text-sm md:text-base"
             >
               <span>Explore Services</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -280,7 +280,7 @@ export default function ServicesHero() {
             <div>
               <div
                 ref={counterSatisfaction}
-                className="text-2xl sm:text-3xl font-heading font-extrabold text-[#F47B20]"
+                className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0066FF]"
               >
                 98%
               </div>
@@ -304,8 +304,8 @@ export default function ServicesHero() {
           >
             <defs>
               <linearGradient id="heroOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#F47B20" stopOpacity="0.8" />
-                <stop offset="50%" stopColor="#FFA654" stopOpacity="0.4" />
+                <stop offset="0%" stopColor="#0066FF" stopOpacity="0.8" />
+                <stop offset="50%" stopColor="#00D2FF" stopOpacity="0.4" />
                 <stop offset="100%" stopColor="#00A3FF" stopOpacity="0.2" />
               </linearGradient>
               <filter id="glowOrange" x="-20%" y="-20%" width="140%" height="140%">
@@ -332,7 +332,7 @@ export default function ServicesHero() {
             {/* Connecting curve 3: Diagonal cross link */}
             <path
               d="M 110 320 Q 300 280 480 230"
-              stroke="#F47B20"
+              stroke="#0066FF"
               strokeWidth="1.5"
               strokeOpacity="0.4"
             />
@@ -354,8 +354,8 @@ export default function ServicesHero() {
                   <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
                 </div>
                 <div className="flex items-center gap-2 text-xs font-mono-tech text-white/60 bg-white/5 px-3 py-1 rounded-md border border-white/5">
-                  <Globe className="w-3.5 h-3.5 text-[#F47B20]" />
-                  <span>zeowl.cloud/production</span>
+                  <Globe className="w-3.5 h-3.5 text-[#0066FF]" />
+                  <span>ryviom.cloud/production</span>
                 </div>
                 <div className="w-12 flex justify-end">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
@@ -368,22 +368,22 @@ export default function ServicesHero() {
                 <div className="col-span-7 bg-[#030E1C]/90 rounded-lg p-3 font-mono-tech text-white/80 border border-white/5 flex flex-col justify-between overflow-hidden">
                   <div className="flex items-center justify-between border-b border-white/5 pb-2 mb-2 text-[11px] text-white/50">
                     <span className="flex items-center gap-1.5">
-                      <Terminal className="w-3 h-3 text-[#F47B20]" />
+                      <Terminal className="w-3 h-3 text-[#0066FF]" />
                       App.engine.tsx
                     </span>
-                    <span className="text-[#F47B20] text-[10px]">LIVE</span>
+                    <span className="text-[#0066FF] text-[10px]">LIVE</span>
                   </div>
                   <div className="space-y-1 text-[11px] leading-relaxed">
-                    <div className="text-white/40">// Zeowl Digital Platform</div>
+                    <div className="text-white/40">// Ryviom Digital Platform</div>
                     <div>
                       <span className="text-purple-400">const</span>{' '}
                       <span className="text-blue-300">app</span> ={' '}
                       <span className="text-amber-300">await</span>{' '}
-                      <span className="text-emerald-400">zeowl.deploy</span>({'{'}
+                      <span className="text-emerald-400">ryviom.deploy</span>({'{'}
                     </div>
                     <div className="pl-3">
                       <span className="text-white/70">aiAutomation:</span>{' '}
-                      <span className="text-[#F47B20]">true</span>,
+                      <span className="text-[#0066FF]">true</span>,
                     </div>
                     <div className="pl-3">
                       <span className="text-white/70">speedIndex:</span>{' '}
@@ -406,7 +406,7 @@ export default function ServicesHero() {
                   <div className="bg-[#030E1C]/90 rounded-lg p-3 border border-white/5 flex-1 flex flex-col justify-between">
                     <div className="flex items-center justify-between text-[11px] text-white/60">
                       <span>Conversion</span>
-                      <BarChart3 className="w-3.5 h-3.5 text-[#F47B20]" />
+                      <BarChart3 className="w-3.5 h-3.5 text-[#0066FF]" />
                     </div>
                     <div className="text-lg font-heading font-bold text-white my-1">
                       +185.4%
@@ -415,7 +415,7 @@ export default function ServicesHero() {
                     <svg className="w-full h-8 overflow-visible" viewBox="0 0 100 30" fill="none">
                       <path
                         d="M 0 25 Q 25 22, 45 14 T 75 10 T 100 3"
-                        stroke="#F47B20"
+                        stroke="#0066FF"
                         strokeWidth="2"
                         strokeLinecap="round"
                       />
@@ -426,15 +426,15 @@ export default function ServicesHero() {
                       />
                       <defs>
                         <linearGradient id="sparklineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stopColor="#F47B20" />
-                          <stop offset="100%" stopColor="#F47B20" stopOpacity="0" />
+                          <stop offset="0%" stopColor="#0066FF" />
+                          <stop offset="100%" stopColor="#0066FF" stopOpacity="0" />
                         </linearGradient>
                       </defs>
                     </svg>
                   </div>
 
                   <div className="bg-[#030E1C]/90 rounded-lg p-2.5 border border-white/5 flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-md bg-[#F47B20]/15 flex items-center justify-center text-[#F47B20]">
+                    <div className="w-7 h-7 rounded-md bg-[#0066FF]/15 flex items-center justify-center text-[#0066FF]">
                       <Cpu className="w-4 h-4" />
                     </div>
                     <div>
@@ -450,9 +450,9 @@ export default function ServicesHero() {
             <div
               ref={floatCard1}
               style={{ transform: 'translateZ(40px)' }}
-              className="absolute -top-4 -left-4 sm:-left-8 z-30 px-4 py-3 bg-[#0B233C]/90 backdrop-blur-xl border border-white/20 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] flex items-center gap-3 hover:border-[#F47B20]/60 transition-colors"
+              className="absolute -top-4 -left-4 sm:-left-8 z-30 px-4 py-3 bg-[#0B233C]/90 backdrop-blur-xl border border-white/20 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] flex items-center gap-3 hover:border-[#0066FF]/60 transition-colors"
             >
-              <div className="w-9 h-9 rounded-lg bg-[#F47B20]/20 flex items-center justify-center text-[#F47B20] border border-[#F47B20]/30 shadow-[0_0_12px_rgba(244,123,32,0.4)]">
+              <div className="w-9 h-9 rounded-lg bg-[#0066FF]/20 flex items-center justify-center text-[#0066FF] border border-[#0066FF]/30 shadow-[0_0_12px_rgba(0,102,255,0.4)]">
                 <Code2 className="w-5 h-5" />
               </div>
               <div>
@@ -470,7 +470,7 @@ export default function ServicesHero() {
             <div
               ref={floatCard2}
               style={{ transform: 'translateZ(55px)' }}
-              className="absolute -top-6 -right-2 sm:-right-6 z-30 px-4 py-3 bg-[#091D33]/90 backdrop-blur-xl border border-white/20 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] flex items-center gap-3 hover:border-[#F47B20]/60 transition-colors"
+              className="absolute -top-6 -right-2 sm:-right-6 z-30 px-4 py-3 bg-[#091D33]/90 backdrop-blur-xl border border-white/20 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] flex items-center gap-3 hover:border-[#0066FF]/60 transition-colors"
             >
               <div className="w-9 h-9 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 border border-blue-500/30 shadow-[0_0_12px_rgba(59,130,246,0.4)]">
                 <Sparkles className="w-5 h-5" />
@@ -489,7 +489,7 @@ export default function ServicesHero() {
             <div
               ref={floatCard3}
               style={{ transform: 'translateZ(50px)' }}
-              className="absolute -bottom-6 -left-3 sm:-left-6 z-30 px-4 py-3 bg-[#0A223A]/90 backdrop-blur-xl border border-white/20 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] flex items-center gap-3 hover:border-[#F47B20]/60 transition-colors"
+              className="absolute -bottom-6 -left-3 sm:-left-6 z-30 px-4 py-3 bg-[#0A223A]/90 backdrop-blur-xl border border-white/20 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] flex items-center gap-3 hover:border-[#0066FF]/60 transition-colors"
             >
               <div className="w-9 h-9 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400 border border-purple-500/30 shadow-[0_0_12px_rgba(168,85,247,0.4)]">
                 <Layers className="w-5 h-5" />
@@ -508,16 +508,16 @@ export default function ServicesHero() {
             <div
               ref={floatCard4}
               style={{ transform: 'translateZ(60px)' }}
-              className="absolute -bottom-5 -right-3 sm:-right-6 z-30 px-4 py-3 bg-[#0B253F]/90 backdrop-blur-xl border border-white/20 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] flex items-center gap-3 hover:border-[#F47B20]/60 transition-colors"
+              className="absolute -bottom-5 -right-3 sm:-right-6 z-30 px-4 py-3 bg-[#0B253F]/90 backdrop-blur-xl border border-white/20 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] flex items-center gap-3 hover:border-[#0066FF]/60 transition-colors"
             >
-              <div className="w-9 h-9 rounded-lg bg-[#F47B20]/20 flex items-center justify-center text-[#F47B20] border border-[#F47B20]/30 shadow-[0_0_12px_rgba(244,123,32,0.4)]">
+              <div className="w-9 h-9 rounded-lg bg-[#0066FF]/20 flex items-center justify-center text-[#0066FF] border border-[#0066FF]/30 shadow-[0_0_12px_rgba(0,102,255,0.4)]">
                 <TrendingUp className="w-5 h-5" />
               </div>
               <div>
                 <div className="text-xs font-heading font-bold text-white whitespace-nowrap">
                   Digital Marketing
                 </div>
-                <div className="text-[10px] text-[#F47B20] font-mono-tech">
+                <div className="text-[10px] text-[#0066FF] font-mono-tech">
                   High-Impact ROAS
                 </div>
               </div>

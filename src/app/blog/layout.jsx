@@ -1,15 +1,16 @@
 export const metadata = {
-  title: 'Tech Blog & Engineering Insights | Zeowl Infotech',
+  title: 'Tech Blog & Engineering Insights | Ryviom IT Solutions',
   description:
-    'Deep dives, architectural breakdowns, AI workflows, and practical tech guides written by the engineering team at Zeowl Infotech.',
+    'Deep dives, architectural breakdowns, AI workflows, and practical tech guides written by the engineering team at Ryviom IT Solutions.',
   openGraph: {
-    title: 'Zeowl Infotech Blog | Insights on Modern Software & AI',
+    title: 'Ryviom IT Solutions Blog | Insights on Modern Software & AI',
     description:
       'Stay ahead with actionable articles on React, Next.js, Cloud scaling, and Enterprise AI automation.',
-    url: 'https://zeowlinfotech.com/blog',
+    url: 'https://ryviom.com/blog',
   },
 };
 
 export default function BlogLayout({ children }) {
   return children;
 }
+

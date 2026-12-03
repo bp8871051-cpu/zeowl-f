@@ -20,7 +20,7 @@ export default function ServiceNavigation({ currentSlug }) {
             href={`/services/${prev.slug}`}
             className="group flex items-center gap-4 text-left w-full sm:w-auto"
           >
-            <div className="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 group-hover:text-white group-hover:bg-[#F58220] group-hover:border-[#F58220] transition-all duration-300 shrink-0">
+            <div className="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 group-hover:text-white group-hover:bg-[#0066FF] group-hover:border-[#0066FF] transition-all duration-300 shrink-0">
               <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" />
             </div>
 
@@ -28,7 +28,7 @@ export default function ServiceNavigation({ currentSlug }) {
               <span className="text-[10px] font-mono-tech uppercase tracking-widest text-white/50 block mb-0.5">
                 PREVIOUS SERVICE
               </span>
-              <span className="text-sm sm:text-base font-heading font-bold text-white group-hover:text-[#F58220] transition-colors">
+              <span className="text-sm sm:text-base font-heading font-bold text-white group-hover:text-[#0066FF] transition-colors">
                 {prev.title}
               </span>
             </div>
@@ -42,7 +42,7 @@ export default function ServiceNavigation({ currentSlug }) {
           href="/services"
           className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white/90 hover:text-white border border-white/15 text-xs font-mono-tech tracking-wider uppercase transition-all duration-300"
         >
-          <Grid className="w-3.5 h-3.5 text-[#F58220]" />
+          <Grid className="w-3.5 h-3.5 text-[#0066FF]" />
           <span>ALL SERVICES</span>
         </Link>
 
@@ -56,12 +56,12 @@ export default function ServiceNavigation({ currentSlug }) {
               <span className="text-[10px] font-mono-tech uppercase tracking-widest text-white/50 block mb-0.5">
                 NEXT SERVICE
               </span>
-              <span className="text-sm sm:text-base font-heading font-bold text-white group-hover:text-[#F58220] transition-colors">
+              <span className="text-sm sm:text-base font-heading font-bold text-white group-hover:text-[#0066FF] transition-colors">
                 {next.title}
               </span>
             </div>
 
-            <div className="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 group-hover:text-white group-hover:bg-[#F58220] group-hover:border-[#F58220] transition-all duration-300 shrink-0">
+            <div className="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 group-hover:text-white group-hover:bg-[#0066FF] group-hover:border-[#0066FF] transition-all duration-300 shrink-0">
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </div>
           </Link>

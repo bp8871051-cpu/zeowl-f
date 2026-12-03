@@ -149,7 +149,7 @@ export default function ContactSection({ isTopSection = false }) {
       console.error('Contact submission error:', err);
       setErrorMessage(
         err.message ||
-        'Unable to submit your inquiry right now. Please try again or email us directly at info.zeowlinfotech@gmail.com'
+        'Unable to submit your inquiry right now. Please try again or email us directly at info.ryviom@gmail.com'
       );
     } finally {
       setIsSubmitting(false);
@@ -184,7 +184,7 @@ export default function ContactSection({ isTopSection = false }) {
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
         <img
           src="/contact-bg.png"
-          alt="Zeowl Contact Us Background"
+          alt="Ryviom Contact Us Background"
           className="w-full h-full object-cover object-[75%_center] lg:object-right-top block opacity-40 sm:opacity-65 lg:opacity-100 transition-opacity duration-300"
           loading="eager"
         />
@@ -200,11 +200,11 @@ export default function ContactSection({ isTopSection = false }) {
         {/* Breadcrumb if top section */}
         {isTopSection && (
           <div className="flex items-center justify-center lg:justify-start gap-2 text-xs font-semibold text-[#64748B] mb-8 tracking-wider uppercase">
-            <Link href="/" className="hover:text-[#f57e20] transition-colors">
+            <Link href="/" className="hover:text-[#0066FF] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="text-[#f57e20]">Contact Us</span>
+            <span className="text-[#0066FF]">Contact Us</span>
           </div>
         )}
 
@@ -215,15 +215,15 @@ export default function ContactSection({ isTopSection = false }) {
           {/* ==================================================== */}
           <div ref={leftContentRef} className="lg:col-span-6 xl:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left mx-auto lg:mx-0">
             {/* Small eyebrow */}
-            <div className="hero-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#f57e20]/30 shadow-sm text-xs font-bold text-[#f57e20] uppercase tracking-[0.2em] mb-5 backdrop-blur-md font-button">
-              <Sparkles className="w-3.5 h-3.5 text-[#f57e20]" />
+            <div className="hero-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#0066FF]/30 shadow-sm text-xs font-bold text-[#0066FF] uppercase tracking-[0.2em] mb-5 backdrop-blur-md font-button">
+              <Sparkles className="w-3.5 h-3.5 text-[#0066FF]" />
               <span>CONTACT US</span>
             </div>
 
             {/* Main heading */}
             <h1 className="hero-heading font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black text-[#06182f] tracking-tight leading-[1.12] mb-5 text-center lg:text-left">
               Let’s Build Something <br className="hidden sm:inline" />
-              Great <span className="text-[#f57e20]">Together.</span>
+              Great <span className="text-[#0066FF]">Together.</span>
             </h1>
 
             {/* Description */}
@@ -237,13 +237,13 @@ export default function ContactSection({ isTopSection = false }) {
               {trustPoints.map((point) => (
                 <div
                   key={point.number}
-                  className="trust-card group flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/80 backdrop-blur-md border border-neutral-200/80 hover:border-[#f57e20]/50 hover:bg-white transition-all duration-300 shadow-[0_4px_20px_rgba(22,43,83,0.03)] hover:shadow-[0_8px_25px_rgba(249,185,32,0.12)]"
+                  className="trust-card group flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/80 backdrop-blur-md border border-neutral-200/80 hover:border-[#0066FF]/50 hover:bg-white transition-all duration-300 shadow-[0_4px_20px_rgba(22,43,83,0.03)] hover:shadow-[0_8px_25px_rgba(249,185,32,0.12)]"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#06182f] text-[#f57e20] font-mono-tech font-bold text-xs flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                  <div className="w-11 h-11 rounded-xl bg-[#06182f] text-[#0066FF] font-mono-tech font-bold text-xs flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform duration-300">
                     {point.number}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-[#06182f] group-hover:text-[#f57e20] transition-colors duration-200">
+                    <h4 className="font-heading text-xs sm:text-sm font-bold uppercase tracking-wider text-[#06182f] group-hover:text-[#0066FF] transition-colors duration-200">
                       {point.title}
                     </h4>
                     <p className="font-body text-xs sm:text-sm text-[#64748B] mt-0.5 leading-relaxed">
@@ -266,8 +266,8 @@ export default function ContactSection({ isTopSection = false }) {
               {isSubmitted ? (
                 /* Success Feedback State */
                 <div className="py-10 text-center flex flex-col items-center justify-center">
-                  <div className="w-18 h-18 rounded-full bg-[#f57e20]/15 border border-[#f57e20]/30 flex items-center justify-center text-[#f57e20] mb-5 shadow-[0_0_30px_rgba(249,185,32,0.25)]">
-                    <CheckCircle2 className="w-9 h-9 text-[#f57e20]" />
+                  <div className="w-18 h-18 rounded-full bg-[#0066FF]/15 border border-[#0066FF]/30 flex items-center justify-center text-[#0066FF] mb-5 shadow-[0_0_30px_rgba(249,185,32,0.25)]">
+                    <CheckCircle2 className="w-9 h-9 text-[#0066FF]" />
                   </div>
 
                   <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#06182f] mb-2">
@@ -289,7 +289,7 @@ export default function ContactSection({ isTopSection = false }) {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="font-button px-6 py-3 rounded-full bg-[#06182f] hover:bg-[#f57e20] text-white hover:text-[#06182f] text-sm font-bold transition-all duration-300 shadow-md cursor-pointer"
+                    className="font-button px-6 py-3 rounded-full bg-[#06182f] hover:bg-[#0066FF] text-white hover:text-[#06182f] text-sm font-bold transition-all duration-300 shadow-md cursor-pointer"
                   >
                     Send Another Inquiry
                   </button>
@@ -322,7 +322,7 @@ export default function ContactSection({ isTopSection = false }) {
                           htmlFor="fullName"
                           className="block font-button text-xs font-bold text-[#06182f] uppercase tracking-wider mb-2"
                         >
-                          Full Name <span className="text-[#f57e20]">*</span>
+                          Full Name <span className="text-[#0066FF]">*</span>
                         </label>
                         <input
                           id="fullName"
@@ -333,7 +333,7 @@ export default function ContactSection({ isTopSection = false }) {
                           onChange={(e) =>
                             setFormData({ ...formData, name: e.target.value })
                           }
-                          className="w-full px-4 py-3 bg-[#F7F8FA] hover:bg-neutral-100/70 focus:bg-white border border-neutral-200/90 rounded-xl text-sm font-body text-[#06182f] placeholder-[#94A3B8] focus:outline-none focus:border-[#f57e20] focus:ring-2 focus:ring-[#f57e20]/20 transition-all duration-200"
+                          className="w-full px-4 py-3 bg-[#F7F8FA] hover:bg-neutral-100/70 focus:bg-white border border-neutral-200/90 rounded-xl text-sm font-body text-[#06182f] placeholder-[#94A3B8] focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition-all duration-200"
                         />
                       </div>
 
@@ -343,7 +343,7 @@ export default function ContactSection({ isTopSection = false }) {
                           htmlFor="businessEmail"
                           className="block font-button text-xs font-bold text-[#06182f] uppercase tracking-wider mb-2"
                         >
-                          Business Email <span className="text-[#f57e20]">*</span>
+                          Business Email <span className="text-[#0066FF]">*</span>
                         </label>
                         <input
                           id="businessEmail"
@@ -354,7 +354,7 @@ export default function ContactSection({ isTopSection = false }) {
                           onChange={(e) =>
                             setFormData({ ...formData, email: e.target.value })
                           }
-                          className="w-full px-4 py-3 bg-[#F7F8FA] hover:bg-neutral-100/70 focus:bg-white border border-neutral-200/90 rounded-xl text-sm font-body text-[#06182f] placeholder-[#94A3B8] focus:outline-none focus:border-[#f57e20] focus:ring-2 focus:ring-[#f57e20]/20 transition-all duration-200"
+                          className="w-full px-4 py-3 bg-[#F7F8FA] hover:bg-neutral-100/70 focus:bg-white border border-neutral-200/90 rounded-xl text-sm font-body text-[#06182f] placeholder-[#94A3B8] focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition-all duration-200"
                         />
                       </div>
 
@@ -374,7 +374,7 @@ export default function ContactSection({ isTopSection = false }) {
                           onChange={(e) =>
                             setFormData({ ...formData, phone: e.target.value })
                           }
-                          className="w-full px-4 py-3 bg-[#F7F8FA] hover:bg-neutral-100/70 focus:bg-white border border-neutral-200/90 rounded-xl text-sm font-body text-[#06182f] placeholder-[#94A3B8] focus:outline-none focus:border-[#f57e20] focus:ring-2 focus:ring-[#f57e20]/20 transition-all duration-200"
+                          className="w-full px-4 py-3 bg-[#F7F8FA] hover:bg-neutral-100/70 focus:bg-white border border-neutral-200/90 rounded-xl text-sm font-body text-[#06182f] placeholder-[#94A3B8] focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition-all duration-200"
                         />
                       </div>
 
@@ -384,7 +384,7 @@ export default function ContactSection({ isTopSection = false }) {
                           htmlFor="serviceSelect"
                           className="block font-button text-xs font-bold text-[#06182f] uppercase tracking-wider mb-2"
                         >
-                          Service <span className="text-[#f57e20]">*</span>
+                          Service <span className="text-[#0066FF]">*</span>
                         </label>
                         <div className="relative">
                           <select
@@ -394,7 +394,7 @@ export default function ContactSection({ isTopSection = false }) {
                             onChange={(e) =>
                               setFormData({ ...formData, service: e.target.value })
                             }
-                            className="w-full px-4 py-3 bg-[#F7F8FA] hover:bg-neutral-100/70 focus:bg-white border border-neutral-200/90 rounded-xl text-sm font-body text-[#06182f] focus:outline-none focus:border-[#f57e20] focus:ring-2 focus:ring-[#f57e20]/20 transition-all duration-200 appearance-none cursor-pointer pr-10"
+                            className="w-full px-4 py-3 bg-[#F7F8FA] hover:bg-neutral-100/70 focus:bg-white border border-neutral-200/90 rounded-xl text-sm font-body text-[#06182f] focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition-all duration-200 appearance-none cursor-pointer pr-10"
                           >
                             <option value="" disabled className="text-[#94A3B8]">
                               Select a service
@@ -416,7 +416,7 @@ export default function ContactSection({ isTopSection = false }) {
                         htmlFor="projectMessage"
                         className="block font-button text-xs font-bold text-[#06182f] uppercase tracking-wider mb-2"
                       >
-                        Project Message <span className="text-[#f57e20]">*</span>
+                        Project Message <span className="text-[#0066FF]">*</span>
                       </label>
                       <textarea
                         id="projectMessage"
@@ -427,7 +427,7 @@ export default function ContactSection({ isTopSection = false }) {
                         onChange={(e) =>
                           setFormData({ ...formData, message: e.target.value })
                         }
-                        className="w-full px-4 py-3.5 bg-[#F7F8FA] hover:bg-neutral-100/70 focus:bg-white border border-neutral-200/90 rounded-xl text-sm font-body text-[#06182f] placeholder-[#94A3B8] focus:outline-none focus:border-[#f57e20] focus:ring-2 focus:ring-[#f57e20]/20 transition-all duration-200 resize-none"
+                        className="w-full px-4 py-3.5 bg-[#F7F8FA] hover:bg-neutral-100/70 focus:bg-white border border-neutral-200/90 rounded-xl text-sm font-body text-[#06182f] placeholder-[#94A3B8] focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition-all duration-200 resize-none"
                       />
                     </div>
 
@@ -436,7 +436,7 @@ export default function ContactSection({ isTopSection = false }) {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="font-button w-full inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#f57e20] hover:bg-[#06182f] text-white font-extrabold text-sm sm:text-base rounded-full shadow-[0_10px_25px_rgba(245,126,32,0.35)] hover:shadow-[0_10px_25px_rgba(6,24,47,0.3)] transition-all duration-300 group cursor-pointer disabled:opacity-70"
+                        className="font-button w-full inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#0066FF] hover:bg-[#06182f] text-white font-extrabold text-sm sm:text-base rounded-full shadow-[0_10px_25px_rgba(0,102,255,0.35)] hover:shadow-[0_10px_25px_rgba(6,24,47,0.3)] transition-all duration-300 group cursor-pointer disabled:opacity-70"
                       >
                         {isSubmitting ? (
                           <div className="flex items-center gap-2">
@@ -458,7 +458,7 @@ export default function ContactSection({ isTopSection = false }) {
                           <span>Your information is safe with us.</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-[#f57e20] shrink-0" />
+                          <Clock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
                           <span>Usually replies within 24 hours</span>
                         </div>
                       </div>

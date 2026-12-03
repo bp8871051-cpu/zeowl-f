@@ -6,7 +6,7 @@ import { ChevronDown, HelpCircle } from 'lucide-react';
 
 const faqs = [
   {
-    question: 'How quickly can Zeowl start on our project?',
+    question: 'How quickly can Ryviom start on our project?',
     answer:
       'We typically kick off within 3 to 7 business days following our initial discovery call and scope alignment. If you have an urgent timeline or MVP deadline, let us know and we can expedite our onboarding.',
   },
@@ -48,7 +48,7 @@ export default function ContactFAQ() {
     <section className="relative w-full py-16 sm:py-20 lg:py-24 bg-white font-sans border-t border-neutral-100">
       <div className="max-w-[1100px] w-[92%] mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f57e20]/10 border border-[#f57e20]/25 text-xs font-bold text-[#f57e20] uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/25 text-xs font-bold text-[#0066FF] uppercase tracking-wider mb-4">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>COMMON QUESTIONS</span>
           </div>
@@ -69,7 +69,7 @@ export default function ContactFAQ() {
                 key={faq.question}
                 className={`rounded-2xl transition-all duration-300 border ${
                   isOpen
-                    ? 'bg-[#FCFBF9] border-[#f57e20]/40 shadow-sm'
+                    ? 'bg-[#FCFBF9] border-[#0066FF]/40 shadow-sm'
                     : 'bg-white border-neutral-200/80 hover:border-neutral-300'
                 }`}
               >
@@ -84,7 +84,7 @@ export default function ContactFAQ() {
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
                       isOpen
-                        ? 'bg-[#f57e20] text-white rotate-180'
+                        ? 'bg-[#0066FF] text-white rotate-180'
                         : 'bg-neutral-100 text-[#64748B]'
                     }`}
                   >

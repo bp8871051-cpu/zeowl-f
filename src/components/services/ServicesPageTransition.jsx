@@ -73,9 +73,9 @@ export default function ServicesPageTransition() {
       <div className="flex flex-col items-center gap-3">
         <span
           ref={subtitleRef}
-          className="text-xs uppercase tracking-[0.3em] font-mono-tech text-[#F47B20] font-semibold"
+          className="text-xs uppercase tracking-[0.3em] font-mono-tech text-[#0066FF] font-semibold"
         >
-          ZEOWL INFOTECH
+          RYVIOM IT SOLUTIONS
         </span>
         <h1
           ref={textRef}
@@ -85,7 +85,7 @@ export default function ServicesPageTransition() {
         </h1>
         <div
           ref={lineRef}
-          className="h-[3px] bg-[#F47B20] rounded-full shadow-[0_0_12px_rgba(244,123,32,0.8)]"
+          className="h-[3px] bg-[#0066FF] rounded-full shadow-[0_0_12px_rgba(0,102,255,0.8)]"
         />
       </div>
     </div>

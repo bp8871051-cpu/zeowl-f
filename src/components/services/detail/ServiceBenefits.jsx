@@ -52,13 +52,13 @@ export default function ServiceBenefits({ service }) {
         {/* Section Header */}
         <div className="max-w-3xl mb-16 lg:mb-20">
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#071D35]/5 border border-[#071D35]/10 text-xs font-mono-tech uppercase tracking-widest text-[#071D35] font-semibold mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#F58220]" />
-            <span>WHY ZEOWL</span>
+            <span className="w-2 h-2 rounded-full bg-[#0066FF]" />
+            <span>WHY RYVIOM</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-[#071D35] leading-tight">
             DESIGNED AROUND <br className="hidden sm:inline" />
-            <span className="text-[#F58220]">YOUR BUSINESS.</span>
+            <span className="text-[#0066FF]">YOUR BUSINESS.</span>
           </h2>
         </div>
 
@@ -84,14 +84,14 @@ export default function ServiceBenefits({ service }) {
                 className={`${colSpan} group relative flex flex-col justify-between p-8 sm:p-12 rounded-[28px] border shadow-[0_15px_40px_rgba(7,29,53,0.06)] hover:shadow-[0_25px_60px_rgba(245,130,32,0.15)] transition-all duration-500 overflow-hidden`}
               >
                 {/* Subtle Orange Accent Top Line */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-[#F58220] transition-colors duration-400" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-[#0066FF] transition-colors duration-400" />
 
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-8">
                     <span
                       className={`text-2xl sm:text-3xl font-heading font-black ${
                         isDark ? 'text-white/30' : 'text-[#071D35]/25'
-                      } group-hover:text-[#F58220] transition-colors`}
+                      } group-hover:text-[#0066FF] transition-colors`}
                     >
                       {b.number}
                     </span>
@@ -138,7 +138,7 @@ export default function ServiceBenefits({ service }) {
                     VERIFIED BENCHMARK
                   </span>
                   <div className="text-right">
-                    <span className="text-2xl sm:text-3xl font-heading font-black text-[#F58220] block">
+                    <span className="text-2xl sm:text-3xl font-heading font-black text-[#0066FF] block">
                       {b.metric}
                     </span>
                     <span

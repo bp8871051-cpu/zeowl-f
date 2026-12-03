@@ -20,7 +20,7 @@ const rowOneLogos = [
       <svg viewBox="0 0 140 40" className="h-11 sm:h-12 w-auto fill-current" xmlns="http://www.w3.org/2000/svg">
         <text x="5" y="28" fontFamily="sans-serif" fontWeight="700" fontSize="26" fill="#222222" letterSpacing="-1">adani</text>
         <path d="M85 16c3-3 7-5 12-3 5 2 8 7 7 12s-5 10-10 10-9-3-9-9l1-10z" fill="#0077B6" opacity="0.85"/>
-        <path d="M91 14c3 2 5 7 3 11s-5 7-10 6" stroke="#F57E20" strokeWidth="2.5" strokeLinecap="round" fill="none"/>
+        <path d="M91 14c3 2 5 7 3 11s-5 7-10 6" stroke="#0066FF" strokeWidth="2.5" strokeLinecap="round" fill="none"/>
       </svg>
     ),
   },
@@ -61,7 +61,7 @@ const rowOneLogos = [
         <circle cx="18" cy="20" r="10" fill="#E82C2A" opacity="0.25"/>
         <circle cx="21" cy="17" r="7" fill="#1B365D" opacity="0.8"/>
         <circle cx="26" cy="22" r="5" fill="#70C041"/>
-        <circle cx="23" cy="25" r="3.5" fill="#F57E20"/>
+        <circle cx="23" cy="25" r="3.5" fill="#0066FF"/>
         <text x="38" y="26" fontFamily="sans-serif" fontWeight="700" fontSize="21" fill="#1B365D" letterSpacing="0.5">wipro</text>
       </svg>
     ),
@@ -179,11 +179,11 @@ export default function TrustedLogosSection() {
       {/* Eyebrow Header */}
       <div className="max-w-[1360px] mx-auto px-6 mb-8 sm:mb-10 text-center">
         <div className="inline-flex items-center justify-center gap-3">
-          <span className="w-8 sm:w-12 h-[2px] bg-[#FF7900]" />
-          <span className="text-[#FF7900] font-bold text-xs sm:text-[13px] uppercase tracking-[0.25em]">
+          <span className="w-8 sm:w-12 h-[2px] bg-[#0066FF]" />
+          <span className="text-[#0066FF] font-bold text-xs sm:text-[13px] uppercase tracking-[0.25em]">
             TRUSTED BY BUSINESSES WORLDWIDE
           </span>
-          <span className="w-8 sm:w-12 h-[2px] bg-[#FF7900]" />
+          <span className="w-8 sm:w-12 h-[2px] bg-[#0066FF]" />
         </div>
       </div>
 
@@ -197,7 +197,7 @@ export default function TrustedLogosSection() {
         {/* LINE 1: Vector Logos Scroll to LEFT automatically        */}
         {/* ======================================================== */}
         <div className="w-full overflow-hidden flex items-center">
-          <div className="brand-marquee-left items-center gap-12 sm:gap-16 pr-12 sm:pr-16">
+          <div className="brand-marquee-left flex w-max items-center gap-12 sm:gap-16 pr-12 sm:pr-16">
             {/* Set 1 */}
             {rowOneLogos.map((item, i) => (
               <div
@@ -225,7 +225,7 @@ export default function TrustedLogosSection() {
         {/* LINE 2: Vector Logos Scroll to RIGHT automatically       */}
         {/* ======================================================== */}
         <div className="w-full overflow-hidden flex items-center">
-          <div className="brand-marquee-right items-center gap-12 sm:gap-16 pr-12 sm:pr-16">
+          <div className="brand-marquee-right flex w-max items-center gap-12 sm:gap-16 pr-12 sm:pr-16">
             {/* Set 1 */}
             {rowTwoLogos.map((item, i) => (
               <div

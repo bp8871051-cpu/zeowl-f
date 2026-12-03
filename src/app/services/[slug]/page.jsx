@@ -26,34 +26,34 @@ export async function generateMetadata({ params }) {
 
   if (!service) {
     return {
-      title: 'Service | Zeowl Infotech',
+      title: 'Service | Ryviom IT Solutions',
       description: 'Enterprise digital engineering and creative technology solutions.',
     };
   }
 
   return {
-    title: `${service.title} | Zeowl Infotech`,
+    title: `${service.title} | Ryviom IT Solutions`,
     description: service.heroDescription,
     keywords: [
       service.title,
-      'Zeowl Infotech',
+      'Ryviom IT Solutions',
       'Digital Agency',
       'Technology Studio',
       'Software Solutions',
       ...service.heroFloatingBadges.map((b) => b.text),
     ],
     openGraph: {
-      title: `${service.title} | Zeowl Infotech`,
+      title: `${service.title} | Ryviom IT Solutions`,
       description: service.heroDescription,
       type: 'article',
-      url: `https://zeowlinfotech.com/services/${service.slug}`,
-      siteName: 'Zeowl Infotech',
+      url: `https://ryviom.com/services/${service.slug}`,
+      siteName: 'Ryviom IT Solutions',
       images: [
         {
-          url: service.capabilities[0]?.image || '/logo/zeowl-logo.png',
+          url: service.capabilities[0]?.image || '/logo/ryviom-logo.png',
           width: 1200,
           height: 630,
-          alt: `${service.title} - Zeowl Infotech`,
+          alt: `${service.title} - Ryviom IT Solutions`,
         },
       ],
     },

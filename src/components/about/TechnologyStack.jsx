@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -13,6 +14,7 @@ import {
   Cpu,
   Cloud,
   Wrench,
+  CheckCircle2,
   Sparkles,
 } from 'lucide-react';
 
@@ -23,59 +25,83 @@ if (typeof window !== 'undefined') {
 const techCategories = [
   {
     id: 'frontend',
-    name: 'Frontend',
+    name: 'Frontend Development',
     icon: Code2,
-    description: 'Modern, reactive interfaces engineered for ultra-fast load times and smooth user journeys.',
-    skills: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Vue.js', 'Framer Motion'],
+    accentColor: '#0066FF', // Ryviom primary orange
+    badgeColor: 'bg-[#0066FF]',
+    textColor: 'text-[#0066FF]',
+    description: 'Modern reactive web interfaces built for high speed, flawless responsiveness, and delightful user experiences.',
+    skills: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vue.js', 'Framer Motion'],
   },
   {
     id: 'backend',
-    name: 'Backend',
+    name: 'Backend Architecture',
     icon: Server,
-    description: 'High-throughput microservices, robust architectures, and dependable REST/GraphQL APIs.',
+    accentColor: '#06182F', // Ryviom deep navy
+    badgeColor: 'bg-[#06182F]',
+    textColor: 'text-[#06182F]',
+    description: 'Scalable cloud microservices, high-concurrency APIs, and rock-solid server-side application logic.',
     skills: ['Node.js', 'Express', 'Python', 'Django', 'Laravel', 'NestJS'],
   },
   {
     id: 'database',
-    name: 'Database',
+    name: 'Database & Caching',
     icon: Database,
-    description: 'Optimized schema design, high-speed caching, and reliable multi-region replication.',
+    accentColor: '#2563EB', // Tech blue
+    badgeColor: 'bg-[#2563EB]',
+    textColor: 'text-[#2563EB]',
+    description: 'Optimized schema models, robust data security, high-throughput caching, and dependable multi-region sync.',
     skills: ['PostgreSQL', 'MongoDB', 'Redis', 'MySQL', 'Supabase', 'Firebase'],
   },
   {
     id: 'graphic-design',
-    name: 'UI/UX & Design',
+    name: 'UI/UX & Creative Design',
     icon: Palette,
-    description: 'User-centric wireframes, design systems, engaging graphics, and interactive prototypes.',
-    skills: ['Figma', 'Photoshop', 'Illustrator', 'Adobe XD', 'Brand Identity', 'Prototypes'],
+    accentColor: '#EC4899', // Vibrant magenta/pink
+    badgeColor: 'bg-[#EC4899]',
+    textColor: 'text-[#EC4899]',
+    description: 'User-centric wireframes, scalable design systems, custom visual assets, and high-fidelity interactive prototypes.',
+    skills: ['Figma', 'Photoshop', 'Illustrator', 'Adobe XD', 'Design Systems', 'Prototypes'],
   },
   {
     id: 'digital-marketing',
-    name: 'Digital Marketing',
+    name: 'Growth & Digital Marketing',
     icon: TrendingUp,
-    description: 'Data-driven campaigns, conversion-focused ad funnels, and performance SEO strategies.',
-    skills: ['Google Ads', 'Meta Ads', 'SEO', 'Analytics 4', 'Content Funnels', 'Social Ads'],
+    accentColor: '#10B981', // Emerald green
+    badgeColor: 'bg-[#10B981]',
+    textColor: 'text-[#10B981]',
+    description: 'Performance-driven advertising campaigns, SEO dominance, and high-conversion customer acquisition funnels.',
+    skills: ['Google Ads', 'Meta Ads', 'Technical SEO', 'GA4 Analytics', 'Funnels', 'Social Ads'],
   },
   {
     id: 'ai-automation',
-    name: 'AI & Automation',
+    name: 'AI & Smart Automation',
     icon: Cpu,
-    description: 'Intelligent automation workflows, autonomous agents, and enterprise AI assistants.',
-    skills: ['OpenAI', 'LangChain', 'n8n', 'Python AI', 'Custom LLMs', 'Make.com'],
+    accentColor: '#8B5CF6', // Purple/AI tone
+    badgeColor: 'bg-[#8B5CF6]',
+    textColor: 'text-[#8B5CF6]',
+    description: 'Custom intelligent AI agents, automated workflow orchestration, and generative LLM enterprise integrations.',
+    skills: ['OpenAI API', 'LangChain', 'n8n', 'Python AI', 'Custom LLMs', 'Make.com'],
   },
   {
     id: 'cloud',
-    name: 'Cloud & DevOps',
+    name: 'Cloud & DevOps Infrastructure',
     icon: Cloud,
-    description: 'Cloud-native scalable hosting, containerization, and automated CI/CD pipelines.',
+    accentColor: '#0EA5E9', // Sky blue
+    badgeColor: 'bg-[#0EA5E9]',
+    textColor: 'text-[#0EA5E9]',
+    description: 'Cloud-native infrastructure, automated CI/CD deployment pipelines, zero-downtime clustering, and monitoring.',
     skills: ['AWS', 'Google Cloud', 'Docker', 'Kubernetes', 'Vercel', 'GitHub Actions'],
   },
   {
     id: 'tools',
-    name: 'Tools & Testing',
+    name: 'QA Testing & Dev Tools',
     icon: Wrench,
-    description: 'Automated test suites, API debugging workflows, and telemetry performance tracking.',
-    skills: ['GitHub', 'Postman', 'Jest / Cypress', 'Jira', 'VS Code', 'Sentry'],
+    accentColor: '#F59E0B', // Amber
+    badgeColor: 'bg-[#F59E0B]',
+    textColor: 'text-[#F59E0B]',
+    description: 'Automated end-to-end test suites, API contracts, telemetry, and modern developer tooling.',
+    skills: ['GitHub', 'Postman', 'Jest & Cypress', 'Jira', 'VS Code', 'Sentry Error Log'],
   },
 ];
 
@@ -107,28 +133,28 @@ export default function TechnologyStack() {
             scrollTrigger: {
               trigger: headerRef.current,
               start: 'top 85%',
-              once: true,
+              toggleActions: 'play none none reverse',
             },
           }
         );
       }
 
-      // Tech cards stagger
+      // Cards Grid Staggered Reveal
       if (gridRef.current) {
         gsap.fromTo(
           gridRef.current.children,
-          { y: 35, opacity: 0, scale: 0.98 },
+          { y: 35, opacity: 0, scale: 0.96 },
           {
             y: 0,
             opacity: 1,
             scale: 1,
             duration: 0.8,
-            stagger: 0.09,
+            stagger: 0.08,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: gridRef.current,
-              start: 'top 80%',
-              once: true,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse',
             },
           }
         );
@@ -146,29 +172,48 @@ export default function TechnologyStack() {
     <section
       id="technologies"
       ref={containerRef}
-      className="relative w-full py-20 lg:py-28 font-sans overflow-hidden bg-white"
+      className="relative w-full py-20 lg:py-28 font-sans overflow-hidden bg-[#FBFBFC]"
     >
-      {/* Background Graphic with Low Opacity so cards stand out cleanly */}
-      <div 
-        className="absolute inset-0 w-full h-full pointer-events-none select-none z-0 bg-no-repeat bg-cover bg-center opacity-30"
-        style={{
-          backgroundImage: "url('/about/tech-ecosystem-bg.png')",
-        }}
-      />
+      {/* Background Graphic Elements: Subtle Grid + Tech Wave & Light Ambient Glow */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
+        {/* Subtle dot matrix texture */}
+        <div className="absolute inset-0 bg-[radial-gradient(#06182F07_1.2px,transparent_1.2px)] [background-size:24px_24px] opacity-70" />
+
+        {/* Ambient Soft Glows */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[350px] bg-gradient-to-tr from-[#0066FF]/[0.05] via-[#06182F]/[0.02] to-transparent rounded-full blur-[130px]" />
+        <div className="absolute -bottom-16 -right-16 w-80 h-80 rounded-full bg-[#0066FF]/[0.04] blur-3xl" />
+        <div className="absolute -top-16 -left-16 w-80 h-80 rounded-full bg-[#06182F]/[0.03] blur-3xl" />
+
+        {/* Delicate Tech Wave Accent Line */}
+        <svg
+          className="absolute top-1/3 left-0 w-full h-80 text-slate-200/50 opacity-40"
+          viewBox="0 0 1440 320"
+          fill="none"
+        >
+          <path
+            d="M-40,160 C320,80 440,260 720,160 C1000,60 1120,240 1480,160"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeDasharray="4 4"
+          />
+        </svg>
+      </div>
 
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         
+        {/* ======================================================== */}
         {/* Section Header */}
+        {/* ======================================================== */}
         <div
           ref={headerRef}
           className="text-center max-w-2xl mx-auto mb-12 flex flex-col items-center"
         >
           <div className="flex items-center gap-2.5 mb-2.5">
-            <div className="w-6 h-[2px] bg-[#F57E20] rounded-full" />
-            <span className="text-[#F57E20] uppercase tracking-[0.2em] text-xs font-bold">
+            <div className="w-6 h-[2px] bg-[#0066FF] rounded-full" />
+            <span className="text-[#0066FF] uppercase tracking-[0.2em] text-xs font-bold">
               MODERN TECH &amp; CREATIVE ECOSYSTEM
             </span>
-            <div className="w-6 h-[2px] bg-[#F57E20] rounded-full" />
+            <div className="w-6 h-[2px] bg-[#0066FF] rounded-full" />
           </div>
 
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.6rem] font-black text-[#06182F] tracking-tight leading-[1.18] mb-3.5">
@@ -180,15 +225,17 @@ export default function TechnologyStack() {
           </p>
         </div>
 
+        {/* ======================================================== */}
         {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12 max-w-4xl mx-auto">
+        {/* ======================================================== */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-14 max-w-4xl mx-auto">
           <button
             type="button"
             onClick={() => setActiveCategory('all')}
-            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
+            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer shadow-sm ${
               activeCategory === 'all'
-                ? 'bg-[#F57E20] text-white shadow-sm shadow-[#F57E20]/30'
-                : 'bg-white text-[#06182F]/70 border border-[#06182F]/10 hover:border-[#F57E20]/40 hover:text-[#06182F]'
+                ? 'bg-[#0066FF] text-white shadow-[#0066FF]/30'
+                : 'bg-white text-[#06182F]/70 border border-slate-200 hover:border-[#0066FF]/40 hover:text-[#06182F]'
             }`}
           >
             All Categories
@@ -198,69 +245,94 @@ export default function TechnologyStack() {
               key={cat.id}
               type="button"
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer shadow-sm ${
                 activeCategory === cat.id
-                  ? 'bg-[#F57E20] text-white shadow-sm shadow-[#F57E20]/30'
-                  : 'bg-white text-[#06182F]/70 border border-[#06182F]/10 hover:border-[#F57E20]/40 hover:text-[#06182F]'
+                  ? 'bg-[#0066FF] text-white shadow-[#0066FF]/30'
+                  : 'bg-white text-[#06182F]/70 border border-slate-200 hover:border-[#0066FF]/40 hover:text-[#06182F]'
               }`}
             >
-              {cat.name}
+              {cat.name.split(' ')[0]}
             </button>
           ))}
         </div>
 
-        {/* Technology Cards Grid: Balanced, Spacious and Comfortable Size */}
+        {/* ======================================================== */}
+        {/* Pinboard / Clip-Note 3D Card Grid Layout (Compact Size)   */}
+        {/* ======================================================== */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-7"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-6 pt-3"
         >
           {displayedCategories.map((cat) => {
             const IconComp = cat.icon;
             return (
               <div
                 key={cat.id}
-                className="group relative bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-[#06182F]/[0.08] hover:border-[#F57E20]/60 shadow-[0_6px_22px_rgba(6,24,47,0.04)] hover:shadow-[0_16px_40px_rgba(245,126,32,0.13)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between"
+                className="group relative bg-[#F8FAFC] rounded-[22px] p-5 sm:p-5.5 shadow-[0_8px_22px_rgba(15,23,42,0.06),0_2px_6px_rgba(15,23,42,0.03)] hover:shadow-[0_16px_35px_rgba(15,23,42,0.11),0_4px_12px_rgba(0,102,255,0.1)] border border-slate-200/90 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between"
               >
-                <div>
-                  {/* Category Header */}
-                  <div className="flex items-center gap-3.5 mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#06182F]/[0.03] border border-[#06182F]/[0.08] flex items-center justify-center text-[#06182F] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#F57E20] group-hover:text-white group-hover:border-[#F57E20] group-hover:shadow-[0_0_16px_rgba(245,126,32,0.3)] shrink-0">
-                      <IconComp className="w-5 h-5 sm:w-5.5 sm:h-5.5" strokeWidth={1.9} />
-                    </div>
+                {/* ---------------------------------------------------- */}
+                {/* TOP CLIP / HANGING TAB (Compact Pin)                 */}
+                {/* ---------------------------------------------------- */}
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center justify-center z-20">
+                  <div 
+                    className="w-13 h-3.5 sm:w-14 sm:h-3.5 rounded-full shadow-[0_3px_8px_rgba(0,0,0,0.16)] border border-white/60 transition-transform duration-300 group-hover:scale-105"
+                    style={{ backgroundColor: cat.accentColor }}
+                  />
+                </div>
 
-                    <div>
-                      <h3 className="font-heading text-lg font-bold text-[#06182F] tracking-tight leading-snug">
-                        {cat.name}
-                      </h3>
-                      <span className="text-[11px] font-bold text-[#F57E20] uppercase tracking-wider">
-                        {cat.skills.length} Core Tools
-                      </span>
+                <div>
+                  {/* Headline & Icon Row */}
+                  <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200/80">
+                    <h3 
+                      className="font-heading text-[13.5px] sm:text-sm font-black tracking-wider uppercase transition-colors pr-2 leading-tight"
+                      style={{ color: cat.accentColor }}
+                    >
+                      {cat.name}
+                    </h3>
+
+                    {/* Compact Icon */}
+                    <div 
+                      className="w-7.5 h-7.5 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 shadow-xs"
+                      style={{ 
+                        backgroundColor: `${cat.accentColor}15`,
+                        color: cat.accentColor 
+                      }}
+                    >
+                      <IconComp className="w-4 h-4 stroke-[2.2]" />
                     </div>
                   </div>
 
-                  {/* Description */}
-                  <p className="font-body text-[#566579] text-[13px] leading-[1.65] mb-4.5 font-normal">
+                  {/* Body Description */}
+                  <p className="font-body text-[#566579] text-xs sm:text-[12.5px] leading-relaxed mb-3.5 font-normal">
                     {cat.description}
                   </p>
 
-                  {/* Skill Badges */}
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3">
+                  {/* Skills / Tools Pills */}
+                  <div className="flex flex-wrap gap-1 sm:gap-1.5 mb-1.5">
                     {cat.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="font-body inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#F8FAFC] border border-[#06182F]/[0.06] text-xs font-semibold text-[#06182F] group-hover:border-[#F57E20]/30 transition-colors"
+                        className="font-body inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-[#06182F] shadow-[0_1px_2px_rgba(0,0,0,0.02)] group-hover:border-slate-300 transition-colors"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#F57E20]" />
+                        <span 
+                          className="w-1.5 h-1.5 rounded-full" 
+                          style={{ backgroundColor: cat.accentColor }}
+                        />
                         <span>{skill}</span>
                       </span>
                     ))}
                   </div>
                 </div>
 
-                {/* Bottom Status */}
-                <div className="mt-5 pt-3.5 border-t border-[#06182F]/[0.06] flex items-center justify-between text-xs font-bold text-[#06182F]/40 group-hover:text-[#F57E20] transition-colors">
-                  <span className="uppercase tracking-wider text-[11px]">ENTERPRISE GRADE</span>
-                  <Sparkles className="w-3.5 h-3.5" />
+                {/* Bottom Footer Details */}
+                <div className="mt-3.5 pt-2.5 border-t border-slate-200/80 flex items-center justify-between text-[10.5px] font-bold text-[#64748B] group-hover:text-[#06182F] transition-colors">
+                  <span className="uppercase tracking-wider">
+                    {cat.skills.length} CORE TOOLS
+                  </span>
+                  <Sparkles 
+                    className="w-3 h-3"
+                    style={{ color: cat.accentColor }}
+                  />
                 </div>
               </div>
             );

@@ -82,7 +82,6 @@ const servicesList = [
   { name: 'Video Editing', href: '/services/video-editing' },
   { name: 'AI Automation', href: '/services/ai-automation' },
   { name: 'Branding', href: '/services/branding' },
-  { name: 'Influencer Marketing', href: '/services/influencer-marketing' },
 ];
 
 const socialLinks = [
@@ -101,7 +100,7 @@ export default function Footer() {
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
         <img
           src="/footer-bg.png"
-          alt="Zeowl Footer Wave Background"
+          alt="Ryviom Footer Wave Background"
           className="w-full h-full object-cover object-bottom block opacity-35"
           loading="lazy"
         />
@@ -114,7 +113,7 @@ export default function Footer() {
       <div className="absolute inset-0 bg-gradient-to-b from-[#040D1A]/98 via-[#040D1A]/85 to-[#040D1A]/40 pointer-events-none z-10" />
 
       {/* Subtle glowing accent highlight at top border */}
-      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF7900]/50 to-transparent pointer-events-none z-10" />
+      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#0066FF]/50 to-transparent pointer-events-none z-10" />
 
       {/* ======================================================== */}
       {/* 3. MAIN FOOTER CONTENT (4 COLUMNS DESKTOP)               */}
@@ -131,13 +130,13 @@ export default function Footer() {
           {/* COLUMN 1: BRAND IDENTITY & SOCIALS (4 Cols)          */}
           {/* ---------------------------------------------------- */}
           <motion.div variants={fadeInUp} className="lg:col-span-4 flex flex-col items-start pr-0 lg:pr-4">
-            {/* Logo - User Official Zeowl Logo */}
+            {/* Logo - User Official Ryviom Logo */}
             <Link href="/" className="inline-block mb-5 group focus:outline-none">
               <div className="relative">
                 <img
-                  src="/logo/zeowl-footer-logo.png"
-                  alt="Zeowl Infotech"
-                  className="h-20 sm:h-24 md:h-28 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] filter drop-shadow-[0_4px_16px_rgba(245,126,32,0.2)]"
+                  src="/logo/ryviom-logo-white.png"
+                  alt="Ryviom IT Solutions"
+                  className="h-20 sm:h-24 md:h-28 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] filter drop-shadow-[0_4px_16px_rgba(0,102,255,0.2)]"
                 />
               </div>
             </Link>
@@ -157,8 +156,8 @@ export default function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Follow Zeowl Infotech on ${social.name}`}
-                    className="w-10 h-10 rounded-full bg-white/10 border border-white/20 hover:border-[#FF7900] hover:bg-[#FF7900] text-white hover:text-white backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-[0_4px_16px_rgba(255,121,0,0.45)] hover:-translate-y-1 hover:scale-110 group cursor-pointer focus:outline-none"
+                    aria-label={`Follow Ryviom IT Solutions on ${social.name}`}
+                    className="w-10 h-10 rounded-full bg-white/10 border border-white/20 hover:border-[#0066FF] hover:bg-[#0066FF] text-white hover:text-white backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-[0_4px_16px_rgba(0,102,255,0.45)] hover:-translate-y-1 hover:scale-110 group cursor-pointer focus:outline-none"
                   >
                     <IconComponent className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />
                   </a>
@@ -178,19 +177,19 @@ export default function Footer() {
                 Quick Links
               </h4>
               {/* Minimal Orange Underline Accent */}
-              <div className="w-8 h-[2.5px] bg-gradient-to-r from-[#FF7900] to-[#FFA726] rounded-full mt-2.5 mb-5" />
+              <div className="w-8 h-[2.5px] bg-gradient-to-r from-[#0066FF] to-[#00D2FF] rounded-full mt-2.5 mb-5" />
 
               <ul className="space-y-2.5 w-full">
                 {quickLinks.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="group flex items-center justify-between text-[14px] sm:text-[14.5px] text-[#E2E8F0] hover:text-[#FF7900] font-normal transition-all duration-300"
+                      className="group flex items-center justify-between text-[14px] sm:text-[14.5px] text-[#E2E8F0] hover:text-[#0066FF] font-normal transition-all duration-300"
                     >
                       <span className="group-hover:translate-x-1 transition-transform duration-300">
                         {link.name}
                       </span>
-                      <ChevronRight className="w-3.5 h-3.5 text-[#FF7900]/70 group-hover:text-[#FF7900] group-hover:translate-x-1 transition-all duration-300 shrink-0" />
+                      <ChevronRight className="w-3.5 h-3.5 text-[#0066FF]/70 group-hover:text-[#0066FF] group-hover:translate-x-1 transition-all duration-300 shrink-0" />
                     </Link>
                   </li>
                 ))}
@@ -203,19 +202,19 @@ export default function Footer() {
                 Our Services
               </h4>
               {/* Minimal Orange Underline Accent */}
-              <div className="w-8 h-[2.5px] bg-gradient-to-r from-[#FF7900] to-[#FFA726] rounded-full mt-2.5 mb-5" />
+              <div className="w-8 h-[2.5px] bg-gradient-to-r from-[#0066FF] to-[#00D2FF] rounded-full mt-2.5 mb-5" />
 
               <ul className="grid grid-cols-1 gap-2.5 w-full">
                 {servicesList.map((service) => (
                   <li key={service.name}>
                     <Link
                       href={service.href}
-                      className="group flex items-center justify-between text-[14px] sm:text-[14.5px] text-[#E2E8F0] hover:text-[#FF7900] font-normal transition-all duration-300"
+                      className="group flex items-center justify-between text-[14px] sm:text-[14.5px] text-[#E2E8F0] hover:text-[#0066FF] font-normal transition-all duration-300"
                     >
                       <span className="group-hover:translate-x-1 transition-transform duration-300">
                         {service.name}
                       </span>
-                      <ChevronRight className="w-3.5 h-3.5 text-[#FF7900]/70 group-hover:text-[#FF7900] group-hover:translate-x-1 transition-all duration-300 shrink-0" />
+                      <ChevronRight className="w-3.5 h-3.5 text-[#0066FF]/70 group-hover:text-[#0066FF] group-hover:translate-x-1 transition-all duration-300 shrink-0" />
                     </Link>
                   </li>
                 ))}
@@ -232,26 +231,26 @@ export default function Footer() {
                 Get In Touch
               </h4>
               {/* Minimal Orange Underline Accent */}
-              <div className="w-8 h-[2.5px] bg-gradient-to-r from-[#FF7900] to-[#FFA726] rounded-full mt-2.5 mb-5" />
+              <div className="w-8 h-[2.5px] bg-gradient-to-r from-[#0066FF] to-[#00D2FF] rounded-full mt-2.5 mb-5" />
 
               {/* Contact Information List */}
               <ul className="space-y-4 w-full">
                 {/* Phone Numbers */}
                 <li>
                   <div className="flex items-start gap-3.5 text-[14px] sm:text-[14.5px] text-[#FFFFFF]">
-                    <div className="w-10 h-10 rounded-full bg-[#FF7900]/20 border border-[#FF7900]/40 flex items-center justify-center text-[#FF7900] shadow-sm shrink-0 mt-0.5">
+                    <div className="w-10 h-10 rounded-full bg-[#0066FF]/20 border border-[#0066FF]/40 flex items-center justify-center text-[#0066FF] shadow-sm shrink-0 mt-0.5">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col gap-1">
                       <a
                         href="tel:+916352524266"
-                        className="font-semibold tracking-wide text-white hover:text-[#FF7900] transition-colors duration-200"
+                        className="font-semibold tracking-wide text-white hover:text-[#0066FF] transition-colors duration-200"
                       >
                         +91 63525 24266
                       </a>
                       <a
                         href="tel:+916351112096"
-                        className="font-semibold tracking-wide text-white hover:text-[#FF7900] transition-colors duration-200"
+                        className="font-semibold tracking-wide text-white hover:text-[#0066FF] transition-colors duration-200"
                       >
                         +91 63511 12096
                       </a>
@@ -262,21 +261,21 @@ export default function Footer() {
                 {/* Email */}
                 <li>
                   <a
-                    href="mailto:info.zeowlinfotech@gmail.com"
-                    className="group flex items-center gap-3.5 text-[14px] sm:text-[14.5px] text-[#FFFFFF] hover:text-[#FF7900] transition-colors duration-300"
+                    href="mailto:info.ryviom@gmail.com"
+                    className="group flex items-center gap-3.5 text-[14px] sm:text-[14.5px] text-[#FFFFFF] hover:text-[#0066FF] transition-colors duration-300"
                   >
                     <div className="w-10 h-10 rounded-full bg-[#168CFF]/20 border border-[#168CFF]/40 flex items-center justify-center text-[#38BDF8] group-hover:text-white group-hover:bg-[#168CFF] transition-all duration-300 shadow-sm shrink-0">
                       <Mail className="w-4 h-4" />
                     </div>
-                    <span className="font-medium tracking-wide break-all text-white group-hover:text-[#FF7900] transition-colors">
-                      info.zeowlinfotech@gmail.com
+                    <span className="font-medium tracking-wide break-all text-white group-hover:text-[#0066FF] transition-colors">
+                      info.ryviom@gmail.com
                     </span>
                   </a>
                 </li>
 
                 {/* Location */}
                 <li className="flex items-center gap-3.5 text-[14px] sm:text-[14.5px] text-[#FFFFFF]">
-                  <div className="w-10 h-10 rounded-full bg-[#FF7900]/20 border border-[#FF7900]/40 flex items-center justify-center text-[#FF7900] shadow-sm shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#0066FF]/20 border border-[#0066FF]/40 flex items-center justify-center text-[#0066FF] shadow-sm shrink-0">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <span className="font-medium leading-snug text-white">
@@ -301,7 +300,7 @@ export default function Footer() {
               <div className="inline-flex flex-col items-start lg:items-end select-none">
                 <div className="flex items-center gap-2">
                   <span
-                    className="text-[#FF7900] text-2xl sm:text-3xl leading-none drop-shadow-[0_2px_12px_rgba(255,121,0,0.4)]"
+                    className="text-[#0066FF] text-2xl sm:text-3xl leading-none drop-shadow-[0_2px_12px_rgba(0,102,255,0.4)]"
                     style={{
                       fontFamily: 'var(--font-caveat), "Caveat", cursive',
                       fontWeight: 700,
@@ -313,18 +312,18 @@ export default function Footer() {
                 {/* Minimal Curved Hand-drawn Accent Line */}
                 <svg
                   viewBox="0 0 120 18"
-                  className="w-28 sm:w-32 mt-1 text-[#FF7900]"
+                  className="w-28 sm:w-32 mt-1 text-[#0066FF]"
                   fill="none"
                 >
                   <path
                     d="M 3 12 C 40 4, 80 15, 115 5"
-                    stroke="#FF7900"
+                    stroke="#0066FF"
                     strokeWidth="2"
                     strokeLinecap="round"
                   />
                   <path
                     d="M 108 2 L 117 5 L 112 12"
-                    stroke="#FF7900"
+                    stroke="#0066FF"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -338,7 +337,7 @@ export default function Footer() {
         {/* ======================================================== */}
         {/* 5. THIN SUBTLE DIVIDER                                   */}
         {/* ======================================================== */}
-        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 via-[#FF7900]/40 to-transparent my-10 sm:my-12" />
+        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 via-[#0066FF]/40 to-transparent my-10 sm:my-12" />
 
         {/* ======================================================== */}
         {/* 6. BOTTOM BAR: COPYRIGHT & LEGAL LINKS                   */}
@@ -347,7 +346,7 @@ export default function Footer() {
           {/* Left: Copyright */}
           <div>
             © {new Date().getFullYear()}{' '}
-            <span className="text-white font-semibold">Zeowl Infotech</span>. All
+            <span className="text-white font-semibold">Ryviom IT Solutions</span>. All
             Rights Reserved.
           </div>
 
@@ -355,21 +354,21 @@ export default function Footer() {
           <div className="flex items-center flex-wrap justify-center gap-y-2">
             <Link
               href="/privacy"
-              className="hover:text-[#FF7900] transition-colors duration-200"
+              className="hover:text-[#0066FF] transition-colors duration-200"
             >
               Privacy Policy
             </Link>
             <span className="w-[1px] h-3 bg-white/20 mx-3" />
             <Link
               href="/terms"
-              className="hover:text-[#FF7900] transition-colors duration-200"
+              className="hover:text-[#0066FF] transition-colors duration-200"
             >
               Terms & Conditions
             </Link>
             <span className="w-[1px] h-3 bg-white/20 mx-3" />
             <Link
               href="/sitemap"
-              className="hover:text-[#FF7900] transition-colors duration-200"
+              className="hover:text-[#0066FF] transition-colors duration-200"
             >
               Sitemap
             </Link>

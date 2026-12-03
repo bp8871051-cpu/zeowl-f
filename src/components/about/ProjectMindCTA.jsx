@@ -1,48 +1,30 @@
 'use client';
 
 import React, { useRef } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Send, Play, Handshake } from 'lucide-react';
+import { 
+  ArrowRight, 
+  BookOpen, 
+  RotateCw, 
+  Download, 
+  Calendar, 
+  FileText, 
+  Sparkles
+} from 'lucide-react';
 import Link from 'next/link';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-// Custom Bespoke Icons matching mockup exactly
-function CodeBracketsIcon({ className = 'w-7 h-7 text-[#FF7A18]' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="16 18 22 12 16 6" />
-      <polyline points="8 6 2 12 8 18" />
-    </svg>
-  );
-}
-
-function LayersStackIcon({ className = 'w-7 h-7 text-[#FF7A18]' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <polygon points="12 2 2 7 12 12 22 7 12 2" />
-      <polyline points="2 17 12 22 22 17" />
-      <polyline points="2 12 12 17 22 12" />
-    </svg>
-  );
-}
-
-function CloudInfrastructureIcon({ className = 'w-7 h-7 text-[#FF7A18]' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
-    </svg>
-  );
-}
-
 export default function ProjectMindCTA() {
   const sectionRef = useRef(null);
   const leftColRef = useRef(null);
-  const rightColRef = useRef(null);
+  const brochureRef = useRef(null);
+  const actionButtonsRef = useRef(null);
 
   useGSAP(
     () => {
@@ -52,7 +34,7 @@ export default function ProjectMindCTA() {
 
       if (prefersReducedMotion) return;
 
-      // Left content reveal
+      // 1. Left content reveal
       if (leftColRef.current) {
         gsap.fromTo(
           leftColRef.current.children,
@@ -61,32 +43,52 @@ export default function ProjectMindCTA() {
             x: 0,
             opacity: 1,
             duration: 0.85,
-            stagger: 0.12,
+            stagger: 0.1,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 82%',
-              once: true,
+              start: 'top 85%',
+              toggleActions: 'play none none reverse',
             },
           }
         );
       }
 
-      // Right list reveal
-      if (rightColRef.current) {
+      // 2. 3D Brochure Entrance and Tilt
+      if (brochureRef.current) {
         gsap.fromTo(
-          rightColRef.current.children,
-          { x: 35, opacity: 0 },
+          brochureRef.current,
+          { y: 35, opacity: 0, scale: 0.94 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.9,
+            ease: 'back.out(1.5)',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      }
+
+      // 3. Staggered Pill Buttons on Right
+      if (actionButtonsRef.current) {
+        gsap.fromTo(
+          actionButtonsRef.current.children,
+          { x: 30, opacity: 0 },
           {
             x: 0,
             opacity: 1,
-            duration: 0.85,
-            stagger: 0.14,
+            duration: 0.8,
+            stagger: 0.1,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top 82%',
-              once: true,
+              toggleActions: 'play none none reverse',
             },
           }
         );
@@ -99,155 +101,163 @@ export default function ProjectMindCTA() {
     <section
       id="project-in-mind"
       ref={sectionRef}
-      className="relative w-full py-20 sm:py-24 lg:py-32 overflow-hidden bg-white text-[#06182F] font-sans"
+      className="relative w-full py-20 sm:py-24 lg:py-32 overflow-hidden bg-[#FBFBFC] text-[#06182F] font-sans"
     >
-      {/* ======================================================== */}
-      {/* 1. EXACT USER UPLOADED ORANGE FLUID WAVE BACKGROUND      */}
-      {/* ======================================================== */}
-      <div
-        className="absolute inset-0 w-full h-full pointer-events-none select-none z-0 bg-no-repeat bg-cover bg-center opacity-45"
-        style={{
-          backgroundImage: "url('/about-cta-wave-bg.jpg')",
-        }}
-        aria-hidden="true"
-      />
+      {/* Clean Modern Branded Background: Soft Waves & Blueprint Dots */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0 bg-gradient-to-b from-[#F8FAFC] via-[#FFFFFF] to-[#F1F5F9]">
+        <div className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#0066FF]/[0.05] blur-[110px]" />
+        <div className="absolute -bottom-24 -right-24 w-[460px] h-[460px] rounded-full bg-[#00D2FF]/[0.06] blur-[120px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(#06182F08_1.2px,transparent_1.2px)] [background-size:24px_24px] opacity-70" />
+      </div>
 
-      {/* Ambient center subtle glow */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[900px] h-[400px] bg-gradient-to-r from-white/80 via-white/40 to-white/80 pointer-events-none z-0 blur-[60px]"
-        aria-hidden="true"
-      />
-
-      {/* ======================================================== */}
-      {/* 2. MAIN 2-COLUMN SPLIT CONTAINER                         */}
-      {/* ======================================================== */}
-      <div className="max-w-[1360px] mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+      {/* Main Content Layout directly rendered without outer white card box */}
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
           {/* ==================================================== */}
-          {/* LEFT COLUMN: Headings, Subtext and 2 CTA Buttons     */}
+          {/* 1. LEFT COLUMN: Headline, Details, Button            */}
           {/* ==================================================== */}
-          <div ref={leftColRef} className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
-            
-            {/* Tagline Badge with Handshake Icon */}
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="text-[#FF7A18]">
-                <Handshake className="w-5 h-5 text-[#FF7A18]" />
-              </span>
-              <span className="text-[12px] sm:text-xs font-black uppercase tracking-[0.22em] text-[#06182F]">
-                LET&apos;S BUILD TOGETHER
-              </span>
-              <span className="w-8 h-[2px] bg-[#FF7A18] rounded-full inline-block ml-1" />
+          <div 
+            ref={leftColRef}
+            className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left"
+          >
+            {/* Tag / Eyebrow */}
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 backdrop-blur-md border border-blue-100 shadow-sm text-[#0066FF] text-xs font-bold tracking-wider uppercase mb-4">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Company Overview</span>
             </div>
 
-            {/* Main Heading with Orange "Mind?" + Hand-drawn Curve */}
-            <div className="relative mb-5">
-              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black text-[#06182F] tracking-tight leading-[1.15]">
-                Have a Project in{' '}
-                <span className="relative inline-block text-[#FF7A18]">
-                  Mind?
-                  {/* Subtle Underline Curve Graphic matching mockup */}
-                  <svg
-                    viewBox="0 0 160 20"
-                    className="absolute -bottom-2.5 left-0 w-full h-auto text-[#FF7A18] overflow-visible pointer-events-none"
-                    fill="none"
-                  >
-                    <path
-                      d="M 5 8 C 50 18, 110 18, 155 8"
-                      stroke="#FF7A18"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </h2>
+            {/* Big Section Title */}
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-black text-[#06182F] tracking-tight leading-[1.15] mb-3.5">
+              Have a Project <br className="hidden sm:inline" />
+              <span className="text-[#0066FF]">in Mind?</span>
+            </h2>
+
+            {/* Document / Edition Title */}
+            <h3 className="font-heading text-base sm:text-lg font-bold text-[#06182F] mb-3">
+              Ryviom IT Solutions Profile &amp; Case Studies
+            </h3>
+
+            {/* Meta details with icons */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-medium text-[#64748B] mb-7">
+              <span className="inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-xs px-3 py-1 rounded-full border border-slate-200/60 shadow-2xs">
+                <Calendar className="w-3.5 h-3.5 text-[#0066FF]" />
+                <span>Latest Edition 2026</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-xs px-3 py-1 rounded-full border border-slate-200/60 shadow-2xs">
+                <FileText className="w-3.5 h-3.5 text-[#0066FF]" />
+                <span>PDF • 4.5 MB</span>
+              </span>
             </div>
 
-            {/* Subtext description */}
-            <p className="font-body text-[#566579] text-base sm:text-lg leading-relaxed font-normal mb-8 sm:mb-9 max-w-xl">
-              From custom software to intelligent automation, we turn your ideas into powerful digital solutions.
-            </p>
-
-            {/* Action Buttons: 1 Orange Gradient Pill + 1 Outline Pill */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-              
-              {/* Button 1: Start a Conversation */}
+            {/* Dark Navy Pill Button */}
+            <div>
               <Link
                 href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#FF7A18] to-[#FF9036] hover:from-[#e5680b] hover:to-[#FF7A18] text-white font-bold text-sm sm:text-base shadow-[0_10px_25px_rgba(255,122,24,0.35)] hover:shadow-[0_14px_30px_rgba(255,122,24,0.45)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] group cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full bg-[#06182F] hover:bg-[#0066FF] text-white text-xs sm:text-sm font-bold tracking-wider uppercase shadow-[0_10px_25px_rgba(6,24,47,0.25)] hover:shadow-[0_12px_28px_rgba(0,102,255,0.35)] transition-all duration-300 group cursor-pointer"
               >
-                <Send className="w-4 h-4 text-white -rotate-12 transition-transform duration-300 group-hover:translate-x-0.5" />
                 <span>Start a Conversation</span>
-                <span className="text-base transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </Link>
-
-              {/* Button 2: Explore Our Work */}
-              <Link
-                href="/portfolio"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white text-[#06182F] border-[1.8px] border-[#06182F]/80 hover:border-[#FF7A18] hover:text-[#FF7A18] font-bold text-sm sm:text-base shadow-[0_4px_16px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_20px_rgba(255,122,24,0.15)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-              >
-                <Play className="w-3.5 h-3.5 text-current fill-transparent" />
-                <span>Explore Our Work</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
 
           {/* ==================================================== */}
-          {/* RIGHT COLUMN: 3 Services Rows with Golden Divider    */}
+          {/* 2. CENTER COLUMN: 3D Layered Magazine / Brochure     */}
           {/* ==================================================== */}
-          <div className="lg:col-span-5 relative flex flex-col justify-center">
-            
-            {/* Elegant Vertical Divider Line on Desktop */}
-            <div className="hidden lg:block absolute -left-6 xl:-left-8 top-1/2 -translate-y-1/2 w-[2px] h-48 bg-gradient-to-b from-transparent via-[#FF7A18]/60 to-transparent pointer-events-none" />
+          <div className="lg:col-span-4 flex items-center justify-center my-4 lg:my-0">
+            <div 
+              ref={brochureRef}
+              className="relative group cursor-pointer transition-transform duration-300 hover:scale-104"
+            >
+              {/* Backing Accent Folder Page */}
+              <div className="absolute inset-0 bg-[#0066FF] rounded-2xl sm:rounded-3xl transform translate-x-3 translate-y-2.5 rotate-2 shadow-lg opacity-90 transition-transform duration-300 group-hover:translate-x-4 group-hover:translate-y-3.5 group-hover:rotate-3" />
 
-            <div ref={rightColRef} className="flex flex-col gap-7 sm:gap-8 w-full max-w-md mx-auto lg:mx-0">
-              
-              {/* Row 1: Custom Development */}
-              <div className="flex items-center gap-4 sm:gap-5 group">
-                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-white shadow-[0_6px_20px_rgba(255,122,24,0.12)] border border-orange-100 flex items-center justify-center text-[#FF7A18] group-hover:scale-105 group-hover:border-[#FF7A18]/40 transition-transform duration-300 shrink-0">
-                  <CodeBracketsIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[#FF7A18]" />
-                </div>
-                <div className="flex flex-col">
-                  <h3 className="font-heading text-lg sm:text-xl font-extrabold text-[#06182F] tracking-tight group-hover:text-[#FF7A18] transition-colors">
-                    Custom Development
-                  </h3>
-                  <p className="font-body text-[#566579] text-xs sm:text-sm font-medium">
-                    Web, Mobile &amp; Enterprise Solutions
+              {/* Main Front Booklet / Brochure Card */}
+              <div className="relative w-[210px] sm:w-[240px] md:w-[260px] bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-[0_18px_40px_rgba(6,24,47,0.18)] border border-slate-100 flex flex-col justify-between overflow-hidden">
+                
+                {/* Top Booklet Header: Logo & Edition Header */}
+                <div className="text-center pb-2.5 border-b border-slate-100">
+                  <div className="flex items-center justify-center gap-1.5 mb-1">
+                    <Image
+                      src="/logo/ryviom-emblem.png"
+                      alt="Ryviom Logo"
+                      width={24}
+                      height={24}
+                      className="object-contain"
+                    />
+                    <span className="font-heading font-black text-sm tracking-widest text-[#06182F]">
+                      RYVIOM
+                    </span>
+                  </div>
+                  <p className="text-[10px] font-bold text-[#0066FF] uppercase tracking-wider">
+                    Company Portfolio • 2026
                   </p>
                 </div>
-              </div>
 
-              {/* Row 2: AI & Automation */}
-              <div className="flex items-center gap-4 sm:gap-5 group">
-                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-white shadow-[0_6px_20px_rgba(255,122,24,0.12)] border border-orange-100 flex items-center justify-center text-[#FF7A18] group-hover:scale-105 group-hover:border-[#FF7A18]/40 transition-transform duration-300 shrink-0">
-                  <LayersStackIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[#FF7A18]" />
+                {/* Brochure Cover Image / Preview Mockup */}
+                <div className="relative w-full h-[155px] sm:h-[180px] rounded-xl overflow-hidden my-2.5 shadow-inner bg-slate-900 group">
+                  <Image
+                    src="/portfolio/mockup-web-dev.jpg"
+                    alt="Ryviom Profile Booklet"
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  {/* Gradient Overlay with Title */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#06182F]/90 via-[#06182F]/30 to-transparent flex flex-col justify-end p-3">
+                    <span className="text-[10px] font-bold text-[#0066FF] uppercase tracking-wider">
+                      Next-Gen Solutions
+                    </span>
+                    <span className="text-xs font-extrabold text-white leading-tight">
+                      Transforming Digital Reality
+                    </span>
+                  </div>
                 </div>
-                <div className="flex flex-col">
-                  <h3 className="font-heading text-lg sm:text-xl font-extrabold text-[#06182F] tracking-tight group-hover:text-[#FF7A18] transition-colors">
-                    AI &amp; Automation
-                  </h3>
-                  <p className="font-body text-[#566579] text-xs sm:text-sm font-medium">
-                    Automate, Optimize &amp; Grow Faster
-                  </p>
-                </div>
-              </div>
 
-              {/* Row 3: Cloud & DevOps */}
-              <div className="flex items-center gap-4 sm:gap-5 group">
-                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-white shadow-[0_6px_20px_rgba(255,122,24,0.12)] border border-orange-100 flex items-center justify-center text-[#FF7A18] group-hover:scale-105 group-hover:border-[#FF7A18]/40 transition-transform duration-300 shrink-0">
-                  <CloudInfrastructureIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[#FF7A18]" />
-                </div>
-                <div className="flex flex-col">
-                  <h3 className="font-heading text-lg sm:text-xl font-extrabold text-[#06182F] tracking-tight group-hover:text-[#FF7A18] transition-colors">
-                    Cloud &amp; DevOps
-                  </h3>
-                  <p className="font-body text-[#566579] text-xs sm:text-sm font-medium">
-                    Scalable, Secure &amp; Reliable Infrastructure
+                {/* Bottom Booklet Badge Footer */}
+                <div className="pt-2 text-center border-t border-slate-100">
+                  <p className="text-[9.5px] font-semibold text-[#64748B]">
+                    Official Corporate Presentation
                   </p>
                 </div>
               </div>
 
             </div>
+          </div>
+
+          {/* ==================================================== */}
+          {/* 3. RIGHT COLUMN: 3 Orange Action Pill Buttons        */}
+          {/* ==================================================== */}
+          <div 
+            ref={actionButtonsRef}
+            className="lg:col-span-3 flex flex-col gap-3.5 sm:gap-4 justify-center max-w-xs sm:max-w-sm mx-auto lg:max-w-none w-full"
+          >
+            {/* Button 1: View Presentation */}
+            <Link
+              href="/portfolio"
+              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#0066FF] to-[#0052CC] hover:from-[#06182F] hover:to-[#06182F] text-white text-xs sm:text-[13px] font-extrabold tracking-wider uppercase shadow-[0_8px_20px_rgba(0,102,255,0.25)] hover:shadow-[0_10px_25px_rgba(6,24,47,0.3)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            >
+              <BookOpen className="w-4 h-4 stroke-[2.2]" />
+              <span>View Portfolio</span>
+            </Link>
+
+            {/* Button 2: Interactive Services */}
+            <Link
+              href="/services"
+              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#06182F] text-[#06182F] hover:text-white border border-slate-200/90 text-xs sm:text-[13px] font-extrabold tracking-wider uppercase shadow-sm hover:shadow-[0_10px_25px_rgba(6,24,47,0.2)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            >
+              <RotateCw className="w-4 h-4 stroke-[2.2]" />
+              <span>Explore Services</span>
+            </Link>
+
+            {/* Button 3: Download Brochure */}
+            <Link
+              href="/contact"
+              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#06182F] hover:bg-[#0066FF] text-white text-xs sm:text-[13px] font-extrabold tracking-wider uppercase shadow-[0_8px_20px_rgba(6,24,47,0.2)] hover:shadow-[0_10px_25px_rgba(0,102,255,0.3)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            >
+              <Download className="w-4 h-4 stroke-[2.2]" />
+              <span>Download Brochure</span>
+            </Link>
           </div>
 
         </div>

@@ -28,7 +28,7 @@ export default function RotatingText() {
         return (
           <span
             key={word}
-            className={`col-start-1 row-start-1 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-[#ffaa55] ${positionClass}`}
+            className={`col-start-1 row-start-1 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] text-transparent bg-clip-text bg-gradient-to-r from-[#0066FF] via-[#00D2FF] to-[#7928CA] ${positionClass}`}
           >
             {word}
           </span>

@@ -285,9 +285,9 @@ export default function GrowthCTASection() {
               ref={eyebrowRef}
               className="inline-flex items-center gap-2.5 mb-4 sm:mb-5 select-none"
             >
-              <span className="w-2 h-2 rounded-full bg-[#f57e20] shadow-[0_0_8px_#f57e20]" />
+              <span className="w-2 h-2 rounded-full bg-[#0066FF] shadow-[0_0_8px_#0066FF]" />
               <span
-                className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#f57e20]"
+                className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#0066FF]"
                 style={{ fontFamily: 'var(--font-manrope), sans-serif' }}
               >
                 LET&apos;S BUILD SOMETHING GREAT
@@ -306,7 +306,7 @@ export default function GrowthCTASection() {
                 </span>
               </div>
               <div className="overflow-hidden">
-                <span className="block heading-line text-[#f57e20]">
+                <span className="block heading-line text-[#0066FF]">
                   Together
                 </span>
               </div>
@@ -331,7 +331,7 @@ export default function GrowthCTASection() {
               <a
                 ref={primaryBtnRef}
                 href="/contact"
-                className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-[11px] bg-[#f57e20] text-[#06182f] font-bold text-[15px] sm:text-[16px] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_10px_28px_rgba(245, 126, 32,0.45)] select-none cursor-pointer"
+                className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-[11px] bg-[#0066FF] text-[#06182f] font-bold text-[15px] sm:text-[16px] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_10px_28px_rgba(0, 102, 255,0.45)] select-none cursor-pointer"
                 style={{ fontFamily: 'var(--font-manrope), sans-serif' }}
               >
                 <span>Get a Free Consultation</span>
@@ -342,7 +342,7 @@ export default function GrowthCTASection() {
               <a
                 ref={secondaryBtnRef}
                 href="/contact?type=discuss"
-                className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-[11px] bg-white/10 backdrop-blur-md text-white font-medium text-[15px] sm:text-[16px] transition-all duration-300 select-none cursor-pointer border border-white/40 hover:border-[#f57e20] hover:text-[#f57e20] hover:bg-white/[0.15]"
+                className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-[11px] bg-white/10 backdrop-blur-md text-white font-medium text-[15px] sm:text-[16px] transition-all duration-300 select-none cursor-pointer border border-white/40 hover:border-[#0066FF] hover:text-[#0066FF] hover:bg-white/[0.15]"
                 style={{ fontFamily: 'var(--font-manrope), sans-serif' }}
               >
                 <span>Discuss Your Project</span>
@@ -360,14 +360,14 @@ export default function GrowthCTASection() {
                     ref={(el) => (benefitsRef.current[index] = el)}
                     className="benefit-item group flex items-center gap-3 select-none cursor-pointer transition-all duration-300"
                   >
-                    {/* Small circular icon: 1px solid rgba(245, 126, 32,0.75), white line icon */}
-                    <div className="w-9 h-9 rounded-full border border-[rgba(245, 126, 32,0.75)] bg-black/25 backdrop-blur-xs flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:border-[#f57e20] group-hover:shadow-[0_0_15px_rgba(245, 126, 32,0.35)]">
-                      <Icon className="w-4 h-4 text-white transition-colors duration-300 group-hover:text-[#f57e20]" />
+                    {/* Small circular icon: 1px solid rgba(0, 102, 255,0.75), white line icon */}
+                    <div className="w-9 h-9 rounded-full border border-[rgba(0, 102, 255,0.75)] bg-black/25 backdrop-blur-xs flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:border-[#0066FF] group-hover:shadow-[0_0_15px_rgba(0, 102, 255,0.35)]">
+                      <Icon className="w-4 h-4 text-white transition-colors duration-300 group-hover:text-[#0066FF]" />
                     </div>
 
                     <div className="flex flex-col">
                       <span
-                        className="text-[10px] font-bold text-[#f57e20]/90 tracking-wider"
+                        className="text-[10px] font-bold text-[#0066FF]/90 tracking-wider"
                         style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
                       >
                         {benefit.number}
@@ -401,7 +401,7 @@ export default function GrowthCTASection() {
                 className="decorative-annotation relative flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-black/40 backdrop-blur-md border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
               >
                 <div
-                  className="text-[17px] sm:text-[19px] lg:text-[21px] font-normal text-[#f57e20] leading-[1.1] tracking-wide -rotate-3"
+                  className="text-[17px] sm:text-[19px] lg:text-[21px] font-normal text-[#0066FF] leading-[1.1] tracking-wide -rotate-3"
                   style={{
                     fontFamily: 'var(--font-caveat), cursive',
                     textShadow: '0 2px 8px rgba(0,0,0,0.8)',
@@ -419,7 +419,7 @@ export default function GrowthCTASection() {
                 {/* Small curved arrow pointing toward the peak */}
                 <svg
                   viewBox="0 0 46 32"
-                  className="w-8 sm:w-10 h-6 text-[#f57e20] -rotate-12 flex-shrink-0"
+                  className="w-8 sm:w-10 h-6 text-[#0066FF] -rotate-12 flex-shrink-0"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.8"

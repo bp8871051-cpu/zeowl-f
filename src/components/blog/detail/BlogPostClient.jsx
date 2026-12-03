@@ -84,20 +84,20 @@ export default function BlogPostClient({ post }) {
           {/* Breadcrumb & Back Link */}
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 text-xs font-mono font-semibold">
             <div className="flex items-center gap-2 text-[#64748B]">
-              <Link href="/" className="hover:text-[#f57e20] transition-colors">
+              <Link href="/" className="hover:text-[#0066FF] transition-colors">
                 Home
               </Link>
               <span>/</span>
-              <Link href="/blog" className="hover:text-[#f57e20] transition-colors">
+              <Link href="/blog" className="hover:text-[#0066FF] transition-colors">
                 Blog
               </Link>
               <span>/</span>
-              <span className="text-[#f57e20] uppercase">{post.category}</span>
+              <span className="text-[#0066FF] uppercase">{post.category}</span>
             </div>
 
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1.5 text-[#06182f] hover:text-[#f57e20] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[#06182f] hover:text-[#0066FF] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to all articles</span>
@@ -106,16 +106,16 @@ export default function BlogPostClient({ post }) {
 
           {/* Badges Row */}
           <div className="flex flex-wrap items-center gap-3 mb-5">
-            <span className="px-3.5 py-1.5 rounded-full bg-[#f57e20]/10 border border-[#f57e20]/25 text-[#f57e20] text-xs font-mono font-bold tracking-wider uppercase">
+            <span className="px-3.5 py-1.5 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/25 text-[#0066FF] text-xs font-mono font-bold tracking-wider uppercase">
               {post.category}
             </span>
             <div className="flex items-center gap-1.5 text-xs font-mono text-[#64748B]">
-              <Clock className="w-3.5 h-3.5 text-[#f57e20]" />
+              <Clock className="w-3.5 h-3.5 text-[#0066FF]" />
               <span>{post.readTime}</span>
             </div>
             <span className="text-[#64748B]/40">•</span>
             <div className="flex items-center gap-1.5 text-xs font-mono text-[#64748B]">
-              <Calendar className="w-3.5 h-3.5 text-[#f57e20]" />
+              <Calendar className="w-3.5 h-3.5 text-[#0066FF]" />
               <span>{post.date}</span>
             </div>
           </div>
@@ -129,7 +129,7 @@ export default function BlogPostClient({ post }) {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-6 border-t border-[#06182f]/[0.08]">
             {/* Author details */}
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-full bg-[#06182f] text-[#f57e20] border-2 border-[#f57e20]/30 flex items-center justify-center font-heading font-black text-lg shadow-sm">
+              <div className="w-12 h-12 rounded-full bg-[#06182f] text-[#0066FF] border-2 border-[#0066FF]/30 flex items-center justify-center font-heading font-black text-lg shadow-sm">
                 {post.author.avatar || post.author.name.charAt(0)}
               </div>
               <div>
@@ -159,7 +159,7 @@ export default function BlogPostClient({ post }) {
                   </>
                 ) : (
                   <>
-                    <Share2 className="w-3.5 h-3.5 text-[#f57e20]" />
+                    <Share2 className="w-3.5 h-3.5 text-[#0066FF]" />
                     <span>Copy Link</span>
                   </>
                 )}
@@ -232,15 +232,15 @@ export default function BlogPostClient({ post }) {
 
               {/* Key Takeaways Highlight Box */}
               {post.content?.keyTakeaways && (
-                <div className="p-6 sm:p-8 rounded-[24px] bg-gradient-to-br from-[#FFF9F5] via-[#FFFDFB] to-white border border-[#f57e20]/25 shadow-xs mb-12">
-                  <div className="flex items-center gap-2 mb-4 text-[#f57e20] font-heading font-black text-sm uppercase tracking-wider font-mono">
+                <div className="p-6 sm:p-8 rounded-[24px] bg-gradient-to-br from-[#FFF9F5] via-[#FFFDFB] to-white border border-[#0066FF]/25 shadow-xs mb-12">
+                  <div className="flex items-center gap-2 mb-4 text-[#0066FF] font-heading font-black text-sm uppercase tracking-wider font-mono">
                     <Sparkles className="w-4 h-4" />
                     <span>KEY TAKEAWAYS FOR ENGINEERING LEADERS</span>
                   </div>
                   <ul className="space-y-3">
                     {post.content.keyTakeaways.map((point, idx) => (
                       <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-[#06182f] font-medium leading-relaxed">
-                        <CheckCircle2 className="w-5 h-5 text-[#f57e20] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#0066FF] shrink-0 mt-0.5" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -273,7 +273,7 @@ export default function BlogPostClient({ post }) {
                         <ul className="space-y-2.5">
                           {section.bulletPoints.map((bp, bIdx) => (
                             <li key={bIdx} className="flex items-start gap-2.5 text-sm sm:text-base text-[#06182f] font-medium">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#f57e20] mt-2.5 shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#0066FF] mt-2.5 shrink-0" />
                               <span>{bp}</span>
                             </li>
                           ))}
@@ -283,9 +283,9 @@ export default function BlogPostClient({ post }) {
 
                     {/* Quote Callout if any */}
                     {section.quote && (
-                      <div className="my-8 pl-6 border-l-4 border-[#f57e20] bg-gradient-to-r from-[#f57e20]/[0.04] to-transparent py-4 pr-4 rounded-r-2xl">
+                      <div className="my-8 pl-6 border-l-4 border-[#0066FF] bg-gradient-to-r from-[#0066FF]/[0.04] to-transparent py-4 pr-4 rounded-r-2xl">
                         <div className="flex items-start gap-3">
-                          <Quote className="w-6 h-6 text-[#f57e20] shrink-0 mt-1 opacity-70" />
+                          <Quote className="w-6 h-6 text-[#0066FF] shrink-0 mt-1 opacity-70" />
                           <p className="font-heading font-bold text-lg sm:text-xl text-[#06182f] italic leading-snug">
                             "{section.quote}"
                           </p>
@@ -317,13 +317,13 @@ export default function BlogPostClient({ post }) {
                   {prevPost ? (
                     <Link
                       href={`/blog/${prevPost.slug}`}
-                      className="p-5 rounded-2xl border border-[#06182f]/[0.08] hover:border-[#f57e20]/50 bg-white hover:bg-[#F8FAFC] transition-all group flex flex-col justify-between"
+                      className="p-5 rounded-2xl border border-[#06182f]/[0.08] hover:border-[#0066FF]/50 bg-white hover:bg-[#F8FAFC] transition-all group flex flex-col justify-between"
                     >
                       <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#64748B] mb-2 uppercase">
                         <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
                         <span>Previous Article</span>
                       </div>
-                      <h4 className="font-heading font-bold text-sm sm:text-base text-[#06182f] group-hover:text-[#f57e20] transition-colors line-clamp-2">
+                      <h4 className="font-heading font-bold text-sm sm:text-base text-[#06182f] group-hover:text-[#0066FF] transition-colors line-clamp-2">
                         {prevPost.title}
                       </h4>
                     </Link>
@@ -332,13 +332,13 @@ export default function BlogPostClient({ post }) {
                   {nextPost ? (
                     <Link
                       href={`/blog/${nextPost.slug}`}
-                      className="p-5 rounded-2xl border border-[#06182f]/[0.08] hover:border-[#f57e20]/50 bg-white hover:bg-[#F8FAFC] transition-all group flex flex-col justify-between text-right"
+                      className="p-5 rounded-2xl border border-[#06182f]/[0.08] hover:border-[#0066FF]/50 bg-white hover:bg-[#F8FAFC] transition-all group flex flex-col justify-between text-right"
                     >
                       <div className="flex items-center justify-end gap-1.5 text-xs font-mono font-bold text-[#64748B] mb-2 uppercase">
                         <span>Next Article</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                       </div>
-                      <h4 className="font-heading font-bold text-sm sm:text-base text-[#06182f] group-hover:text-[#f57e20] transition-colors line-clamp-2">
+                      <h4 className="font-heading font-bold text-sm sm:text-base text-[#06182f] group-hover:text-[#0066FF] transition-colors line-clamp-2">
                         {nextPost.title}
                       </h4>
                     </Link>
@@ -356,7 +356,7 @@ export default function BlogPostClient({ post }) {
                 {post.content?.sections && post.content.sections.length > 0 && (
                   <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#06182f]/[0.08] shadow-xs">
                     <div className="flex items-center gap-2 mb-4 text-[#06182f] font-heading font-bold text-sm uppercase tracking-wider font-mono">
-                      <BookOpen className="w-4 h-4 text-[#f57e20]" />
+                      <BookOpen className="w-4 h-4 text-[#0066FF]" />
                       <span>Table of Contents</span>
                     </div>
                     <nav className="space-y-2.5">
@@ -367,7 +367,7 @@ export default function BlogPostClient({ post }) {
                           onClick={() => setActiveSection(idx)}
                           className={`block text-xs sm:text-sm font-medium leading-snug transition-colors ${
                             activeSection === idx
-                              ? 'text-[#f57e20] font-bold pl-2 border-l-2 border-[#f57e20]'
+                              ? 'text-[#0066FF] font-bold pl-2 border-l-2 border-[#0066FF]'
                               : 'text-[#64748B] hover:text-[#06182f]'
                           }`}
                         >
@@ -381,7 +381,7 @@ export default function BlogPostClient({ post }) {
                 {/* 2. Author Profile Card */}
                 <div className="p-6 rounded-2xl bg-white border border-[#06182f]/[0.08] shadow-xs">
                   <div className="flex items-center gap-3.5 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-[#06182f] text-[#f57e20] font-heading font-black text-lg flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-[#06182f] text-[#0066FF] font-heading font-black text-lg flex items-center justify-center">
                       {post.author.avatar || post.author.name.charAt(0)}
                     </div>
                     <div>
@@ -400,7 +400,7 @@ export default function BlogPostClient({ post }) {
                   </p>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#f57e20] hover:text-[#06182f] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0066FF] hover:text-[#06182f] transition-colors"
                   >
                     <span>Connect with Team</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -409,8 +409,8 @@ export default function BlogPostClient({ post }) {
 
                 {/* 3. Need Custom Tech Solutions? Consultation CTA */}
                 <div className="p-7 rounded-2xl bg-gradient-to-br from-[#06182f] to-[#0A2647] text-white shadow-md relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#f57e20]/20 rounded-full blur-2xl pointer-events-none" />
-                  <span className="px-3 py-1 rounded-full bg-white/10 text-[#f57e20] text-[11px] font-mono font-bold uppercase tracking-wider inline-block mb-3">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#0066FF]/20 rounded-full blur-2xl pointer-events-none" />
+                  <span className="px-3 py-1 rounded-full bg-white/10 text-[#0066FF] text-[11px] font-mono font-bold uppercase tracking-wider inline-block mb-3">
                     CONSULTATION
                   </span>
                   <h4 className="font-heading font-black text-xl text-white tracking-tight mb-2">
@@ -421,7 +421,7 @@ export default function BlogPostClient({ post }) {
                   </p>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#f57e20] hover:bg-white text-white hover:text-[#06182f] font-bold text-xs rounded-full transition-all duration-300 shadow-md cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#0066FF] hover:bg-white text-white hover:text-[#06182f] font-bold text-xs rounded-full transition-all duration-300 shadow-md cursor-pointer"
                   >
                     <span>Start Your Project</span>
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -441,7 +441,7 @@ export default function BlogPostClient({ post }) {
           <div className="max-w-[1240px] w-[92%] mx-auto">
             <div className="flex items-center justify-between mb-10">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#f57e20]">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0066FF]">
                   CONTINUE READING
                 </span>
                 <h3 className="font-heading font-black text-2xl sm:text-3xl text-[#06182f] tracking-tight mt-1">
@@ -450,7 +450,7 @@ export default function BlogPostClient({ post }) {
               </div>
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#f57e20] hover:text-[#06182f] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0066FF] hover:text-[#06182f] transition-colors"
               >
                 <span>View All Articles</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -462,23 +462,23 @@ export default function BlogPostClient({ post }) {
                 <Link
                   key={related.id}
                   href={`/blog/${related.slug}`}
-                  className="group bg-white rounded-2xl border border-[#06182f]/[0.08] hover:border-[#f57e20]/50 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                  className="group bg-white rounded-2xl border border-[#06182f]/[0.08] hover:border-[#0066FF]/50 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between text-xs font-mono text-[#64748B] mb-3">
-                      <span className="text-[#f57e20] font-bold uppercase">
+                      <span className="text-[#0066FF] font-bold uppercase">
                         {related.category}
                       </span>
                       <span>{related.readTime}</span>
                     </div>
-                    <h4 className="font-heading font-bold text-base text-[#06182f] group-hover:text-[#f57e20] transition-colors line-clamp-2 mb-2">
+                    <h4 className="font-heading font-bold text-base text-[#06182f] group-hover:text-[#0066FF] transition-colors line-clamp-2 mb-2">
                       {related.title}
                     </h4>
                     <p className="text-xs text-[#64748B] line-clamp-2 leading-relaxed">
                       {related.excerpt}
                     </p>
                   </div>
-                  <div className="mt-5 pt-4 border-t border-[#06182f]/[0.06] flex items-center justify-between text-xs font-bold text-[#f57e20]">
+                  <div className="mt-5 pt-4 border-t border-[#06182f]/[0.06] flex items-center justify-between text-xs font-bold text-[#0066FF]">
                     <span>Read Article</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>

@@ -154,21 +154,6 @@ const portfolioServices = [
     imageType: 'cover',
     badge: '100% Trademark Ready • Visual Systems',
   },
-  {
-    id: 'influencer-marketing',
-    number: '10',
-    category: 'ADVOCACY & REACH',
-    title: 'Influencer Marketing',
-    description:
-      'Influencer campaigns and creator partnerships designed to connect brands with relevant audiences.',
-    tags: ['Creator Matchmaking', 'UGC', 'Campaign ROI', 'Whitelisting'],
-    cta: 'View Case Study →',
-    link: '/services/influencer-marketing',
-    icon: Users,
-    image: '/images for services/10_influencer-marketing.jpg',
-    imageType: 'cover',
-    badge: '3.6x Earned Media Value',
-  },
 ];
 
 export default function ServicesGrid() {
@@ -284,7 +269,7 @@ export default function ServicesGrid() {
       className="relative w-full pt-20 sm:pt-28 lg:pt-36 pb-12 sm:pb-16 lg:pb-24 bg-[#F7F8FA] text-[#06182f] overflow-hidden"
     >
       {/* Decorative ambient background accents */}
-      <div className="absolute top-1/4 -left-48 w-[600px] h-[600px] rounded-full bg-[#f57e20]/[0.04] blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/4 -left-48 w-[600px] h-[600px] rounded-full bg-[#0066FF]/[0.04] blur-[150px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-48 w-[700px] h-[700px] rounded-full bg-[#06182f]/[0.04] blur-[180px] pointer-events-none" />
 
       {/* Subtle fine geometric blueprint grid pattern */}
@@ -299,7 +284,7 @@ export default function ServicesGrid() {
           <div className="flex flex-col items-center md:items-start text-center md:text-left mx-auto md:mx-0">
             {/* SECTION EYEBROW */}
             <div className="inline-flex items-center gap-2.5 text-xs font-mono-tech uppercase tracking-[0.22em] text-[#06182f]/80 font-bold mb-4 px-3.5 py-1.5 rounded-full bg-[#06182f]/[0.04] border border-[#06182f]/8 shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-[#f57e20] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-pulse" />
               <span>OUR COMPLETE</span>
             </div>
 
@@ -317,12 +302,8 @@ export default function ServicesGrid() {
           </div>
         </div>
 
-        {/* 2-COLUMN BALANCED PORTFOLIO GRID
-            Desktop: 2 Columns with max width container for compact balance
-            Tablet: 2 Columns with responsive spacing
-            Mobile: 1 Column ordered 01 to 10
-        */}
-        <div className="max-w-[76rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-7 items-stretch">
+        {/* 3-COLUMN PORTFOLIO GRID (Matching 3-Column Card Reference Layout) */}
+        <div className="max-w-[88rem] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {portfolioServices.map((service, idx) => (
             <PortfolioCard
               key={service.id}

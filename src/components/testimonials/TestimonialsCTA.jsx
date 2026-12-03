@@ -27,7 +27,7 @@ export default function TestimonialsCTA() {
         <div className="max-w-3xl mx-auto flex flex-col items-center">
           {/* Main Headline */}
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-black text-[#0A1C30] tracking-tight leading-[1.15] mb-4">
-            Let&apos;s Build <span className="text-[#FF7900]">Something Great</span>
+            Let&apos;s Build <span className="text-[#0066FF]">Something Great</span>
           </h2>
 
           {/* Subtitle */}
@@ -38,7 +38,7 @@ export default function TestimonialsCTA() {
           {/* Action Button: Get Started Today → */}
           <Link
             href="/contact"
-            className="font-button inline-flex items-center justify-center gap-2.5 px-8 sm:px-10 py-4 bg-[#FF7900] text-white font-bold text-base sm:text-lg rounded-full shadow-[0_12px_30px_rgba(255,121,0,0.4)] hover:bg-[#0A1C30] hover:shadow-[0_15px_35px_rgba(10,28,48,0.25)] transition-all duration-300 group cursor-pointer"
+            className="font-button inline-flex items-center justify-center gap-2.5 px-8 sm:px-10 py-4 bg-[#0066FF] text-white font-bold text-base sm:text-lg rounded-full shadow-[0_12px_30px_rgba(0,102,255,0.4)] hover:bg-[#0A1C30] hover:shadow-[0_15px_35px_rgba(10,28,48,0.25)] transition-all duration-300 group cursor-pointer"
           >
             <span>Get Started Today</span>
             <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />

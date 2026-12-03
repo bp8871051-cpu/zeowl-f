@@ -129,7 +129,7 @@ export default function CompanyStats() {
           className="relative w-full bg-[#071A33] rounded-[2rem] p-8 sm:p-10 lg:p-12 shadow-[0_25px_60px_-15px_rgba(7,26,51,0.25)] border border-white/10 overflow-hidden"
         >
           {/* Subtle Ambient Radial Glow */}
-          <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-[#F58220]/15 rounded-full blur-[110px] pointer-events-none" />
+          <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-[#0066FF]/15 rounded-full blur-[110px] pointer-events-none" />
           <div className="absolute bottom-0 left-10 w-[350px] h-[350px] bg-[#168CFF]/15 rounded-full blur-[100px] pointer-events-none" />
 
           {/* Stats Grid */}
@@ -146,7 +146,7 @@ export default function CompanyStats() {
                   }`}
                 >
                   {/* Glowing Icon Container */}
-                  <div className="stat-icon w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/[0.06] border border-white/[0.12] flex items-center justify-center text-[#F58220] shadow-[0_0_20px_rgba(245,130,32,0.2)] mb-4 transition-transform duration-300 hover:scale-110">
+                  <div className="stat-icon w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/[0.06] border border-white/[0.12] flex items-center justify-center text-[#0066FF] shadow-[0_0_20px_rgba(245,130,32,0.2)] mb-4 transition-transform duration-300 hover:scale-110">
                     <IconComp className="w-6 h-6 sm:w-7 sm:h-7" />
                   </div>
 

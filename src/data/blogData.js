@@ -16,7 +16,7 @@ export const blogPosts = [
     readTime: '6 min read',
     date: 'Oct 04, 2026',
     author: {
-      name: 'Zeowl Tech Team',
+      name: 'Ryviom Tech Team',
       role: 'AI & Engineering Solutions',
       avatar: 'Z',
     },
@@ -41,7 +41,7 @@ export const blogPosts = [
         {
           heading: '2. Real-World Case: 1,200+ Hours Saved Monthly in Document Intelligence',
           paragraphs: [
-            'At Zeowl, we engineered a document intelligence system for an enterprise fintech client handling thousands of unstructured contracts daily. By pairing OCR tokenizers with domain-tuned LLM agents and semantic vector retrieval:',
+            'At Ryviom, we engineered a document intelligence system for an enterprise fintech client handling thousands of unstructured contracts daily. By pairing OCR tokenizers with domain-tuned LLM agents and semantic vector retrieval:',
             'The pipeline reduced manual human verification from 14 minutes per file to under 25 seconds, while pushing data extraction accuracy to 99.4%.',
           ],
           bulletPoints: [

@@ -20,7 +20,7 @@ if (typeof window !== 'undefined') {
 const milestones = [
   {
     year: '2020',
-    title: 'Founded Zeowl Infotech',
+    title: 'Founded Ryviom IT Solutions',
     desc: 'Started our journey with a bold vision for digital engineering.',
     icon: Rocket,
   },
@@ -146,11 +146,11 @@ export default function JourneyTimeline() {
           className="text-center max-w-2xl mx-auto mb-16 lg:mb-24 flex flex-col items-center"
         >
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-6 h-[2px] bg-[#F58220] rounded-full" />
-            <span className="text-[#F58220] uppercase tracking-[0.2em] text-xs font-bold">
+            <div className="w-6 h-[2px] bg-[#0066FF] rounded-full" />
+            <span className="text-[#0066FF] uppercase tracking-[0.2em] text-xs font-bold">
               EVOLUTION & GROWTH
             </span>
-            <div className="w-6 h-[2px] bg-[#F58220] rounded-full" />
+            <div className="w-6 h-[2px] bg-[#0066FF] rounded-full" />
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-black text-[#071A33] tracking-tight leading-[1.15] mb-4">
@@ -169,7 +169,7 @@ export default function JourneyTimeline() {
           <div className="hidden lg:block absolute top-[52px] left-8 right-8 h-[3px] bg-[#071A33]/[0.08] z-0">
             <div
               ref={lineRef}
-              className="h-full bg-gradient-to-r from-[#F58220] via-[#168CFF] to-[#F58220] origin-left"
+              className="h-full bg-gradient-to-r from-[#0066FF] via-[#168CFF] to-[#0066FF] origin-left"
             />
           </div>
 
@@ -183,12 +183,12 @@ export default function JourneyTimeline() {
                   className="milestone-item flex flex-col items-start lg:items-center text-left lg:text-center group"
                 >
                   {/* Icon Node */}
-                  <div className="w-14 h-14 rounded-full bg-white border-2 border-[#F58220] flex items-center justify-center text-[#F58220] shadow-[0_0_20px_rgba(245,130,32,0.2)] mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#F58220] group-hover:text-white shrink-0">
+                  <div className="w-14 h-14 rounded-full bg-white border-2 border-[#0066FF] flex items-center justify-center text-[#0066FF] shadow-[0_0_20px_rgba(245,130,32,0.2)] mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#0066FF] group-hover:text-white shrink-0">
                     <IconComp className="w-6 h-6" />
                   </div>
 
                   {/* Year Tag */}
-                  <span className="text-2xl font-black text-[#F58220] tracking-tight mb-2">
+                  <span className="text-2xl font-black text-[#0066FF] tracking-tight mb-2">
                     {m.year}
                   </span>
 

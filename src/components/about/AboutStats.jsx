@@ -132,7 +132,7 @@ export default function AboutStats() {
           className="relative w-full bg-[#06182F] rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-10 lg:p-12 shadow-[0_25px_60px_-15px_rgba(6,24,47,0.3)] border border-white/10 overflow-hidden"
         >
           {/* Subtle Ambient Radial Glows */}
-          <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-[#F57E20]/15 rounded-full blur-[120px] pointer-events-none" />
+          <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-[#0066FF]/15 rounded-full blur-[120px] pointer-events-none" />
           <div className="absolute bottom-0 left-10 w-[350px] h-[350px] bg-[#168CFF]/12 rounded-full blur-[100px] pointer-events-none" />
 
           {/* Desktop 4 columns, Mobile 2x2 grid */}
@@ -149,7 +149,7 @@ export default function AboutStats() {
                   }`}
                 >
                   {/* Glowing Orange Icon */}
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/[0.06] border border-white/[0.12] flex items-center justify-center text-[#F57E20] shadow-[0_0_20px_rgba(245,126,32,0.25)] mb-4 transition-transform duration-300 hover:scale-110">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/[0.06] border border-white/[0.12] flex items-center justify-center text-[#0066FF] shadow-[0_0_20px_rgba(0,102,255,0.25)] mb-4 transition-transform duration-300 hover:scale-110">
                     <IconComp className="w-6 h-6 sm:w-7 sm:h-7" />
                   </div>
 

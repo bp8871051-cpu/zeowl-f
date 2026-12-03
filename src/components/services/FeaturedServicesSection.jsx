@@ -63,14 +63,14 @@ export default function FeaturedServicesSection() {
               activeTab === 0
                 ? 'radial-gradient(circle, #00A3FF 0%, transparent 70%)'
                 : activeTab === 1
-                ? 'radial-gradient(circle, #F47B20 0%, transparent 70%)'
+                ? 'radial-gradient(circle, #0066FF 0%, transparent 70%)'
                 : 'radial-gradient(circle, #A855F7 0%, transparent 70%)',
           }}
         />
         <div
           className="absolute -bottom-40 -right-40 w-[650px] h-[650px] rounded-full blur-[160px] opacity-20"
           style={{
-            background: 'radial-gradient(circle, #F47B20 0%, transparent 70%)',
+            background: 'radial-gradient(circle, #0066FF 0%, transparent 70%)',
           }}
         />
 
@@ -87,8 +87,8 @@ export default function FeaturedServicesSection() {
       <div className="max-w-[88rem] w-full mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono-tech uppercase tracking-widest text-[#F47B20] font-semibold mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#F47B20]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono-tech uppercase tracking-widest text-[#0066FF] font-semibold mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-[#0066FF]" />
             <span>FEATURED HIGHLIGHTS</span>
           </div>
 
@@ -109,7 +109,7 @@ export default function FeaturedServicesSection() {
                   onClick={() => setActiveTab(index)}
                   className={`px-5 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-button font-bold tracking-wide transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? 'bg-[#F47B20] text-white shadow-[0_4px_20px_rgba(244,123,32,0.4)]'
+                      ? 'bg-[#0066FF] text-white shadow-[0_4px_20px_rgba(0,102,255,0.4)]'
                       : 'text-white/60 hover:text-white hover:bg-white/5'
                   }`}
                 >
@@ -126,13 +126,13 @@ export default function FeaturedServicesSection() {
           className="relative rounded-3xl bg-gradient-to-br from-[#09223F]/90 via-[#0B2A4E]/80 to-[#071A2F]/90 border border-white/15 backdrop-blur-2xl shadow-[0_30px_90px_rgba(0,0,0,0.5)] p-8 sm:p-12 lg:p-16 overflow-hidden"
         >
           {/* Subtle Top Indicator Line */}
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#F47B20] to-transparent opacity-80" />
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#0066FF] to-transparent opacity-80" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             {/* Left Content Column */}
             <div ref={textContentRef} className="lg:col-span-6 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 text-xs font-mono-tech text-[#F47B20] font-semibold tracking-wider uppercase mb-3">
-                <span className="w-2 h-2 rounded-full bg-[#F47B20] animate-pulse" />
+              <div className="inline-flex items-center gap-2 text-xs font-mono-tech text-[#0066FF] font-semibold tracking-wider uppercase mb-3">
+                <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-pulse" />
                 <span>{current.category}</span>
               </div>
 
@@ -146,7 +146,7 @@ export default function FeaturedServicesSection() {
 
               {/* Metric Card */}
               <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center gap-4 mb-8 w-fit">
-                <div className="text-3xl sm:text-4xl font-heading font-black text-[#F47B20]">
+                <div className="text-3xl sm:text-4xl font-heading font-black text-[#0066FF]">
                   {current.metrics.value}
                 </div>
                 <div className="text-xs sm:text-sm text-white/80 font-body">
@@ -175,7 +175,7 @@ export default function FeaturedServicesSection() {
               <div>
                 <MagneticButton
                   href={current.link}
-                  className="px-7 py-3.5 bg-[#F47B20] hover:bg-[#ff8930] text-white rounded-full shadow-[0_10px_30px_rgba(244,123,32,0.35)] flex items-center gap-2 text-sm sm:text-base group"
+                  className="px-7 py-3.5 bg-[#0066FF] hover:bg-[#0066FF] text-white rounded-full shadow-[0_10px_30px_rgba(0,102,255,0.35)] flex items-center gap-2 text-sm sm:text-base group"
                 >
                   <span>Explore {current.category}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -198,7 +198,7 @@ export default function FeaturedServicesSection() {
                       <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
                     </div>
                     <span className="text-white/40 text-[11px]">web-platform-runtime.ts</span>
-                    <span className="text-[#F47B20] font-semibold text-[10px]">99.99% SLA</span>
+                    <span className="text-[#0066FF] font-semibold text-[10px]">99.99% SLA</span>
                   </div>
 
                   <div className="space-y-2 py-4 text-white/80 leading-relaxed">
@@ -218,7 +218,7 @@ export default function FeaturedServicesSection() {
                     </p>
                     <p className="pl-4">
                       <span className="text-white/60">edgeRuntime:</span>{' '}
-                      <span className="text-[#F47B20]">true</span>,
+                      <span className="text-[#0066FF]">true</span>,
                     </p>
                     <p className="pl-4">
                       <span className="text-white/60">medianResponse:</span>{' '}
@@ -242,7 +242,7 @@ export default function FeaturedServicesSection() {
                 <div className="w-full max-w-lg aspect-[4/3] rounded-2xl bg-[#030E1C] border border-white/15 p-6 shadow-2xl flex flex-col justify-between font-mono-tech text-xs relative overflow-hidden">
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
                     <div className="flex items-center gap-2 text-white/80">
-                      <Workflow className="w-4 h-4 text-[#F47B20]" />
+                      <Workflow className="w-4 h-4 text-[#0066FF]" />
                       <span className="font-bold">Autonomous Orchestration</span>
                     </div>
                     <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px]">
@@ -260,17 +260,17 @@ export default function FeaturedServicesSection() {
                       <span className="text-white/40 text-[10px]">Webhook</span>
                     </div>
 
-                    <div className="flex justify-center -my-1 text-[#F47B20]">↓</div>
+                    <div className="flex justify-center -my-1 text-[#0066FF]">↓</div>
 
-                    <div className="p-3 rounded-xl bg-[#F47B20]/15 border border-[#F47B20]/30 flex items-center justify-between">
+                    <div className="p-3 rounded-xl bg-[#0066FF]/15 border border-[#0066FF]/30 flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <Cpu className="w-4 h-4 text-[#F47B20] animate-spin" />
+                        <Cpu className="w-4 h-4 text-[#0066FF] animate-spin" />
                         <span className="text-white font-semibold">LLM Triage & Vector Lookup</span>
                       </div>
-                      <span className="text-[#F47B20] text-[10px]">GPT-4o</span>
+                      <span className="text-[#0066FF] text-[10px]">GPT-4o</span>
                     </div>
 
-                    <div className="flex justify-center -my-1 text-[#F47B20]">↓</div>
+                    <div className="flex justify-center -my-1 text-[#0066FF]">↓</div>
 
                     <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between">
                       <div className="flex items-center gap-2">
@@ -283,7 +283,7 @@ export default function FeaturedServicesSection() {
 
                   <div className="pt-3 border-t border-white/10 text-white/50 text-[11px] flex justify-between">
                     <span>1,420 workflows processed today</span>
-                    <span className="text-[#F47B20]">0 human errors</span>
+                    <span className="text-[#0066FF]">0 human errors</span>
                   </div>
                 </div>
               )}
@@ -293,10 +293,10 @@ export default function FeaturedServicesSection() {
                 <div className="w-full max-w-lg aspect-[4/3] rounded-2xl bg-[#030E1C] border border-white/15 p-6 shadow-2xl flex flex-col justify-between font-mono-tech text-xs relative overflow-hidden">
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
                     <div className="flex items-center gap-2 text-white/80">
-                      <BarChart2 className="w-4 h-4 text-[#F47B20]" />
+                      <BarChart2 className="w-4 h-4 text-[#0066FF]" />
                       <span className="font-bold">Conversion Engine Analytics</span>
                     </div>
-                    <span className="text-[#F47B20] text-[11px] font-bold">4.2x ROAS</span>
+                    <span className="text-[#0066FF] text-[11px] font-bold">4.2x ROAS</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 py-4">
@@ -308,14 +308,14 @@ export default function FeaturedServicesSection() {
 
                     <div className="p-4 rounded-xl bg-white/[0.05] border border-white/10">
                       <div className="text-[11px] text-white/50 mb-1">Cost Per Acquisition</div>
-                      <div className="text-2xl font-heading font-extrabold text-[#F47B20]">-48%</div>
+                      <div className="text-2xl font-heading font-extrabold text-[#0066FF]">-48%</div>
                       <div className="text-[10px] text-emerald-400 mt-1">▼ highly efficient</div>
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-[#F47B20]/10 border border-[#F47B20]/20 flex items-center justify-between">
+                  <div className="p-3.5 rounded-xl bg-[#0066FF]/10 border border-[#0066FF]/20 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Palette className="w-4 h-4 text-[#F47B20]" />
+                      <Palette className="w-4 h-4 text-[#0066FF]" />
                       <span className="text-white text-xs font-semibold">Design System Tokenization</span>
                     </div>
                     <span className="text-[10px] text-white/60">Figma to Code</span>

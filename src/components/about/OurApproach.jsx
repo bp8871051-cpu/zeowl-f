@@ -131,7 +131,7 @@ export default function OurApproach() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#06182F06_1px,transparent_1px),linear-gradient(to_bottom,#06182F06_1px,transparent_1px)] bg-[size:4.5rem_4.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
       {/* Ambient Radial Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[450px] bg-[#F57E20]/[0.025] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[450px] bg-[#0066FF]/[0.025] rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-[1360px] mx-auto px-6 lg:px-12 relative z-10">
         
@@ -141,11 +141,11 @@ export default function OurApproach() {
           className="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center"
         >
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-6 h-[2px] bg-[#F57E20] rounded-full" />
-            <span className="text-[#F57E20] uppercase tracking-[0.2em] text-xs font-bold">
+            <div className="w-6 h-[2px] bg-[#0066FF] rounded-full" />
+            <span className="text-[#0066FF] uppercase tracking-[0.2em] text-xs font-bold">
               OUR METHODOLOGY
             </span>
-            <div className="w-6 h-[2px] bg-[#F57E20] rounded-full" />
+            <div className="w-6 h-[2px] bg-[#0066FF] rounded-full" />
           </div>
 
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.6rem] font-black text-[#06182F] tracking-tight leading-[1.15] mb-4">
@@ -170,16 +170,16 @@ export default function OurApproach() {
             return (
               <div
                 key={step.number}
-                className="group relative bg-[#F7F9FC] rounded-[2rem] p-8 sm:p-9 border border-[#06182F]/[0.08] hover:border-[#F57E20]/50 hover:bg-white shadow-[0_8px_25px_rgba(6,24,47,0.03)] hover:shadow-[0_20px_50px_rgba(245,126,32,0.12)] transition-all duration-400 hover:-translate-y-2 flex flex-col justify-between"
+                className="group relative bg-[#F7F9FC] rounded-[2rem] p-8 sm:p-9 border border-[#06182F]/[0.08] hover:border-[#0066FF]/50 hover:bg-white shadow-[0_8px_25px_rgba(6,24,47,0.03)] hover:shadow-[0_20px_50px_rgba(0,102,255,0.12)] transition-all duration-400 hover:-translate-y-2 flex flex-col justify-between"
               >
                 {/* Step Top Bar: Icon + Number */}
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-13 h-13 rounded-2xl bg-white border border-[#06182F]/[0.08] flex items-center justify-center text-[#F57E20] shadow-[0_4px_15px_rgba(6,24,47,0.05)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#F57E20] group-hover:text-white group-hover:shadow-[0_0_20px_rgba(245,126,32,0.3)]">
+                    <div className="w-13 h-13 rounded-2xl bg-white border border-[#06182F]/[0.08] flex items-center justify-center text-[#0066FF] shadow-[0_4px_15px_rgba(6,24,47,0.05)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0066FF] group-hover:text-white group-hover:shadow-[0_0_20px_rgba(0,102,255,0.3)]">
                       <IconComp className="w-6 h-6" strokeWidth={1.8} />
                     </div>
 
-                    <span className="font-heading text-3xl sm:text-4xl font-black text-[#06182F]/20 group-hover:text-[#F57E20] transition-colors duration-300">
+                    <span className="font-heading text-3xl sm:text-4xl font-black text-[#06182F]/20 group-hover:text-[#0066FF] transition-colors duration-300">
                       {step.number}
                     </span>
                   </div>
@@ -196,7 +196,7 @@ export default function OurApproach() {
                 </div>
 
                 {/* Bottom Step Indicator */}
-                <div className="mt-8 pt-4 border-t border-[#06182F]/[0.06] flex items-center justify-between text-xs font-bold text-[#06182F]/40 group-hover:text-[#F57E20] transition-colors">
+                <div className="mt-8 pt-4 border-t border-[#06182F]/[0.06] flex items-center justify-between text-xs font-bold text-[#06182F]/40 group-hover:text-[#0066FF] transition-colors">
                   <span className="uppercase tracking-wider">STAGE {step.number}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </div>

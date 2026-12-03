@@ -1,194 +1,64 @@
 'use client';
 
 import React, { useRef } from 'react';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { 
+  ShieldCheck, 
+  Palette, 
+  Lightbulb, 
+  Users2, 
+  Sparkles
+} from 'lucide-react';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-// Crisp, bespoke SVG icons matching user mockup exactly
-function InnovationIcon({ className = 'w-10 h-10 text-[#F57E20]' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 44 44"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path
-        d="M22 6C15.3726 6 10 11.3726 10 18C10 22.3665 12.3333 26.1887 15.8 28.25V31C15.8 32.1 16.7 33 17.8 33H26.2C27.3 33 28.2 32.1 28.2 31V28.25C31.6667 26.1887 34 22.3665 34 18C34 11.3726 28.6274 6 22 6Z"
-        stroke="currentColor"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M18 37H26"
-        stroke="currentColor"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-      />
-      <path
-        d="M19 40H25"
-        stroke="currentColor"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-      />
-      <path
-        d="M22 13V18"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function ClientCentricIcon({ className = 'w-10 h-10 text-[#F57E20]' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 44 44"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Center Person */}
-      <circle cx="22" cy="14" r="5" stroke="currentColor" strokeWidth="2.8" />
-      <path
-        d="M14 32C14 27.5817 17.5817 24 22 24C26.4183 24 30 27.5817 30 32"
-        stroke="currentColor"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-      />
-      {/* Left Person */}
-      <circle cx="11" cy="16" r="3.8" stroke="currentColor" strokeWidth="2.4" />
-      <path
-        d="M6 31C6 28.2 8.2 25.8 11 25.8"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      {/* Right Person */}
-      <circle cx="33" cy="16" r="3.8" stroke="currentColor" strokeWidth="2.4" />
-      <path
-        d="M33 25.8C35.8 25.8 38 28.2 38 31"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function QualityIcon({ className = 'w-10 h-10 text-[#F57E20]' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 44 44"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <circle cx="22" cy="22" r="6.5" stroke="currentColor" strokeWidth="2.8" />
-      <path
-        d="M22 7V11M22 33V37M7 22H11M33 22H37M11.4 11.4L14.2 14.2M29.8 29.8L32.6 32.6M11.4 32.6L14.2 29.8M29.8 14.2L32.6 11.4"
-        stroke="currentColor"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function GrowthIcon({ className = 'w-10 h-10 text-[#F57E20]' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 44 44"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Upward trend line and arrow */}
-      <path
-        d="M10 25L19 16L26 21L36 11"
-        stroke="currentColor"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M29 11H36V18"
-        stroke="currentColor"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* 3 Ascending Bar Charts */}
-      <rect
-        x="8"
-        y="28"
-        width="5.5"
-        height="8"
-        rx="2"
-        fill="currentColor"
-      />
-      <rect
-        x="18"
-        y="23"
-        width="5.5"
-        height="13"
-        rx="2"
-        fill="currentColor"
-      />
-      <rect
-        x="28"
-        y="18"
-        width="5.5"
-        height="18"
-        rx="2"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
 const coreValues = [
   {
-    id: 'innovation',
-    title: 'Innovation',
-    description: 'We embrace new ideas and technologies.',
-    Icon: InnovationIcon,
+    number: '01',
+    title: 'Integrity',
+    description:
+      'We build lasting trust through open, honest communication, unwavering transparency, and consistency in every project.',
+    icon: ShieldCheck,
+    tag: 'Core Principle',
   },
   {
-    id: 'client-centric',
-    title: 'Client-Centric',
-    description: "Our clients' success is our priority.",
-    Icon: ClientCentricIcon,
+    number: '02',
+    title: 'Thoughtful Design',
+    description:
+      'Every digital solution is intentionally crafted to balance functionality, stunning aesthetics, and long-term business value.',
+    icon: Palette,
+    tag: 'User Centric',
   },
   {
-    id: 'quality',
-    title: 'Quality',
-    description: 'We deliver excellence in every project.',
-    Icon: QualityIcon,
+    number: '03',
+    title: 'Strategic Thinking',
+    description:
+      'We combine deep tech expertise with sharp strategic insight to guide progress seamlessly from concept to reality.',
+    icon: Lightbulb,
+    tag: 'Innovation',
   },
   {
-    id: 'growth',
-    title: 'Growth',
-    description: 'We believe in long-term relationships and progress.',
-    Icon: GrowthIcon,
+    number: '04',
+    title: 'Collaboration',
+    description:
+      'We work alongside our clients with clarity and proactive support, creating an effortless partnership for long-term growth.',
+    icon: Users2,
+    tag: 'Partnership',
   },
 ];
 
 export default function CoreValues() {
   const containerRef = useRef(null);
   const headerRef = useRef(null);
-  const cardsRef = useRef(null);
+  const gridRef = useRef(null);
+  const centerCircleRef = useRef(null);
+  const mobileCenterCircleRef = useRef(null);
 
   useGSAP(
     () => {
@@ -198,7 +68,7 @@ export default function CoreValues() {
 
       if (prefersReducedMotion) return;
 
-      // Header reveal
+      // 1. Header Reveal
       if (headerRef.current) {
         gsap.fromTo(
           headerRef.current.children,
@@ -206,37 +76,91 @@ export default function CoreValues() {
           {
             y: 0,
             opacity: 1,
-            duration: 0.85,
-            stagger: 0.12,
+            duration: 0.8,
+            stagger: 0.1,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: headerRef.current,
               start: 'top 85%',
-              once: true,
+              toggleActions: 'play none none reverse',
             },
           }
         );
       }
 
-      // Cards staggered reveal (per mockup annotation: Staggered Fade Up)
-      if (cardsRef.current) {
-        const cards = cardsRef.current.children;
+      // 2. Desktop Center Circle Pop & Floating Animation
+      if (centerCircleRef.current) {
+        gsap.fromTo(
+          centerCircleRef.current,
+          { scale: 0, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.9,
+            ease: 'back.out(1.7)',
+            scrollTrigger: {
+              trigger: gridRef.current,
+              start: 'top 80%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        // Continuous subtle pulsing/floating
+        gsap.to(centerCircleRef.current, {
+          y: -5,
+          duration: 2.6,
+          repeat: -1,
+          yoyo: true,
+          ease: 'power1.inOut',
+        });
+      }
+
+      // 3. Mobile Center Circle Reveal
+      if (mobileCenterCircleRef.current) {
+        gsap.fromTo(
+          mobileCenterCircleRef.current,
+          { scale: 0.6, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.8,
+            ease: 'back.out(1.6)',
+            scrollTrigger: {
+              trigger: mobileCenterCircleRef.current,
+              start: 'top 85%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        // Subtle float for mobile circle too
+        gsap.to(mobileCenterCircleRef.current, {
+          y: -4,
+          duration: 2.6,
+          repeat: -1,
+          yoyo: true,
+          ease: 'power1.inOut',
+        });
+      }
+
+      // 4. Grid Cards Diagonal / Staggered Entrance
+      if (gridRef.current) {
+        const cards = gridRef.current.querySelectorAll('.value-card');
         gsap.fromTo(
           cards,
-          {
-            y: 45,
-            opacity: 0,
-          },
+          { y: 35, opacity: 0, scale: 0.97 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.9,
-            stagger: 0.15,
+            scale: 1,
+            duration: 0.8,
+            stagger: 0.1,
             ease: 'power3.out',
             scrollTrigger: {
-              trigger: cardsRef.current,
-              start: 'top 85%',
-              once: true,
+              trigger: gridRef.current,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse',
             },
           }
         );
@@ -249,61 +173,177 @@ export default function CoreValues() {
     <section
       id="core-values"
       ref={containerRef}
-      className="relative w-full py-20 lg:py-28 bg-[#F8FAFC] font-sans overflow-hidden"
+      className="relative w-full py-16 sm:py-20 lg:py-28 font-sans overflow-hidden bg-[#FBFBFC]"
     >
-      {/* Ambient subtle background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#F57E20]/[0.025] rounded-full blur-[130px] pointer-events-none" />
+      {/* Background Graphic Patterns & Glows */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 bg-[radial-gradient(#06182F08_1.2px,transparent_1.2px)] [background-size:24px_24px] opacity-60" />
 
-      <div className="max-w-[1360px] mx-auto px-6 lg:px-12 relative z-10">
+        {/* Ambient Warm Gradient Glows */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-gradient-to-tr from-[#0066FF]/[0.08] via-[#06182F]/[0.03] to-transparent rounded-full blur-[110px]" />
+        <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-[#0066FF]/[0.05] blur-3xl" />
+        <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-[#06182F]/[0.04] blur-3xl" />
+      </div>
+
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         
         {/* ======================================================== */}
-        {/* Section Header: Our Core Values                          */}
+        {/* SECTION HEADER: Clean Reference Typography with Ryviom Theme */}
         {/* ======================================================== */}
         <div
           ref={headerRef}
-          className="text-center max-w-2xl mx-auto mb-14 flex flex-col items-center"
+          className="flex flex-col items-center text-center mb-12 sm:mb-16 lg:mb-20"
         >
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#06182F] tracking-tight leading-[1.2] mb-3">
-            Our Core Values
+          {/* Top Pill / Badge */}
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#0066FF] text-white font-bold text-xs sm:text-[13px] tracking-wider uppercase mb-4 sm:mb-5 shadow-[0_6px_20px_rgba(0,102,255,0.32)]">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Our Core</span>
+          </div>
+
+          {/* Big Hero Wordmark */}
+          <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-[76px] font-black tracking-tight text-[#06182F] leading-none mb-3 sm:mb-4">
+            Values
           </h2>
 
-          {/* Orange Accent Bar */}
-          <div className="w-12 h-1 bg-[#F57E20] rounded-full mx-auto mb-4" />
-
-          {/* Subtitle */}
-          <p className="font-body text-[#566579] text-base sm:text-lg font-normal leading-relaxed">
-            The principles that drive everything we do.
-          </p>
+          {/* Subtitle with Orange Accent */}
+          <div className="flex items-center gap-3">
+            <span className="w-6 sm:w-8 h-[2px] bg-[#0066FF]" />
+            <p className="font-body text-[#0066FF] text-sm sm:text-base md:text-lg lg:text-xl font-bold tracking-wide">
+              What drives our company forward
+            </p>
+            <span className="w-6 sm:w-8 h-[2px] bg-[#0066FF]" />
+          </div>
         </div>
 
         {/* ======================================================== */}
-        {/* 4 Cards Grid with Staggered Fade Up Entrance             */}
+        {/* 2x2 GRID + PERFECT CIRCULAR LOGO (DESKTOP & MOBILE)      */}
         {/* ======================================================== */}
         <div
-          ref={cardsRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7"
+          ref={gridRef}
+          className="relative max-w-[1050px] mx-auto"
         >
-          {coreValues.map(({ id, title, description, Icon }) => (
+          {/* Desktop connecting lines */}
+          <div className="hidden lg:block absolute inset-0 pointer-events-none z-10">
+            <div className="absolute top-6 bottom-6 left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-transparent via-[#0066FF]/25 to-transparent" />
+            <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-transparent via-[#0066FF]/25 to-transparent" />
+          </div>
+
+          {/* 4 Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 relative z-0">
+            {coreValues.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <React.Fragment key={idx}>
+                  <div
+                    className="value-card group relative bg-white text-[#06182F] rounded-[28px] sm:rounded-[36px] p-6 sm:p-9 shadow-[0_10px_35px_rgba(6,24,47,0.06)] hover:shadow-[0_20px_50px_rgba(0,102,255,0.16)] border border-slate-100 hover:border-[#0066FF]/40 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between min-h-[230px] sm:min-h-[270px] overflow-hidden"
+                  >
+                    {/* Subtle Top Orange Hover Accent Bar */}
+                    <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0066FF] via-cyan-400 to-[#0066FF] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                    {/* Top Content: Title & Description */}
+                    <div>
+                      <div className="flex items-center justify-between mb-2.5 sm:mb-3">
+                        <h3 className="font-heading text-xl sm:text-2xl lg:text-[26px] font-black text-[#06182F] tracking-tight group-hover:text-[#0066FF] transition-colors duration-300">
+                          {item.title}
+                        </h3>
+                        <span className="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-[#475569] group-hover:bg-blue-50 group-hover:text-[#0066FF] transition-colors">
+                          {item.tag}
+                        </span>
+                      </div>
+                      <p className="font-body text-[#64748B] text-xs sm:text-sm lg:text-[15px] leading-relaxed font-normal">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    {/* Bottom Row: Number on left + Cutout Quarter-Circle Icon on right */}
+                    <div className="mt-6 sm:mt-8 pt-2 flex items-end justify-between relative">
+                      {/* Big Stylized Number */}
+                      <span className="font-heading text-3xl sm:text-4xl font-black text-[#0066FF] tracking-tight group-hover:scale-105 transition-transform duration-300">
+                        {item.number}
+                      </span>
+
+                      {/* Quarter-Circle Notch / Icon Container from user mockup */}
+                      <div className="relative -mb-4 -mr-4 sm:-mb-6 sm:-mr-6 w-16 h-16 sm:w-20 sm:h-20 rounded-tl-[28px] sm:rounded-tl-[36px] bg-[#EFF6FF] border-t-2 border-l-2 border-blue-100 flex items-center justify-center pl-1.5 pt-1.5 group-hover:bg-[#0066FF] group-hover:border-[#0066FF] transition-all duration-300 shadow-sm">
+                        <Icon className="w-6 h-6 sm:w-8 sm:h-8 text-[#0066FF] group-hover:text-white transition-colors duration-300 stroke-[2.2]" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* MOBILE & TABLET: Circular Ryviom Logo badge with Vertical Line connecting Cards */}
+                  {idx === 1 && (
+                    <div 
+                      className="lg:hidden flex flex-col items-center justify-center my-6 relative"
+                    >
+                      {/* Top Vertical Line connecting from Card 02 */}
+                      <div className="w-[2px] h-8 bg-gradient-to-b from-[#0066FF]/40 to-[#0066FF]" />
+                      
+                      {/* Circular Badge matching Desktop Exactly */}
+                      <div
+                        ref={mobileCenterCircleRef}
+                        className="relative z-10 w-24 h-24 rounded-full bg-white border-4 border-white shadow-[0_12px_30px_rgba(6,24,47,0.12),0_0_20px_rgba(0,102,255,0.18)] flex flex-col items-center justify-center p-2"
+                      >
+                        {/* Inner Orange Accent Ring */}
+                        <div className="absolute inset-1 rounded-full border border-blue-100" />
+
+                        {/* Ryviom Logo */}
+                        <div className="relative w-10 h-10 flex items-center justify-center">
+                          <Image
+                            src="/logo/ryviom-emblem.png"
+                            alt="Ryviom Logo"
+                            width={40}
+                            height={40}
+                            className="object-contain drop-shadow-sm"
+                          />
+                        </div>
+
+                        {/* Ryviom Text */}
+                        
+                      </div>
+
+                      {/* Bottom Vertical Line connecting to Card 03 */}
+                      <div className="w-[2px] h-8 bg-gradient-to-b from-[#0066FF] to-[#0066FF]/40" />
+                    </div>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
+
+          {/* ======================================================== */}
+          {/* DESKTOP CENTER CIRCLE (HUB)                              */}
+          {/* ======================================================== */}
+          <div className="hidden lg:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none items-center justify-center">
+            
+            {/* Soft Ambient Glow */}
+            <div className="absolute w-36 h-36 rounded-full bg-[#0066FF]/15 blur-xl pointer-events-none" />
+
+            {/* Clean Center Circular Badge (Exact Round Shape with Ryviom Logo) */}
             <div
-              key={id}
-              className="group relative bg-white rounded-2xl sm:rounded-[22px] p-7 sm:p-8 border border-[#06182F]/[0.06] hover:border-[#F57E20]/40 shadow-[0_4px_25px_rgba(6,24,47,0.05)] hover:shadow-[0_20px_45px_rgba(6,24,47,0.09)] transition-all duration-400 hover:-translate-y-2 flex flex-col items-center text-center"
+              ref={centerCircleRef}
+              className="pointer-events-auto relative w-28 h-28 xl:w-32 xl:h-32 rounded-full bg-white border-4 border-white shadow-[0_15px_40px_rgba(6,24,47,0.14),0_0_25px_rgba(0,102,255,0.2)] flex flex-col items-center justify-center p-3 cursor-pointer group hover:scale-105 transition-transform duration-300"
             >
-              {/* Vibrant Orange Icon */}
-              <div className="mb-4 inline-block transform group-hover:scale-110 transition-transform duration-300">
-                <Icon className="w-10 h-10 sm:w-11 sm:h-11 text-[#F57E20]" />
+              {/* Inner Solid Clean Accent Border */}
+              <div className="absolute inset-1 rounded-full border border-blue-100 group-hover:border-[#0066FF] transition-colors" />
+
+              {/* Ryviom Mascot / Logo Mark */}
+              <div className="relative w-12 h-12 xl:w-14 xl:h-14 flex items-center justify-center">
+                <Image
+                  src="/logo/ryviom-emblem.png"
+                  alt="Ryviom IT Solutions Logo"
+                  width={52}
+                  height={52}
+                  className="object-contain drop-shadow-sm group-hover:scale-110 transition-transform duration-300"
+                  priority
+                />
               </div>
 
-              {/* Title */}
-              <h3 className="font-heading text-xl lg:text-[22px] font-bold text-[#06182F] mb-2.5 tracking-tight">
-                {title}
-              </h3>
-
-              {/* Description */}
-              <p className="font-body text-[#566579] text-sm sm:text-[15px] leading-relaxed font-normal">
-                {description}
-              </p>
+              {/* Little Ryviom Brand Text */}
+              
             </div>
-          ))}
+
+          </div>
+
         </div>
 
       </div>

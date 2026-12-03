@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 
-const ZeowlCharacter = forwardRef(({ className }, ref) => {
+const RyviomCharacter = forwardRef(({ className }, ref) => {
   return (
     <div ref={ref} className={`relative w-full h-full ${className || ''}`}>
       <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
@@ -216,5 +216,5 @@ const ZeowlCharacter = forwardRef(({ className }, ref) => {
   );
 });
 
-ZeowlCharacter.displayName = 'ZeowlCharacter';
-export default ZeowlCharacter;
+RyviomCharacter.displayName = 'RyviomCharacter';
+export default RyviomCharacter;

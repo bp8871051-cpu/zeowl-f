@@ -55,18 +55,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://zeowlinfotech.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ryviom.com"),
   title: {
-    default: "Zeowl Infotech | Engineering Digital Experiences",
-    template: "%s | Zeowl Infotech",
+    default: "Ryviom IT Solutions | Engineering Digital Experiences",
+    template: "%s | Ryviom IT Solutions",
   },
   description:
-    "Zeowl Infotech is a premier software engineering & digital product studio. We specialize in bespoke web platforms, mobile applications, cloud architectures, and AI-driven automation systems.",
-  applicationName: "Zeowl Infotech",
+    "Ryviom IT Solutions is a premier software engineering & digital product studio. We specialize in bespoke web platforms, mobile applications, cloud architectures, and AI-driven automation systems.",
+  applicationName: "Ryviom IT Solutions",
   keywords: [
-    "Zeowl Infotech",
-    "Zeowl",
-    "Zeowl Infotech Vadodara",
+    "Ryviom IT Solutions",
+    "Ryviom",
+    "Ryviom IT Solutions Vadodara",
     "IT Company Vadodara",
     "Software Development Agency",
     "Web Development",
@@ -81,26 +81,26 @@ export const metadata = {
     "Cloud Architecture",
     "Digital Product Studio",
   ],
-  authors: [{ name: "Zeowl Infotech", url: "https://zeowlinfotech.com" }],
-  creator: "Zeowl Infotech",
-  publisher: "Zeowl Infotech",
+  authors: [{ name: "Ryviom IT Solutions", url: "https://ryviom.com" }],
+  creator: "Ryviom IT Solutions",
+  publisher: "Ryviom IT Solutions",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   openGraph: {
-    title: "Zeowl Infotech | Engineering Digital Experiences",
+    title: "Ryviom IT Solutions | Engineering Digital Experiences",
     description:
       "We engineer scalable digital products, high-velocity web platforms, mobile applications, and intelligent AI automation for ambitious brands worldwide.",
-    url: "https://zeowlinfotech.com",
-    siteName: "Zeowl Infotech",
+    url: "https://ryviom.com",
+    siteName: "Ryviom IT Solutions",
     images: [
       {
-        url: "/logo/zeowl-clean-logo.png",
+        url: "/logo/ryviom-logo.png",
         width: 1200,
         height: 630,
-        alt: "Zeowl Infotech - Engineering Digital Experiences",
+        alt: "Ryviom IT Solutions - Engineering Digital Experiences",
       },
     ],
     locale: "en_US",
@@ -108,11 +108,11 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zeowl Infotech | Engineering Digital Experiences",
+    title: "Ryviom IT Solutions | Engineering Digital Experiences",
     description:
       "Transform ideas into high-impact digital products. Full-stack development, UI/UX, and AI automation tailored for modern enterprises.",
-    images: ["/logo/zeowl-clean-logo.png"],
-    creator: "@zeowlinfotech",
+    images: ["/logo/ryviom-logo.png"],
+    creator: "@ryviom",
   },
   robots: {
     index: true,

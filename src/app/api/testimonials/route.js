@@ -9,13 +9,13 @@ const fallbackTestimonials = [
     client_role: 'CTO',
     company: 'FinVibe Technologies',
     content:
-      'Zeowl engineered our core transaction processing engine from scratch. Their mastery of high-throughput architecture, sub-second query tuning, and flawless UI delivery helped us onboard 150k active users without a glitch.',
+      'Ryviom engineered our core transaction processing engine from scratch. Their mastery of high-throughput architecture, sub-second query tuning, and flawless UI delivery helped us onboard 150k active users without a glitch.',
     review:
-      'Zeowl engineered our core transaction processing engine from scratch. Their mastery of high-throughput architecture, sub-second query tuning, and flawless UI delivery helped us onboard 150k active users without a glitch.',
+      'Ryviom engineered our core transaction processing engine from scratch. Their mastery of high-throughput architecture, sub-second query tuning, and flawless UI delivery helped us onboard 150k active users without a glitch.',
     rating: 5,
     avatar: '/testimonials/alexander.jpg',
     project_name: 'FinVibe SaaS Platform',
-    pdf: '/testimonials/zeowl-testimonials.pdf',
+    pdf: '/testimonials/ryviom-testimonials.pdf',
   },
   {
     id: 2,
@@ -25,13 +25,13 @@ const fallbackTestimonials = [
     client_role: 'Founder & Chief Medical Officer',
     company: 'Nova Health Corp',
     content:
-      'The mobile telehealth application built by Zeowl has transformed our patient care delivery. Fluid 60fps video, rock-solid HIPAA encryption, and intuitive design that our elderly patients find effortless to navigate.',
+      'The mobile telehealth application built by Ryviom has transformed our patient care delivery. Fluid 60fps video, rock-solid HIPAA encryption, and intuitive design that our elderly patients find effortless to navigate.',
     review:
-      'The mobile telehealth application built by Zeowl has transformed our patient care delivery. Fluid 60fps video, rock-solid HIPAA encryption, and intuitive design that our elderly patients find effortless to navigate.',
+      'The mobile telehealth application built by Ryviom has transformed our patient care delivery. Fluid 60fps video, rock-solid HIPAA encryption, and intuitive design that our elderly patients find effortless to navigate.',
     rating: 5,
     avatar: '/testimonials/elena.jpg',
     project_name: 'Nova Health Telemedicine App',
-    pdf: '/testimonials/zeowl-testimonials.pdf',
+    pdf: '/testimonials/ryviom-testimonials.pdf',
   },
   {
     id: 3,
@@ -41,13 +41,13 @@ const fallbackTestimonials = [
     client_role: 'VP of Engineering',
     company: 'AutomateIQ Solutions',
     content:
-      'Zeowl’s AI team delivered an autonomous document extraction pipeline that reduced our weekly processing overhead by over 1,200 hours. Their deterministic guardrails eliminated hallucinations completely.',
+      'Ryviom’s AI team delivered an autonomous document extraction pipeline that reduced our weekly processing overhead by over 1,200 hours. Their deterministic guardrails eliminated hallucinations completely.',
     review:
-      'Zeowl’s AI team delivered an autonomous document extraction pipeline that reduced our weekly processing overhead by over 1,200 hours. Their deterministic guardrails eliminated hallucinations completely.',
+      'Ryviom’s AI team delivered an autonomous document extraction pipeline that reduced our weekly processing overhead by over 1,200 hours. Their deterministic guardrails eliminated hallucinations completely.',
     rating: 5,
     avatar: '/testimonials/marcus.jpg',
     project_name: 'AutomateIQ Multi-Agent Engine',
-    pdf: '/testimonials/zeowl-testimonials.pdf',
+    pdf: '/testimonials/ryviom-testimonials.pdf',
   },
   {
     id: 4,
@@ -57,13 +57,13 @@ const fallbackTestimonials = [
     client_role: 'Founder',
     company: 'Patel Construction Group',
     content:
-      'Zeowl Infotech delivered our enterprise web platform with exceptional quality and strictly on time. Their engineering team is proactive, highly responsive, and brought immediate value to our business operations.',
+      'Ryviom IT Solutions delivered our enterprise web platform with exceptional quality and strictly on time. Their engineering team is proactive, highly responsive, and brought immediate value to our business operations.',
     review:
-      'Zeowl Infotech delivered our enterprise web platform with exceptional quality and strictly on time. Their engineering team is proactive, highly responsive, and brought immediate value to our business operations.',
+      'Ryviom IT Solutions delivered our enterprise web platform with exceptional quality and strictly on time. Their engineering team is proactive, highly responsive, and brought immediate value to our business operations.',
     rating: 5,
     avatar: '/testimonials/avatar-jay.jpg',
     project_name: 'Enterprise Construction Portal',
-    pdf: '/testimonials/zeowl-testimonials.pdf',
+    pdf: '/testimonials/ryviom-testimonials.pdf',
   },
   {
     id: 5,
@@ -73,13 +73,13 @@ const fallbackTestimonials = [
     client_role: 'Managing Director',
     company: 'Meridian Estates',
     content:
-      'Working with Zeowl was an outstanding experience. They engineered an intuitive, ultra-fast client portal that streamlined our property transactions and elevated our digital brand prestige.',
+      'Working with Ryviom was an outstanding experience. They engineered an intuitive, ultra-fast client portal that streamlined our property transactions and elevated our digital brand prestige.',
     review:
-      'Working with Zeowl was an outstanding experience. They engineered an intuitive, ultra-fast client portal that streamlined our property transactions and elevated our digital brand prestige.',
+      'Working with Ryviom was an outstanding experience. They engineered an intuitive, ultra-fast client portal that streamlined our property transactions and elevated our digital brand prestige.',
     rating: 5,
     avatar: '/testimonials/avatar-priya.jpg',
     project_name: 'Meridian Real Estate CRM',
-    pdf: '/testimonials/zeowl-testimonials.pdf',
+    pdf: '/testimonials/ryviom-testimonials.pdf',
   },
   {
     id: 6,
@@ -89,13 +89,13 @@ const fallbackTestimonials = [
     client_role: 'Chief Executive Officer',
     company: 'Digital Creators Hub',
     content:
-      'Exceptional communication, creative architectural direction, and immaculate attention to detail. Zeowl Infotech is an indispensable technology partner for any high-growth scale-up.',
+      'Exceptional communication, creative architectural direction, and immaculate attention to detail. Ryviom IT Solutions is an indispensable technology partner for any high-growth scale-up.',
     review:
-      'Exceptional communication, creative architectural direction, and immaculate attention to detail. Zeowl Infotech is an indispensable technology partner for any high-growth scale-up.',
+      'Exceptional communication, creative architectural direction, and immaculate attention to detail. Ryviom IT Solutions is an indispensable technology partner for any high-growth scale-up.',
     rating: 5,
     avatar: '/testimonials/avatar-karan.jpg',
     project_name: 'Creator SaaS Platform',
-    pdf: '/testimonials/zeowl-testimonials.pdf',
+    pdf: '/testimonials/ryviom-testimonials.pdf',
   },
 ];
 

@@ -19,7 +19,7 @@ export default function ProcessIntro({
       <div className="flex items-center gap-3 mb-3 sm:mb-4">
         <span
           ref={eyebrowRef}
-          className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#f57e20] select-none"
+          className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#0066FF] select-none"
           style={{
             fontFamily: 'var(--font-manrope), sans-serif',
           }}
@@ -28,7 +28,7 @@ export default function ProcessIntro({
         </span>
         <span
           ref={lineRef}
-          className="h-[2px] bg-[#f57e20] rounded-full inline-block origin-left"
+          className="h-[2px] bg-[#0066FF] rounded-full inline-block origin-left"
           style={{ width: '45px' }}
         />
       </div>
@@ -45,7 +45,7 @@ export default function ProcessIntro({
         <span className="block heading-line text-white">
           From Strategy to
         </span>
-        <span className="block heading-line text-[#f57e20]">
+        <span className="block heading-line text-[#0066FF]">
           Success
         </span>
       </h2>
@@ -67,7 +67,7 @@ export default function ProcessIntro({
         className="decorative-script flex items-center gap-2 pt-0.5 select-none"
       >
         <div
-          className="text-[16px] sm:text-[17px] lg:text-[18px] font-normal text-[#f57e20] leading-tight tracking-wide -rotate-2"
+          className="text-[16px] sm:text-[17px] lg:text-[18px] font-normal text-[#0066FF] leading-tight tracking-wide -rotate-2"
           style={{ fontFamily: 'var(--font-caveat), cursive' }}
         >
           <span className="block whitespace-nowrap">A Journey Built</span>
@@ -77,7 +77,7 @@ export default function ProcessIntro({
         {/* Small curved handwritten arrow pointing toward the process timeline */}
         <svg
           viewBox="0 0 54 34"
-          className="w-8 h-5 text-[#f57e20] -rotate-6 pointer-events-none flex-shrink-0"
+          className="w-8 h-5 text-[#0066FF] -rotate-6 pointer-events-none flex-shrink-0"
           fill="none"
           stroke="currentColor"
           strokeWidth="2"

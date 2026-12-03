@@ -63,7 +63,7 @@ export default function ContactLocations() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-neutral-200 text-xs font-bold text-[#06182F] uppercase tracking-wider mb-4">
-              <Compass className="w-3.5 h-3.5 text-[#f57e20]" />
+              <Compass className="w-3.5 h-3.5 text-[#0066FF]" />
               <span>GLOBAL FOOTPRINT</span>
             </div>
             <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#06182F] tracking-tight">
@@ -95,22 +95,22 @@ export default function ContactLocations() {
               key={loc.city}
               className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group ${
                 loc.isPrimary
-                  ? 'bg-white border-2 border-[#f57e20]/30 shadow-[0_15px_35px_rgba(245,126,32,0.08)]'
+                  ? 'bg-white border-2 border-[#0066FF]/30 shadow-[0_15px_35px_rgba(0,102,255,0.08)]'
                   : 'bg-white border border-neutral-200/80 shadow-sm hover:shadow-md'
               }`}
             >
               {loc.isPrimary && (
-                <div className="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-[#f57e20]/10 text-[#f57e20] text-[10px] font-extrabold uppercase tracking-wider">
+                <div className="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-[#0066FF]/10 text-[#0066FF] text-[10px] font-extrabold uppercase tracking-wider">
                   Headquarters
                 </div>
               )}
 
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#06182F]/5 text-[#06182F] group-hover:bg-[#f57e20] group-hover:text-white transition-all duration-300 flex items-center justify-center mb-6">
+                <div className="w-12 h-12 rounded-2xl bg-[#06182F]/5 text-[#06182F] group-hover:bg-[#0066FF] group-hover:text-white transition-all duration-300 flex items-center justify-center mb-6">
                   {loc.isPrimary ? <Building className="w-6 h-6" /> : <Globe className="w-6 h-6" />}
                 </div>
 
-                <div className="text-xs font-semibold text-[#f57e20] uppercase tracking-wider mb-1">
+                <div className="text-xs font-semibold text-[#0066FF] uppercase tracking-wider mb-1">
                   {loc.type}
                 </div>
 
@@ -121,7 +121,7 @@ export default function ContactLocations() {
 
                 <div className="space-y-2.5 text-xs text-[#475569] mb-6">
                   <div className="flex items-start gap-2.5">
-                    <MapPin className="w-4 h-4 text-[#f57e20] shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-[#0066FF] shrink-0 mt-0.5" />
                     <span>{loc.address}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
@@ -137,7 +137,7 @@ export default function ContactLocations() {
                   href={loc.mapLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#06182F] group-hover:text-[#f57e20] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#06182F] group-hover:text-[#0066FF] transition-colors"
                 >
                   <span>View Map</span>
                   <ExternalLink className="w-3.5 h-3.5" />

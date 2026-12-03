@@ -74,8 +74,8 @@ export default function WorkPreviewSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-6 border-b border-[#071A2F]/10">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-widest text-[#F47B20] font-semibold mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#F47B20]" />
+            <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-widest text-[#0066FF] font-semibold mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#0066FF]" />
               <span>PROVEN TRACK RECORD</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight text-[#071A2F]">
@@ -84,7 +84,7 @@ export default function WorkPreviewSection() {
           </div>
           <Link
             href="/#work"
-            className="inline-flex items-center gap-2 text-sm font-button font-bold text-[#F47B20] hover:text-[#071A2F] transition-colors group self-center md:self-auto"
+            className="inline-flex items-center gap-2 text-sm font-button font-bold text-[#0066FF] hover:text-[#071A2F] transition-colors group self-center md:self-auto"
           >
             <span>View All Case Studies</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -98,7 +98,7 @@ export default function WorkPreviewSection() {
               <div
                 key={project.id}
                 ref={(el) => (cardsRef.current[index] = el)}
-                className="group relative flex flex-col justify-between rounded-3xl overflow-hidden bg-[#071A2F] text-white shadow-[0_20px_50px_rgba(7,26,47,0.12)] border border-white/10 hover:border-[#F47B20]/60 transition-all duration-500 hover:-translate-y-2 cursor-pointer"
+                className="group relative flex flex-col justify-between rounded-3xl overflow-hidden bg-[#071A2F] text-white shadow-[0_20px_50px_rgba(7,26,47,0.12)] border border-white/10 hover:border-[#0066FF]/60 transition-all duration-500 hover:-translate-y-2 cursor-pointer"
               >
                 {/* Project Visual Area */}
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#0B2544]">
@@ -118,7 +118,7 @@ export default function WorkPreviewSection() {
                     <span className="px-3 py-1 rounded-full bg-[#071A2F]/80 backdrop-blur-md text-[11px] font-mono-tech text-white/90 border border-white/15">
                       {project.industry}
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-[#F47B20] text-[11px] font-mono-tech text-white font-bold shadow-[0_2px_10px_rgba(244,123,32,0.4)]">
+                    <span className="px-3 py-1 rounded-full bg-[#0066FF] text-[11px] font-mono-tech text-white font-bold shadow-[0_2px_10px_rgba(0,102,255,0.4)]">
                       {project.metric}
                     </span>
                   </div>
@@ -128,7 +128,7 @@ export default function WorkPreviewSection() {
                 <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Service Used Label */}
-                    <div className="text-xs font-mono-tech text-[#F47B20] uppercase tracking-wider mb-2">
+                    <div className="text-xs font-mono-tech text-[#0066FF] uppercase tracking-wider mb-2">
                       {project.service}
                     </div>
 
@@ -156,11 +156,11 @@ export default function WorkPreviewSection() {
                   </div>
 
                   {/* Bottom Link Row */}
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between text-sm font-button font-bold text-white group-hover:text-[#F47B20] transition-colors">
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between text-sm font-button font-bold text-white group-hover:text-[#0066FF] transition-colors">
                     <Link href="/#work" className="flex items-center gap-2">
                       <span>View Case Study</span>
                     </Link>
-                    <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-[#F47B20] text-white flex items-center justify-center transition-all duration-300 group-hover:translate-x-1">
+                    <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-[#0066FF] text-white flex items-center justify-center transition-all duration-300 group-hover:translate-x-1">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>

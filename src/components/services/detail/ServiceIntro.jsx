@@ -76,7 +76,7 @@ export default function ServiceIntro({ service }) {
       <div className="max-w-[88rem] w-full mx-auto px-6 lg:px-12">
         {/* Eyebrow */}
         <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#071D35]/5 border border-[#071D35]/10 text-xs font-mono-tech tracking-widest text-[#071D35] font-semibold uppercase mb-8">
-          <span className="w-2 h-2 rounded-full bg-[#F58220]" />
+          <span className="w-2 h-2 rounded-full bg-[#0066FF]" />
           <span>{statement.eyebrow}</span>
         </div>
 
@@ -89,9 +89,9 @@ export default function ServiceIntro({ service }) {
               className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-heading font-black tracking-tight leading-[1.12] text-[#071D35]"
             >
               WE DON'T JUST BUILD{' '}
-              <span className="text-[#F58220]">DIGITAL PRODUCTS.</span>
+              <span className="text-[#0066FF]">DIGITAL PRODUCTS.</span>
               <br className="hidden sm:inline" /> WE BUILD EXPERIENCES THAT CREATE{' '}
-              <span className="text-[#F58220]">BUSINESS VALUE.</span>
+              <span className="text-[#0066FF]">BUSINESS VALUE.</span>
             </h2>
           </div>
 
@@ -119,10 +119,10 @@ export default function ServiceIntro({ service }) {
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-3xl font-heading font-black text-[#071D35]/25 group-hover:text-[#F58220] transition-colors duration-300">
+                    <span className="text-3xl font-heading font-black text-[#071D35]/25 group-hover:text-[#0066FF] transition-colors duration-300">
                       {p.number}
                     </span>
-                    <div className="w-10 h-10 rounded-2xl bg-white border border-[#071D35]/10 shadow-sm flex items-center justify-center text-[#F58220] group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-10 h-10 rounded-2xl bg-white border border-[#071D35]/10 shadow-sm flex items-center justify-center text-[#0066FF] group-hover:scale-110 transition-transform duration-300">
                       <Icon className="w-5 h-5" />
                     </div>
                   </div>
@@ -137,7 +137,7 @@ export default function ServiceIntro({ service }) {
                 </div>
 
                 {/* Subtle active accent indicator line */}
-                <div className="w-0 group-hover:w-full h-0.5 bg-[#F58220] transition-all duration-500 mt-6" />
+                <div className="w-0 group-hover:w-full h-0.5 bg-[#0066FF] transition-all duration-500 mt-6" />
               </div>
             );
           })}

@@ -1,29 +1,13 @@
 'use client';
 
-import React from 'react';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { Sparkles, BookOpen, Clock, TrendingUp } from 'lucide-react';
+import React, { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.05,
-    },
-  },
-};
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export default function BlogHero({
   searchQuery = '',
@@ -31,132 +15,71 @@ export default function BlogHero({
   activeCategory = 'All Articles',
   setActiveCategory,
 }) {
+  const containerRef = useRef(null);
+  const headingRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      if (prefersReducedMotion) return;
+
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      if (headingRef.current) {
+        tl.fromTo(
+          headingRef.current,
+          {
+            opacity: 0,
+            y: 40,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            delay: 0.1,
+          }
+        );
+      }
+    },
+    { scope: containerRef }
+  );
+
   return (
     <section
+      ref={containerRef}
       id="blog-hero"
-      className="relative w-full min-h-[640px] sm:min-h-[700px] lg:min-h-[780px] xl:min-h-[820px] flex items-center overflow-hidden bg-white text-[#06182f] pt-10 sm:pt-12 lg:pt-16 pb-16 sm:pb-20 font-sans"
+      className="relative w-full min-h-[440px] sm:min-h-[500px] lg:min-h-[580px] flex items-center justify-center overflow-hidden bg-white text-[#06182f] pt-24 sm:pt-28 pb-16 sm:pb-20 font-sans"
     >
-      {/* ======================================================== */}
-      {/* 1. HIGH-DEFINITION BLOG BACKGROUND ARTWORK               */}
-      {/* Laptop with Blog Mockup, Floating Post Cards, Bulb, Orbs */}
-      {/* ======================================================== */}
+      {/* 1. HIGH-DEFINITION VIDEO BACKGROUND */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden z-0">
-        <Image
-          src="/blog/blog-hero-bg.png"
-          alt="Zeowl Blog & Technology Insights Background Artwork"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[75%_center] lg:object-center opacity-40 sm:opacity-65 lg:opacity-100 select-none filter contrast-[1.02] transition-opacity duration-300"
-        />
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover object-center filter contrast-[1.05] brightness-[1]"
+        >
+          <source src="/about/about-video.mp4" type="video/mp4" />
+        </video>
 
-        {/* Soft edge blend overlays for seamless header & section transitions */}
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white via-white/90 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/95 to-transparent pointer-events-none" />
+        {/* Soft cinematic dark overlay */}
+        <div className="absolute inset-0 bg-black/25" />
 
-        {/* Responsive mobile/tablet background protective overlay */}
-        <div className="absolute inset-0 bg-white/80 sm:bg-white/60 lg:bg-transparent pointer-events-none" />
-
-        {/* Directional gradient mask: vertical blend on mobile, horizontal on desktop */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 to-white/70 lg:bg-gradient-to-r lg:from-white/95 lg:via-white/70 lg:to-transparent pointer-events-none" />
-
-        {/* Ambient warm glow behind the laptop & lightbulb graphic */}
-        <div
-          className="absolute right-12 top-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full pointer-events-none blur-[140px] -z-10 opacity-35"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(245,126,32,0.35) 0%, rgba(6,24,47,0.08) 60%, transparent 80%)',
-          }}
-        />
+        {/* Smooth bottom edge blend */}
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent pointer-events-none" />
       </div>
 
-      {/* ======================================================== */}
-      {/* 2. FOREGROUND CONTENT CONTAINER                           */}
-      {/* ======================================================== */}
-      <div className="max-w-[1420px] w-[92%] mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column: Typography, Search Input & Quick Tags */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-            className="lg:col-span-7 xl:col-span-6 flex flex-col justify-center items-center lg:items-start text-center lg:text-left"
-          >
-            {/* Eyebrow Badge */}
-            <motion.div variants={fadeInUp} className="mb-4">
-              <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#f57e20]/10 border border-[#f57e20]/25 text-[#f57e20] text-[11px] sm:text-xs font-bold font-mono tracking-wider uppercase backdrop-blur-md">
-                <Sparkles className="w-3.5 h-3.5 text-[#f57e20]" />
-                <span>INSIGHTS & PERSPECTIVES • ZEOWL BLOG</span>
-              </div>
-            </motion.div>
-
-            {/* Main Headline */}
-            <motion.h1
-              variants={fadeInUp}
-              className="font-heading font-black tracking-[-0.03em] leading-[1.08] sm:leading-[1.05] text-[30px] sm:text-[40px] md:text-[50px] lg:text-[58px] xl:text-[64px] text-[#06182f] text-center lg:text-left"
-            >
-              Ideas, Insights & <br className="hidden sm:inline" />
-              <span className="text-[#f57e20]">Engineering Trends.</span>
-            </motion.h1>
-
-            {/* Subtitle / Description */}
-            <motion.p
-              variants={fadeInUp}
-              className="font-body text-[#475569] text-[16px] sm:text-[18px] leading-[1.65] max-w-xl mt-5 mb-8 font-normal text-center lg:text-left mx-auto lg:mx-0"
-            >
-              Actionable technology guides, full-stack architecture deep dives,
-              AI automation strategies, and UI/UX design perspectives curated by
-              the Zeowl engineering team.
-            </motion.p>
-
-            {/* Quick Filter Tags */}
-            <motion.div
-              variants={fadeInUp}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-8 text-xs font-medium"
-            >
-              <span className="text-[#64748B] font-mono font-bold uppercase tracking-wider mr-1">
-                Trending:
-              </span>
-              {['AI & Automation', 'Web Development', 'UI/UX Design', 'Mobile Apps'].map(
-                (topic) => (
-                  <button
-                    key={topic}
-                    onClick={() => setActiveCategory?.(topic)}
-                    className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                      activeCategory === topic
-                        ? 'bg-[#f57e20] text-white shadow-xs'
-                        : 'bg-white/80 hover:bg-white text-[#06182f] border border-[#06182f]/10 hover:border-[#f57e20]/40'
-                    }`}
-                  >
-                    #{topic}
-                  </button>
-                )
-              )}
-            </motion.div>
-
-            {/* Trust Highlights */}
-            <motion.div
-              variants={fadeInUp}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-[#06182f]/85 pt-4 border-t border-[#06182f]/[0.08]"
-            >
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#f57e20] shrink-0" />
-                <span>Weekly Engineering Deep Dives</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#f57e20] shrink-0" />
-                <span>5-Min Actionable Reads</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-[#f57e20] shrink-0" />
-                <span>Zero Clickbait, 100% Value</span>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Right Column: Spacer on Desktop so the full 3D laptop & cards artwork is visible */}
-          <div className="hidden lg:block lg:col-span-5 xl:col-span-6 pointer-events-none" />
-        </div>
+      {/* 2. FOREGROUND CONTENT: "BLOG & INSIGHTS" CENTERED */}
+      <div className="max-w-[1420px] w-[92%] sm:w-[90%] mx-auto relative z-10 flex items-center justify-center">
+        <h1
+          ref={headingRef}
+          className="font-heading font-black tracking-[-0.03em] leading-tight text-[48px] sm:text-[68px] md:text-[80px] lg:text-[96px] text-white text-center select-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]"
+        >
+          Latest <span className="text-[#0066FF]">Blogs</span>
+        </h1>
       </div>
     </section>
   );

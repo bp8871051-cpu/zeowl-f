@@ -116,7 +116,7 @@ export default function OurStory() {
           {/* ======================================================== */}
           <div className="lg:col-span-6 relative">
             {/* Soft Ambient Shadow Backdrop */}
-            <div className="absolute -inset-4 bg-gradient-to-tr from-[#F58220]/15 via-transparent to-[#071A33]/10 rounded-[2.5rem] blur-xl opacity-70" />
+            <div className="absolute -inset-4 bg-gradient-to-tr from-[#0066FF]/15 via-transparent to-[#071A33]/10 rounded-[2.5rem] blur-xl opacity-70" />
 
             <div
               ref={imageWrapperRef}
@@ -124,14 +124,14 @@ export default function OurStory() {
             >
               <img
                 src="/about/about-story.jpg"
-                alt="Zeowl Infotech Journey and Vision"
+                alt="Ryviom IT Solutions Journey and Vision"
                 className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/40 via-transparent to-transparent pointer-events-none" />
             </div>
 
             {/* Corner Decorative Accent */}
-            <div className="absolute -bottom-4 -left-4 w-24 h-24 border-b-2 border-l-2 border-[#F58220] rounded-bl-3xl pointer-events-none z-20" />
+            <div className="absolute -bottom-4 -left-4 w-24 h-24 border-b-2 border-l-2 border-[#0066FF] rounded-bl-3xl pointer-events-none z-20" />
           </div>
 
           {/* ======================================================== */}
@@ -143,8 +143,8 @@ export default function OurStory() {
           >
             {/* Eyebrow */}
             <div className="flex items-center gap-3 mb-4 mx-auto lg:mx-0">
-              <div className="w-8 h-[2px] bg-[#F58220] rounded-full" />
-              <span className="text-[#F58220] uppercase tracking-[0.2em] text-xs font-bold">
+              <div className="w-8 h-[2px] bg-[#0066FF] rounded-full" />
+              <span className="text-[#0066FF] uppercase tracking-[0.2em] text-xs font-bold">
                 OUR STORY
               </span>
             </div>
@@ -152,12 +152,12 @@ export default function OurStory() {
             {/* Heading */}
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-[#071A33] tracking-tight leading-[1.15] mb-6 text-center lg:text-left">
               From a Vision to a{' '}
-              <span className="text-[#F58220]">Digital Partner</span>
+              <span className="text-[#0066FF]">Digital Partner</span>
             </h2>
 
             {/* Paragraph */}
             <p className="text-[#566579] text-base sm:text-lg leading-[1.8] mb-8 font-normal text-center lg:text-left mx-auto lg:mx-0">
-              Zeowl Infotech was founded with a simple vision — to help
+              Ryviom IT Solutions was founded with a simple vision — to help
               businesses grow with the power of technology. What started as a
               passionate team of developers and designers has now grown into a
               full-service IT company delivering innovative and result-driven
@@ -168,7 +168,7 @@ export default function OurStory() {
             <div className="w-full flex justify-center lg:justify-start">
               <a
                 href="#mission-vision"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#071A33] text-white font-semibold text-sm sm:text-base rounded-full shadow-lg shadow-[#071A33]/20 hover:bg-[#F58220] hover:shadow-[#F58220]/25 transition-all duration-300 group cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#071A33] text-white font-semibold text-sm sm:text-base rounded-full shadow-lg shadow-[#071A33]/20 hover:bg-[#0066FF] hover:shadow-[#0066FF]/25 transition-all duration-300 group cursor-pointer"
               >
                 <span>Know More</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

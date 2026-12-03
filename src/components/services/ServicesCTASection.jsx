@@ -81,7 +81,7 @@ export default function ServicesCTASection() {
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full blur-[170px] opacity-30"
           style={{
-            background: 'radial-gradient(circle, #F47B20 0%, rgba(3, 19, 38, 0) 70%)',
+            background: 'radial-gradient(circle, #0066FF 0%, rgba(3, 19, 38, 0) 70%)',
           }}
         />
         <div
@@ -106,7 +106,7 @@ export default function ServicesCTASection() {
         <div ref={textContainerRef} className="lg:col-span-7 flex flex-col justify-center">
           {/* Eyebrow badge */}
           <div className="cta-reveal-item inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 w-fit mb-6 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#F47B20]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#0066FF]" />
             <span className="text-xs font-mono-tech tracking-wider uppercase text-white/90 font-semibold">
               START YOUR TRANSFORMATION
             </span>
@@ -115,7 +115,7 @@ export default function ServicesCTASection() {
           {/* Heading */}
           <h2 className="cta-reveal-item text-4xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-white leading-[1.1] mb-6">
             Have A Digital Idea? <br />
-            <span className="text-[#F47B20] relative inline-block">
+            <span className="text-[#0066FF] relative inline-block">
               Let's Build It Together.
             </span>
           </h2>
@@ -129,7 +129,7 @@ export default function ServicesCTASection() {
           <div className="cta-reveal-item flex flex-wrap items-center gap-4 mb-10">
             <MagneticButton
               href="#contact"
-              className="px-8 py-4 bg-[#F47B20] hover:bg-[#ff8930] text-white rounded-full shadow-[0_12px_35px_rgba(244,123,32,0.4)] hover:shadow-[0_18px_45px_rgba(244,123,32,0.55)] transition-all flex items-center gap-2 text-base font-bold group"
+              className="px-8 py-4 bg-[#0066FF] hover:bg-[#0066FF] text-white rounded-full shadow-[0_12px_35px_rgba(0,102,255,0.4)] hover:shadow-[0_18px_45px_rgba(0,102,255,0.55)] transition-all flex items-center gap-2 text-base font-bold group"
             >
               <span>Start Your Project</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -146,7 +146,7 @@ export default function ServicesCTASection() {
           {/* Fast Response Guarantee */}
           <div className="cta-reveal-item flex items-center gap-6 text-xs sm:text-sm text-white/60 font-body">
             <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-[#F47B20]" />
+              <Zap className="w-4 h-4 text-[#0066FF]" />
               <span>Prompt 24hr discovery response</span>
             </div>
             <div className="flex items-center gap-2">
@@ -175,10 +175,10 @@ export default function ServicesCTASection() {
             {/* Middle Ring 2 */}
             <div
               ref={ring2Ref}
-              className="absolute inset-8 sm:inset-10 rounded-full border border-[#F47B20]/30 shadow-[0_0_20px_rgba(244,123,32,0.1)]"
+              className="absolute inset-8 sm:inset-10 rounded-full border border-[#0066FF]/30 shadow-[0_0_20px_rgba(0,102,255,0.1)]"
             >
               {/* Particle node on middle ring */}
-              <div className="absolute bottom-10 right-10 w-2.5 h-2.5 rounded-full bg-[#F47B20] shadow-[0_0_12px_#F47B20]" />
+              <div className="absolute bottom-10 right-10 w-2.5 h-2.5 rounded-full bg-[#0066FF] shadow-[0_0_12px_#0066FF]" />
             </div>
 
             {/* Inner Ring 1 */}
@@ -190,9 +190,9 @@ export default function ServicesCTASection() {
             </div>
 
             {/* Central Glowing Core */}
-            <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-gradient-to-tr from-[#F47B20] via-[#ff9543] to-[#FFAA6B] shadow-[0_0_60px_rgba(244,123,32,0.6)] flex flex-col items-center justify-center text-center p-4 border border-white/40">
+            <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-gradient-to-tr from-[#0066FF] via-[#00D2FF] to-[#00D2FF] shadow-[0_0_60px_rgba(0,102,255,0.6)] flex flex-col items-center justify-center text-center p-4 border border-white/40">
               <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#071A2F] font-bold">
-                ZEOWL
+                RYVIOM
               </span>
               <span className="text-sm sm:text-base font-heading font-black text-[#071A2F] leading-tight">
                 LAUNCH

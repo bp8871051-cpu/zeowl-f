@@ -1,4 +1,4 @@
-// Comprehensive Service Detail Data for Zeowl Infotech
+// Comprehensive Service Detail Data for Ryviom IT Solutions
 // All 10 Services with rich, unique storytelling, capabilities, tech stacks, processes, and case studies
 
 export const SERVICES_DETAIL_DATA = {
@@ -289,7 +289,7 @@ export async function createPlatform() {
     ],
     testimonial: {
       quote:
-        '“Zeowl rebuilt our digital infrastructure from the ground up with Next.js and custom microservices. Our load times dropped from 3.2 seconds to 380 milliseconds, and our inbound enterprise pipeline grew by 184% in the first quarter post-launch.”',
+        '“Ryviom rebuilt our digital infrastructure from the ground up with Next.js and custom microservices. Our load times dropped from 3.2 seconds to 380 milliseconds, and our inbound enterprise pipeline grew by 184% in the first quarter post-launch.”',
       author: 'Marcus Vance',
       role: 'Chief Technology Officer',
       company: 'Aura Cloud Technologies UK',
@@ -361,7 +361,7 @@ export async function createPlatform() {
       codeSnippet: `// Design Token Architecture
 export const BrandTheme = {
   primary: "#071D35",
-  accent: "#F58220",
+  accent: "#0066FF",
   typography: "Space Grotesk + Inter",
   borderRadius: "24px",
   elevation: "Soft Ambient Clay"
@@ -478,7 +478,7 @@ export const BrandTheme = {
       { number: '04', title: 'Nexus Brand Packaging', category: 'Luxury Retail Packaging', tags: ['Print', 'Emboss', 'Pantone'], result: '+42% premium brand perception score.', size: 'horizontal', image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1200&q=80' },
     ],
     testimonial: {
-      quote: '“Zeowl transformed our fragmented brand into a unified, world-class aesthetic. Our prospective enterprise clients immediately noticed the difference in our sales collateral and software interfaces.”',
+      quote: '“Ryviom transformed our fragmented brand into a unified, world-class aesthetic. Our prospective enterprise clients immediately noticed the difference in our sales collateral and software interfaces.”',
       author: 'Elena Rostova',
       role: 'VP of Product Experience',
       company: 'Kroma Design Labs Geneva',
@@ -646,7 +646,7 @@ class EnterpriseTelemetryService {
       { number: '04', title: 'FinSecure Multi-Tenant Ledger', category: 'Bank-Grade Payment Routing', tags: ['Golang', 'PostgreSQL', 'Vault'], result: 'Zero transaction loss across $450M in processed transfers.', size: 'horizontal', image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80' },
     ],
     testimonial: {
-      quote: '“Our logistics team used to waste 3 hours every day wrestling with spreadsheet errors and mismatched orders. Zeowl built our custom ERP system, and our operational throughput instantly doubled without adding headcount.”',
+      quote: '“Our logistics team used to waste 3 hours every day wrestling with spreadsheet errors and mismatched orders. Ryviom built our custom ERP system, and our operational throughput instantly doubled without adding headcount.”',
       author: 'David Chen',
       role: 'Director of Global Operations',
       company: 'Vortex Freight & Logistics',
@@ -766,7 +766,7 @@ const CampaignPerformance = {
       { number: '04', title: 'SaaS Inbound Lead Machine', category: 'B2B LinkedIn & Search', tags: ['LinkedIn ABM', 'Google Search'], result: 'Lowered cost-per-qualified-demo from $420 to $165.', size: 'horizontal', image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80' },
     ],
     testimonial: {
-      quote: '“Zeowl took over our paid marketing when we were stuck at 1.8x ROAS and burning cash. Within 90 days, their creative testing and landing pages pushed us to 4.4x ROAS, allowing us to safely 5x our monthly ad spend.”',
+      quote: '“Ryviom took over our paid marketing when we were stuck at 1.8x ROAS and burning cash. Within 90 days, their creative testing and landing pages pushed us to 4.4x ROAS, allowing us to safely 5x our monthly ad spend.”',
       author: 'Sophia Martinez',
       role: 'Head of Growth',
       company: 'Nexus Consumer Brands USA',
@@ -774,7 +774,7 @@ const CampaignPerformance = {
     },
     faq: [
       { q: 'What is your minimum monthly ad spend requirement?', a: 'We typically manage client ad spends starting from $3,000/month up to $100,000+/month across Google, Meta, and LinkedIn.' },
-      { q: 'Who pays the ad networks directly for advertising spend?', a: 'You pay Google, Meta, or LinkedIn directly with your own billing credentials. Zeowl charges a transparent management fee without hidden markups.' },
+      { q: 'Who pays the ad networks directly for advertising spend?', a: 'You pay Google, Meta, or LinkedIn directly with your own billing credentials. Ryviom charges a transparent management fee without hidden markups.' },
       { q: 'Do you create the ad creative and copy yourself?', a: 'Yes. Our in-house creative studio produces static graphics, motion video hooks, ad copywriting, and high-converting landing pages as part of our engagement.' },
       { q: 'How quickly can we expect to see results from digital marketing?', a: 'Paid media campaigns start generating data and commercial leads within 7 to 14 days of launch, while organic SEO compounding typically matures over 3 to 6 months.' },
       { q: 'How do you overcome iOS tracking and privacy limitations?', a: 'We implement server-side Conversions API (CAPI), first-party cookie infrastructure, and offline conversion imports to ensure accurate measurement.' },
@@ -887,7 +887,7 @@ export const useBiometricHeartRate = () => {
       { number: '04', title: 'Artisan Gourmet Market App', category: 'E-Commerce Mobile App', tags: ['React Native', 'Apple Pay', 'Push'], result: '+114% Reorder rate via automated push promotions.', size: 'horizontal', image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80' },
     ],
     testimonial: {
-      quote: '“Building our fitness app with Zeowl was the best decision we made. Their React Native team gave us an iOS and Android experience that feels genuinely native, and our App Store rating has stayed at 4.9 stars across 15,000 reviews.”',
+      quote: '“Building our fitness app with Ryviom was the best decision we made. Their React Native team gave us an iOS and Android experience that feels genuinely native, and our App Store rating has stayed at 4.9 stars across 15,000 reviews.”',
       author: 'Julian Thorne',
       role: 'Founder & CEO',
       company: 'PulseFit Health USA',
@@ -1005,7 +1005,7 @@ const SocialPerformance = {
       { number: '04', title: 'Fintech Daily Market Commentary', category: 'Social Infographics & Threads', tags: ['Twitter/X', 'LinkedIn', 'Infographics'], result: 'Recognized as Top 10 Industry Voice in UK Fintech.', size: 'horizontal', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80' },
     ],
     testimonial: {
-      quote: '“Before Zeowl took over, our social channels felt like a ghost town. Their team wrote, filmed, and published content that felt genuinely authentic to our brand, and our inbound leads quadrupled within 90 days.”',
+      quote: '“Before Ryviom took over, our social channels felt like a ghost town. Their team wrote, filmed, and published content that felt genuinely authentic to our brand, and our inbound leads quadrupled within 90 days.”',
       author: 'Chloe Dupont',
       role: 'Chief Marketing Officer',
       company: 'Lumina Paris Atelier',
@@ -1123,7 +1123,7 @@ const VideoMastering = {
       { number: '04', title: 'Aura Capital Global Summit Film', category: 'Corporate Event Master', tags: ['Premiere Pro', 'Multi-Cam', 'Interviews'], result: 'Premiered to 500+ private equity executives in London.', size: 'horizontal', image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80' },
     ],
     testimonial: {
-      quote: '“The video Zeowl produced for our platform launch looked like something out of a Silicon Valley keynote. The pacing, the sound design, and the kinetic typography completely blew our investors away.”',
+      quote: '“The video Ryviom produced for our platform launch looked like something out of a Silicon Valley keynote. The pacing, the sound design, and the kinetic typography completely blew our investors away.”',
       author: 'Alexander Wright',
       role: 'Head of Brand & Communications',
       company: 'Synthetix AI Labs',
@@ -1242,7 +1242,7 @@ const AgentWorkflow = new StateGraph({
       { number: '04', title: 'Apollo Inbound Lead Qualifier', category: 'Multi-Agent Enrichment Pipeline', tags: ['FastAPI', 'Clearbit', 'Slack Bot'], result: '+184% Faster sales response time to inbound requests.', size: 'horizontal', image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80' },
     ],
     testimonial: {
-      quote: '“Zeowl built an automated invoice and contract processing engine for our procurement team. What used to take three full-time employees all week is now handled automatically in seconds with zero errors.”',
+      quote: '“Ryviom built an automated invoice and contract processing engine for our procurement team. What used to take three full-time employees all week is now handled automatically in seconds with zero errors.”',
       author: 'Henrik Lindqvist',
       role: 'Chief Operating Officer',
       company: 'Nordic Logistics & Distribution',
@@ -1294,7 +1294,7 @@ const AgentWorkflow = new StateGraph({
 const BrandDNA = {
   archetype: "Visionary & Creator",
   voice: "Authoritative, Minimal, Technical",
-  colorValues: ["#071D35", "#F58220", "#FFFFFF"],
+  colorValues: ["#071D35", "#0066FF", "#FFFFFF"],
   ratio: "Golden Ratio 1:1.618"
 };`,
       floatingMetric: { value: '100%', label: 'Bespoke Mark' },
@@ -1360,7 +1360,7 @@ const BrandDNA = {
       { number: '04', title: 'CogniVentures Global Identity', category: 'AI Venture Capital Branding', tags: ['Brand Mark', 'Pitch Decks', 'Web'], result: 'Ranked in Top 20 Global Deep-Tech Fund Brands.', size: 'horizontal', image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80' },
     ],
     testimonial: {
-      quote: '“Zeowl did not just design a logo for us—they defined our entire company personality. Our new brand identity allowed us to approach tier-one enterprise accounts with absolute confidence.”',
+      quote: '“Ryviom did not just design a logo for us—they defined our entire company personality. Our new brand identity allowed us to approach tier-one enterprise accounts with absolute confidence.”',
       author: 'Maximilian Sterling',
       role: 'Managing Partner',
       company: 'Aura Capital London',
@@ -1381,125 +1381,6 @@ const BrandDNA = {
       floatingTags: ['BRAND STRATEGY', 'LOGO DESIGN', 'TYPOGRAPHY', 'GUIDELINES', 'PACKAGING'],
     },
   },
-
-  'influencer-marketing': {
-    slug: 'influencer-marketing',
-    aliases: ['creator-marketing'],
-    number: '10',
-    title: 'Influencer Marketing & PR',
-    heroHeadline: {
-      line1: 'CONNECT WITH',
-      highlightWord1: 'CREATORS',
-      line2: 'THAT DRIVE REAL',
-      highlightWord2: 'SALES.',
-    },
-    eyebrow: 'CREATOR COLLABORATIONS & ADVOCACY',
-    breadcrumb: 'HOME / SERVICES / INFLUENCER MARKETING',
-    heroDescription:
-      'End-to-end influencer marketing campaigns that pair your brand with vetted creators, manage outreach and contracts, and drive scalable social proof, authentic UGC creatives, and measurable revenue growth.',
-    heroFloatingBadges: [
-      { text: 'VETTED CREATORS', icon: 'users' },
-      { text: 'HIGH CONVERSION', icon: 'trending-up' },
-      { text: 'UGC AD ASSETS', icon: 'video' },
-      { text: 'LEGAL CONTRACTS', icon: 'file-check' },
-      { text: 'TRACKED ROI', icon: 'dollar-sign' },
-    ],
-    heroVisual: {
-      type: 'creator-ecosystem',
-      badge: 'CREATOR NETWORK // 2,500+ VETTED TALENT',
-      previewTitle: 'Influencer Attribution & Roster Hub',
-      codeSnippet: `// Influencer ROI & Attribution Pipeline
-const CreatorCampaign = {
-  partneredCreators: 42,
-  blendedEngagement: "7.8%",
-  ugcCreativesDelivered: 126,
-  directTrackedROAS: "3.8x"
-};`,
-      floatingMetric: { value: '3.8x', label: 'Campaign ROAS' },
-      activeUsers: '2,500+ Verified Creators in Network',
-    },
-    bigStatement: {
-      eyebrow: 'OUR APPROACH',
-      headline: "CONSUMERS DO NOT TRUST CORPORATE ADS. THEY TRUST AUTHENTIC VOICES THEY ALREADY FOLLOW.",
-      highlightWords: ['DO NOT TRUST CORPORATE ADS.', 'TRUST AUTHENTIC VOICES'],
-      paragraph:
-        'Throwing gifted products at random influencers produces zero measurable sales. We treat creator partnerships like a scientific performance channel: rigorous audience fraud auditing, binding deliverables contracts, custom affiliate tracking, and whitelisted ad scale.',
-      principles: [
-        { number: '01', title: 'FRAUD AUDIT', desc: 'Deep forensic vetting of creator follower authenticity, bot ratios, and comment authenticity.' },
-        { number: '02', title: 'CREATIVE FREEDOM', desc: 'Structured creative briefs that protect brand messaging while allowing creator authenticity.' },
-        { number: '03', title: 'PERFORMANCE RIGHTS', desc: 'Securing paid media whitelisting rights to turn high-performing creator posts into long-term ads.' },
-      ],
-    },
-    capabilities: [
-      { number: '01', title: 'CREATOR IDENTIFICATION & AUDITING', description: 'Screening thousands of creators using deep analytical tools to verify audience demographic alignment, bot ratio, and historical engagement.', details: ['Fake Follower Forensic Audits', 'Audience Geo & Age Demographics', 'Brand Safety Compliance Checks', 'Historical Brand Sponsorship Rates'], image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80' },
-      { number: '02', title: 'OUTREACH, NEGOTIATION & CONTRACTING', description: 'Handling high-touch relationship management, price negotiation, product gifting, and legally binding performance contracts.', details: ['Tiered Rate Card Negotiations', 'Deliverable Specific Contracts', 'Usage & Whitelisting Rights', 'On-Time Gifting & Product Logistics'], image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1000&q=80' },
-      { number: '03', title: 'CREATIVE BRIEFING & CAMPAIGN DIRECTION', description: 'Equipping creators with structured moodboards, key talking points, FTC compliance guidelines, and hook inspiration.', details: ['Brand Guardrail Briefs', 'FTC Sponsorship Disclosures', 'Unique Angle Suggestions', 'Draft Review & Approvals'], image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1000&q=80' },
-      { number: '04', title: 'UGC PRODUCTION FOR PAID ADS', description: 'Harvesting raw unboxing, testimonial, and demonstration videos from creators to supercharge your paid ad funnels.', details: ['Ad Whitelisting Permissions', 'Raw B-Roll Asset Delivery', 'High-Converting UGC Formats', 'Dark Posting Capabilities'], image: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1000&q=80' },
-      { number: '05', title: 'AFFILIATE RAILS & REVENUE TRACKING', description: 'Assigning trackable promo codes, unique vanity URLs, and automated affiliate payout commissions.', details: ['Shopify Affiliate Tracking', 'Custom Promo Code Generators', 'Real-Time Revenue Attribution', 'Performance Commission Tiers'], image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80' },
-      { number: '06', title: 'INFLUENCER PR & PRESS GIFTING SEEDING', description: 'Gifting unboxing experiences sent to elite industry figures, journalists, and creators to spark organic unpaid praise.', details: ['Bespoke Custom PR Mailers', 'VIP Creator Seed Lists', 'Unpaid Organic Share Tracking', 'Long-Term Relationship Care'], image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80' },
-    ],
-    solutions: [
-      { number: '01', title: 'Product Launch Blitzes', description: 'Coordinated wave of 50+ creators posting simultaneously to dominate feeds.', icon: 'rocket', tags: ['Launch', 'Viral Wave', 'Hype'] },
-      { number: '02', title: 'Evergreen Brand Ambassador Programs', description: 'Long-term contracts with recurring creators for consistent monthly visibility.', icon: 'award', tags: ['Ambassadors', 'Recurring', 'Trust'] },
-      { number: '03', title: 'Whitelisted UGC Ad Campaigns', description: 'Run paid Meta and TikTok ads directly through creators’ authentic handles.', icon: 'target', tags: ['Whitelisting', 'Paid UGC', 'High ROAS'] },
-      { number: '04', title: 'Micro-Influencer Seeding', description: 'High-volume gifting to 10k-50k creators with passionate hyper-niche audiences.', icon: 'users', tags: ['Micro Creators', 'High ROI', 'Niche'] },
-      { number: '05', title: 'Event & Experience Activations', description: 'Host creators at VIP dinners, launches, and physical brand experiences.', icon: 'calendar', tags: ['Experiential', 'VIP', 'Content'] },
-      { number: '06', title: 'B2B Key Opinion Leader (KOL) Push', description: 'Partner with respected LinkedIn and industry podcasters to reach B2B buyers.', icon: 'briefcase', tags: ['B2B KOLs', 'C-Suite', 'LinkedIn'] },
-      { number: '07', title: 'Affiliate Creator Funnels', description: 'Commission-based partnerships that align creator incentives directly with sales.', icon: 'dollar-sign', tags: ['Affiliate', 'Commission', 'Scale'] },
-      { number: '08', title: 'PR Gifting Mailers', description: 'Unforgettable custom packaging kits that demand unboxing videos.', icon: 'package', tags: ['PR Mailers', 'Unboxing', 'VIP'] },
-    ],
-    process: [
-      { step: '01', title: 'PROFILE', desc: 'Define your customer persona, target demographic tiers, and campaign conversion goals.' },
-      { step: '02', title: 'SCOUT', desc: 'Identify 100+ potential creators and audit their engagement authenticity and bot count.' },
-      { step: '03', title: 'OUTREACH', desc: 'Conduct personalized negotiation, secure rate approvals, and sign usage contracts.' },
-      { step: '04', title: 'SHIP', desc: 'Coordinate product fulfillment, tracking shipments, and delivery verification.' },
-      { step: '05', title: 'REVIEW', desc: 'Review creator draft videos and copy against brand safety and FTC guidelines.' },
-      { step: '06', title: 'AMPLIFY', desc: 'Creators go live with tracking links while we scale top performers with paid ads.' },
-      { step: '07', title: 'REPORT', desc: 'Deliver comprehensive revenue attribution, engagement analysis, and UGC assets.' },
-    ],
-    technologies: [
-      { name: 'Modash & Upfluence', size: 'large', category: 'Discovery', badge: 'Vetting Engine', desc: 'Forensic audience verification and follower fraud detection.' },
-      { name: 'Shopify Collabs', size: 'large', category: 'Attribution', badge: 'E-Commerce', desc: 'Direct affiliate tracking, promo codes, and automated commission payout.' },
-      { name: 'Meta Whitelisting', size: 'medium', category: 'Paid UGC', badge: 'Ad Booster', desc: 'Running dark-post ads directly through creator profile handles.' },
-      { name: 'Meltwater & Brand24', size: 'medium', category: 'Listening', badge: 'PR Tracking', desc: 'Tracking organic brand mentions and hashtag reach.' },
-      { name: 'DocuSign Enterprise', size: 'medium', category: 'Legal', badge: 'Contracting', desc: 'Automated legal execution of usage and exclusivity rights.' },
-      { name: 'GRIN & AspireIQ', size: 'medium', category: 'Creator CRM', badge: 'Relationship Hub', desc: 'End-to-end creator workflow, product seeding logistics, and communications.' },
-    ],
-    whyChooseUs: [
-      { number: '01', title: 'BUSINESS FOCUSED', subtitle: 'Tracked revenue, not just likes', desc: 'We integrate with Shopify and Google Analytics so every dollar spent on creators maps to tracked customer orders.', metric: '3.8x', metricLabel: 'Average Creator ROAS' },
-      { number: '02', title: 'MODERN TECHNOLOGY', subtitle: 'Paid whitelisting amplification', desc: 'We take the top 10% best-performing creator videos and scale them as paid ads through the creator’s own profile.', metric: '+140%', metricLabel: 'Higher Click-Through vs Standard Ads' },
-      { number: '03', title: 'PERFORMANCE FIRST', subtitle: 'Zero bot followers', desc: 'Our rigorous vetting rejects creators with fake followers, engagement pods, or inactive audiences.', metric: '100%', metricLabel: 'Audience Authenticity Verified' },
-      { number: '04', title: 'LONG-TERM SUPPORT', subtitle: 'Full creative licensing', desc: 'All creator UGC content includes full digital marketing usage rights for your website and future ad campaigns.', metric: '100%', metricLabel: 'Perpetual Ad Rights' },
-    ],
-    selectedWork: [
-      { number: '01', title: 'Lumina Paris Creator Launch Wave', category: 'Luxury Apparel Influencer Campaign', tags: ['50 Creators', 'UGC', 'Whitelisting'], result: '$480k in direct tracked launch week revenue at 4.2x ROAS.', size: 'featured', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80' },
-      { number: '02', title: 'PulseFit Biometric Ambassador Pod', category: 'Fitness Athlete Ambassador Program', tags: ['HealthKit', 'Ambassadors', 'Reels'], result: 'Generated 64,000 app installs with $2.40 blended CPI.', size: 'medium', image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=80' },
-      { number: '03', title: 'Nexus DTC Creator Whitelisting', category: 'Paid Social Creator Ads', tags: ['TikTok', 'Meta', 'Dark Posts'], result: '-38% Customer acquisition cost compared to static ad sets.', size: 'medium', image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=900&q=80' },
-      { number: '04', title: 'Aura VIP Fintech Founder Seeding', category: 'B2B Key Opinion Leader Summit', tags: ['LinkedIn KOLs', 'VIP Dinners'], result: 'Reached 480,000+ senior finance leaders with zero ad spend.', size: 'horizontal', image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80' },
-    ],
-    testimonial: {
-      quote: '“Zeowl coordinated 45 high-caliber creators for our brand launch. The content was stunning, the legal contracts were airtight, and the whitelisted ads drove our strongest revenue week in company history.”',
-      author: 'Camille Leroux',
-      role: 'Global Marketing Director',
-      company: 'Lumina Paris Atelier',
-      impact: '$480k Tracked Launch Week Revenue',
-    },
-    faq: [
-      { q: 'How do you choose which creators are right for our brand?', a: 'We analyze your target customer demographics, then audit creators’ audience age, gender, geographic location, and historical sponsored post engagement rates.' },
-      { q: 'Do you handle the legal contracts and licensing rights?', a: 'Yes. We provide comprehensive legal contracts that secure full digital ad whitelisting rights, usage permissions, and FTC compliance.' },
-      { q: 'What size creators do you work with (nano, micro, macro, celebrity)?', a: 'We work across all tiers, but find that micro (10k-50k) and mid-tier (50k-250k) creators typically produce the highest conversion and engagement ROI.' },
-      { q: 'Can we approve the creators before you contact them?', a: 'Yes. You receive a curated spreadsheet containing audited profiles, follower metrics, proposed rates, and past content examples for sign-off.' },
-      { q: 'How is return on investment (ROI) measured?', a: 'We track unique creator affiliate discount codes, custom UTM links, and server-side pixel conversions to measure exact sales revenue.' },
-      { q: 'Do you handle sending products to the creators?', a: 'Yes. We manage shipping addresses, tracking numbers, and fulfillment logistics to ensure products arrive safely and on schedule.' },
-      { q: 'What is whitelisting / creator licensing?', a: 'Whitelisting allows us to run paid ads directly from the creator’s authentic Instagram or TikTok account, boosting click-through rates by up to 140%.' },
-    ],
-    cta: {
-      headline: 'READY TO SCALE WITH CREATOR ADVOCACY?',
-      subtext: "Let's build a trusted network of influential creators that drives viral word-of-mouth and predictable e-commerce revenue.",
-      floatingTags: ['CREATORS', 'UGC', 'WHITELISTING', 'TIKTOK', 'INSTAGRAM', 'ROAS'],
-    },
-  },
-};
 
 // Showcase & Hero Configurations for all 10 Services matching custom design mockup
 export const SERVICES_SHOWCASE_CONFIG = {
@@ -1926,55 +1807,6 @@ export const SERVICES_SHOWCASE_CONFIG = {
       ],
     },
   },
-  'influencer-marketing': {
-    heroBg: '/services/influencer-marketing-hero-bg.jpg',
-    breadcrumb: 'HOME / SERVICES / INFLUENCER MARKETING',
-    eyebrow: '— INFLUENCER MARKETING SERVICES —',
-    heroHeadlineClean: {
-      line1: 'Creator Campaigns Built to',
-      line2: 'Drive Authentic Demand and',
-      highlightWord: 'Sales',
-    },
-    heroDescription:
-      'We identify, vet, negotiate, and orchestrate high-performing creator partnerships and UGC ad campaigns that deliver measurable brand awareness and immediate purchases.',
-    stats: [
-      { value: '450+', label: 'Audited Creators in Network', icon: 'users' },
-      { value: '$8.5M+', label: 'Attributed Creator Sales', icon: 'dollar-sign' },
-      { value: '4.2x', label: 'Average Campaign ROI', icon: 'trending-up' },
-    ],
-    expertise: {
-      eyebrow: '— OUR EXPERTISE —',
-      title: 'What We',
-      highlightWord: 'Deliver',
-      subtitle:
-        'From viral TikTok product seeding to whitelisted creator ad funnels, we connect your brand with voices that customers genuinely trust.',
-      cards: [
-        {
-          number: '01',
-          title: 'Vetted Creator Partnerships',
-          desc: 'Data-backed creator scouting with bot and engagement fraud audits to ensure maximum authentic reach and brand alignment.',
-          icon: 'user-check',
-          link: '#contact',
-        },
-        {
-          number: '02',
-          title: 'UGC Content for Paid Ads',
-          desc: 'High-converting organic-style video creatives scripted and filmed by creators for usage across Meta and TikTok paid ads.',
-          icon: 'video',
-          link: '#contact',
-        },
-        {
-          number: '03',
-          title: 'Whitelisted Ad Scaling',
-          desc: 'Running paid ad campaigns directly through creator social handles to supercharge social proof and lower acquisition costs.',
-          icon: 'target',
-          link: '#contact',
-        },
-      ],
-    },
-  },
-};
-
 // Merge showcase config into SERVICES_DETAIL_DATA
 Object.keys(SERVICES_SHOWCASE_CONFIG).forEach((key) => {
   if (SERVICES_DETAIL_DATA[key]) {
@@ -1993,7 +1825,6 @@ export const SERVICE_ORDER = [
   'video-editing',
   'ai-automation',
   'branding',
-  'influencer-marketing',
 ];
 
 // Helper to resolve alias

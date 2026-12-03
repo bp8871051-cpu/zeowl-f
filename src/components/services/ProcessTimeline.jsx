@@ -100,7 +100,7 @@ export default function ProcessTimeline({
             <defs>
               {/* Dynamic infinitely shifting linear gradient (100% pure orange) */}
               <linearGradient id="activeOrangeStream" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#FF7A18" stopOpacity="0.25">
+                <stop offset="0%" stopColor="#0066FF" stopOpacity="0.25">
                   <animate
                     attributeName="offset"
                     values="-0.35; 1.0"
@@ -108,7 +108,7 @@ export default function ProcessTimeline({
                     repeatCount="indefinite"
                   />
                 </stop>
-                <stop offset="15%" stopColor="#FF7A18" stopOpacity="0.85">
+                <stop offset="15%" stopColor="#0066FF" stopOpacity="0.85">
                   <animate
                     attributeName="offset"
                     values="-0.2; 1.15"
@@ -116,7 +116,7 @@ export default function ProcessTimeline({
                     repeatCount="indefinite"
                   />
                 </stop>
-                <stop offset="25%" stopColor="#FFB366" stopOpacity="1">
+                <stop offset="25%" stopColor="#00D2FF" stopOpacity="1">
                   <animate
                     attributeName="offset"
                     values="-0.1; 1.25"
@@ -124,7 +124,7 @@ export default function ProcessTimeline({
                     repeatCount="indefinite"
                   />
                 </stop>
-                <stop offset="35%" stopColor="#FF7A18" stopOpacity="0.85">
+                <stop offset="35%" stopColor="#0066FF" stopOpacity="0.85">
                   <animate
                     attributeName="offset"
                     values="0.0; 1.35"
@@ -132,7 +132,7 @@ export default function ProcessTimeline({
                     repeatCount="indefinite"
                   />
                 </stop>
-                <stop offset="50%" stopColor="#FF7A18" stopOpacity="0.25">
+                <stop offset="50%" stopColor="#0066FF" stopOpacity="0.25">
                   <animate
                     attributeName="offset"
                     values="0.15; 1.5"
@@ -155,7 +155,7 @@ export default function ProcessTimeline({
             {/* Base Continuous Background Connecting Line (Solid Orange) */}
             <path
               d="M 100 12 L 900 12"
-              stroke="#FF7A18"
+              stroke="#0066FF"
               strokeWidth="2.5"
               strokeOpacity="0.4"
             />
@@ -214,13 +214,13 @@ export default function ProcessTimeline({
           >
             <defs>
               <linearGradient id="vActiveOrangeStream" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#FF7A18" stopOpacity="0.25">
+                <stop offset="0%" stopColor="#0066FF" stopOpacity="0.25">
                   <animate attributeName="offset" values="-0.35; 1.0" dur="5.5s" repeatCount="indefinite" />
                 </stop>
-                <stop offset="20%" stopColor="#FFB366" stopOpacity="1">
+                <stop offset="20%" stopColor="#00D2FF" stopOpacity="1">
                   <animate attributeName="offset" values="-0.15; 1.2" dur="5.5s" repeatCount="indefinite" />
                 </stop>
-                <stop offset="40%" stopColor="#FF7A18" stopOpacity="0.25">
+                <stop offset="40%" stopColor="#0066FF" stopOpacity="0.25">
                   <animate attributeName="offset" values="0.05; 1.4" dur="5.5s" repeatCount="indefinite" />
                 </stop>
               </linearGradient>
@@ -240,7 +240,7 @@ export default function ProcessTimeline({
               y1="0"
               x2="8"
               y2="420"
-              stroke="#FF7A18"
+              stroke="#0066FF"
               strokeWidth="2.5"
               strokeOpacity="0.4"
             />
@@ -298,7 +298,7 @@ export default function ProcessTimeline({
             <div className="text-left flex-1 pb-1">
               <h4
                 className={`font-bold text-base leading-snug transition-colors duration-500 ${
-                  activeIndex === idx ? 'text-[#FF7A18]' : 'text-white'
+                  activeIndex === idx ? 'text-[#0066FF]' : 'text-white'
                 }`}
                 style={{ fontFamily: 'var(--font-space-grotesk), sans-serif' }}
               >

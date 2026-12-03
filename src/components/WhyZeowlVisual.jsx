@@ -67,7 +67,7 @@ export default function WhyZeowlVisual() {
   return (
     <div
       ref={containerRef}
-      className="why-zeowl-visual w-full flex items-center justify-center p-0 select-none overflow-visible relative"
+      className="why-ryviom-visual w-full flex items-center justify-center p-0 select-none overflow-visible relative"
     >
       {/* Sized cleanly: centered inside right column, never clipped, fully visible */}
       <div
@@ -80,14 +80,14 @@ export default function WhyZeowlVisual() {
           className="absolute inset-0 m-auto w-[85%] h-[85%] rounded-full pointer-events-none blur-[80px] -z-10 opacity-70"
           style={{
             background:
-              'radial-gradient(circle, rgba(255,122,0,0.18) 0%, rgba(255,122,0,0.04) 55%, transparent 80%)',
+              'radial-gradient(circle, rgba(0,112,243,0.18) 0%, rgba(0,112,243,0.04) 55%, transparent 80%)',
           }}
         />
 
         {/* The user-provided high-res 3D hero image */}
         <Image
-          src="/why-zeowl/why-zeowl-visual.png"
-          alt="Zeowl 3D business growth visual with metallic laptop and volcanic rock platform"
+          src="/why-ryviom/why-ryviom-visual.png"
+          alt="Ryviom 3D business growth visual with metallic laptop and volcanic rock platform"
           width={1024}
           height={682}
           priority

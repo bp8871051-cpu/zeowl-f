@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Map, ArrowLeft, ExternalLink } from 'lucide-react';
 
 export const metadata = {
-  title: 'Sitemap | Zeowl Infotech',
-  description: 'Complete directory of all pages, services, and resources on Zeowl Infotech.',
+  title: 'Sitemap | Ryviom IT Solutions',
+  description: 'Complete directory of all pages, services, and resources on Ryviom IT Solutions.',
 };
 
 const pagesList = [
@@ -39,25 +39,25 @@ export default function SitemapPage() {
       <div className="max-w-4xl mx-auto bg-white rounded-3xl p-8 sm:p-12 md:p-16 shadow-xl border border-gray-100">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#FF7A18] hover:text-[#e06912] mb-8 transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#0066FF] hover:text-[#0052CC] mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Home
         </Link>
 
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-[#FF7A18]/10 text-[#FF7A18] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
             <Map className="w-6 h-6" />
           </div>
-          <span className="text-xs uppercase tracking-widest font-bold text-[#FF7A18]">
+          <span className="text-xs uppercase tracking-widest font-bold text-[#0066FF]">
             Directory
           </span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4 text-[#071A35]">
-          Website <span className="text-[#FF7A18]">Sitemap</span>
+          Website <span className="text-[#0066FF]">Sitemap</span>
         </h1>
         <p className="text-gray-500 mb-10">
-          Browse all sections and available dedicated service pages on the Zeowl platform.
+          Browse all sections and available dedicated service pages on the Ryviom platform.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -71,10 +71,10 @@ export default function SitemapPage() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="flex items-center justify-between text-sm text-gray-700 hover:text-[#FF7A18] font-medium transition-colors group"
+                    className="flex items-center justify-between text-sm text-gray-700 hover:text-[#0066FF] font-medium transition-colors group"
                   >
                     <span>{item.name}</span>
-                    <ExternalLink className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-[#FF7A18]" />
+                    <ExternalLink className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-[#0066FF]" />
                   </Link>
                 </li>
               ))}
@@ -91,10 +91,10 @@ export default function SitemapPage() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="flex items-center justify-between text-sm text-gray-700 hover:text-[#FF7A18] font-medium transition-colors group"
+                    className="flex items-center justify-between text-sm text-gray-700 hover:text-[#0066FF] font-medium transition-colors group"
                   >
                     <span>{item.name}</span>
-                    <ExternalLink className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-[#FF7A18]" />
+                    <ExternalLink className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-[#0066FF]" />
                   </Link>
                 </li>
               ))}

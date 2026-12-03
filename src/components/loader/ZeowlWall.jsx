@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 
-const ZeowlWall = forwardRef(({ className }, ref) => {
+const RyviomWall = forwardRef(({ className }, ref) => {
   return (
     <div ref={ref} className={`relative h-full w-full ${className}`}>
       {/* Wall Core - This acts as a heavy physical barrier that extends infinitely to the right */}
@@ -18,7 +18,7 @@ const ZeowlWall = forwardRef(({ className }, ref) => {
           <svg width="800" height="100" className="overflow-visible">
             <defs>
               <linearGradient id="wallGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#f97316" /> {/* Tailwind orange-500 */}
+                <stop offset="0%" stopColor="#0066FF" /> {/* Tailwind blue-500 */}
                 <stop offset="100%" stopColor="#3b82f6" /> {/* Tailwind blue-500 */}
               </linearGradient>
             </defs>
@@ -31,7 +31,7 @@ const ZeowlWall = forwardRef(({ className }, ref) => {
               stroke="url(#wallGradient)" 
               strokeWidth="2" 
               className="text-4xl md:text-6xl font-bold tracking-wide"
-            >  ZEOWL INFOTECH
+            >  RYVIOM IT SOLUTIONS
             </text>
           </svg>
         </div>
@@ -40,5 +40,5 @@ const ZeowlWall = forwardRef(({ className }, ref) => {
   );
 });
 
-ZeowlWall.displayName = 'ZeowlWall';
-export default ZeowlWall;
+RyviomWall.displayName = 'RyviomWall';
+export default RyviomWall;
