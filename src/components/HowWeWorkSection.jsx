@@ -50,11 +50,11 @@ const HowWeWorkSection = () => {
     }
   ];
 
-  // Auto cycle the active step smoothly
+  // Auto cycle the active step smoothly at a slow, continuous pace
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % steps.length);
-    }, 3500);
+    }, 5000);
     return () => clearInterval(interval);
   }, [steps.length]);
 
@@ -152,7 +152,7 @@ const HowWeWorkSection = () => {
                     <div className="absolute left-0 right-0 h-[2px] bg-[#dbe4f1] -translate-y-1/2"></div>
                     
                     {/* Active glow trail */}
-                    <div className={`absolute left-0 h-[2px] bg-[#0052ff] shadow-[0_0_8px_#0052ff] transition-all duration-[2800ms] ease-linear origin-left -translate-y-1/2
+                    <div className={`absolute left-0 h-[2px] bg-[#0052ff] shadow-[0_0_8px_#0052ff] transition-all duration-[4800ms] ease-linear origin-left -translate-y-1/2
                       ${isActive ? 'w-full scale-x-100 opacity-100' : 'w-0 scale-x-0 opacity-0'}
                     `}></div>
 
@@ -165,9 +165,9 @@ const HowWeWorkSection = () => {
 
                     {/* Traveling Arrow */}
                     {isActive && (
-                      <div className="absolute top-0 left-0 right-0 -translate-y-1/2 z-20">
-                        <div className="absolute top-1/2 w-8 h-8 rounded-full bg-white flex items-center justify-center border border-[#0052ff] shadow-[0_0_12px_rgba(0,82,255,0.4)] animate-travel">
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0052ff" strokeWidth="3"><path d="m5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                      <div className="absolute top-0 left-0 right-0 h-0 z-20">
+                        <div className="absolute top-0 w-7 h-7 rounded-full bg-white flex items-center justify-center border border-[#0052ff] shadow-[0_0_12px_rgba(0,82,255,0.4)] animate-travel">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0052ff" strokeWidth="3"><path d="m5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </div>
                       </div>
                     )}
@@ -248,13 +248,13 @@ const HowWeWorkSection = () => {
 
       <style jsx global>{`
         @keyframes travel {
-          0% { left: 28px; opacity: 0; transform: translateY(-50%) scale(0.5); }
-          10% { opacity: 1; transform: translateY(-50%) scale(1); }
-          90% { opacity: 1; transform: translateY(-50%) scale(1); }
-          100% { left: calc(100% - 60px); opacity: 0; transform: translateY(-50%) scale(0.5); }
+          0% { left: 36px; opacity: 0; transform: translateY(-50%) scale(0.6); }
+          12% { opacity: 1; transform: translateY(-50%) scale(1); }
+          88% { opacity: 1; transform: translateY(-50%) scale(1); }
+          100% { left: calc(100% - 64px); opacity: 0; transform: translateY(-50%) scale(0.6); }
         }
         .animate-travel {
-          animation: travel 2.8s ease-in-out infinite;
+          animation: travel 4.8s linear infinite;
         }
       `}</style>
 

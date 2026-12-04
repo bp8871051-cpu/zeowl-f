@@ -136,7 +136,7 @@ export default function Page() {
             <div className="relative w-full aspect-square flex items-center justify-center max-w-[320px] sm:max-w-[420px] lg:max-w-[500px] mx-auto scale-90 sm:scale-95 lg:scale-100">
               {/* Orbital Rings */}
               <div className="absolute inset-0 m-auto w-[90%] h-[90%] border border-[#EEF1F4] rounded-full"></div>
-              <div className="absolute inset-0 m-auto w-[65%] h-[65%] border-2 border-[#E2E8F0] border-dashed rounded-full animate-[spin_40s_linear_infinite]"></div>
+              <div className="absolute inset-0 m-auto w-[65%] h-[65%] border-2 border-[#E2E8F0] border-dashed rounded-full animate-[spin_22s_linear_infinite]"></div>
               <div className="absolute inset-0 m-auto w-[36%] h-[36%] bg-white rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.03)] flex items-center justify-center border border-[#EEF1F4]/50 z-10 p-2 sm:p-3">
                 <img src="/logo/ryviom-logo.png" alt="Ryviom" className="h-12 sm:h-18 lg:h-22 max-w-[85%] w-auto object-contain" />
               </div>
@@ -148,10 +148,10 @@ export default function Page() {
               </div>
 
               {/* Nodes container */}
-              <div className="absolute inset-0 w-full h-full z-20" style={{ animation: 'orbit-spin 40s linear infinite' }}>
+              <div className="absolute inset-0 w-full h-full z-20 animate-[spin_22s_linear_infinite]">
                 {/* STRATEGY */}
-                <div className="absolute w-24 h-24" style={{ top: '17.5%', left: '50%', transform: 'translate(-50%, -50%)' }}>
-                  <div className="w-full h-full" style={{ animation: 'reverse-spin 40s linear infinite' }}>
+                <div className="absolute w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24" style={{ top: '17.5%', left: '50%', transform: 'translate(-50%, -50%)' }}>
+                  <div className="w-full h-full animate-[spin_22s_linear_infinite_reverse]">
                     <div className="w-full h-full bg-white rounded-full p-2.5 flex flex-col items-center justify-center text-center shadow-[0_6px_20px_rgba(0,0,0,0.05)] border border-[#EEF1F4] hover:scale-110 hover:shadow-[0_10px_30px_rgba(255,122,24,0.1)] hover:border-[#0066FF]/30 transition-all duration-300 cursor-default group">
                       <svg className="text-[#0066FF] mb-1 transform group-hover:-translate-y-0.5 transition-transform duration-300" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>
                       <span className="text-[#071A35] font-bold text-[9px] group-hover:text-[#0066FF] transition-colors duration-300">STRATEGY</span>
@@ -160,8 +160,8 @@ export default function Page() {
                   </div>
                 </div>
                 {/* AI SOLUTIONS */}
-                <div className="absolute w-24 h-24" style={{ top: '33.75%', left: '78.145%', transform: 'translate(-50%, -50%)' }}>
-                  <div className="w-full h-full" style={{ animation: 'reverse-spin 40s linear infinite' }}>
+                <div className="absolute w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24" style={{ top: '33.75%', left: '78.145%', transform: 'translate(-50%, -50%)' }}>
+                  <div className="w-full h-full animate-[spin_22s_linear_infinite_reverse]">
                     <div className="w-full h-full bg-white rounded-full p-2.5 flex flex-col items-center justify-center text-center shadow-[0_6px_20px_rgba(0,0,0,0.05)] border border-[#EEF1F4] hover:scale-110 hover:shadow-[0_10px_30px_rgba(255,122,24,0.1)] hover:border-[#0066FF]/30 transition-all duration-300 cursor-default group">
                       <svg className="text-[#0066FF] mb-1 transform group-hover:-translate-y-0.5 transition-transform duration-300" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z" /><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z" /></svg>
                       <span className="text-[#071A35] font-bold text-[9px] group-hover:text-[#0066FF] transition-colors duration-300">AI SOLUTIONS</span>
@@ -170,8 +170,8 @@ export default function Page() {
                   </div>
                 </div>
                 {/* AUTOMATION */}
-                <div className="absolute w-24 h-24" style={{ top: '66.25%', left: '78.145%', transform: 'translate(-50%, -50%)' }}>
-                  <div className="w-full h-full" style={{ animation: 'reverse-spin 40s linear infinite' }}>
+                <div className="absolute w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24" style={{ top: '66.25%', left: '78.145%', transform: 'translate(-50%, -50%)' }}>
+                  <div className="w-full h-full animate-[spin_22s_linear_infinite_reverse]">
                     <div className="w-full h-full bg-white rounded-full p-2.5 flex flex-col items-center justify-center text-center shadow-[0_6px_20px_rgba(0,0,0,0.05)] border border-[#EEF1F4] hover:scale-110 hover:shadow-[0_10px_30px_rgba(255,122,24,0.1)] hover:border-[#0066FF]/30 transition-all duration-300 cursor-default group">
                       <svg className="text-[#0066FF] mb-1 transform group-hover:-translate-y-0.5 transition-transform duration-300" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg>
                       <span className="text-[#071A35] font-bold text-[9px] group-hover:text-[#0066FF] transition-colors duration-300">AUTOMATION</span>
@@ -180,8 +180,8 @@ export default function Page() {
                   </div>
                 </div>
                 {/* GROWTH */}
-                <div className="absolute w-24 h-24" style={{ top: '82.5%', left: '50%', transform: 'translate(-50%, -50%)' }}>
-                  <div className="w-full h-full" style={{ animation: 'reverse-spin 40s linear infinite' }}>
+                <div className="absolute w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24" style={{ top: '82.5%', left: '50%', transform: 'translate(-50%, -50%)' }}>
+                  <div className="w-full h-full animate-[spin_22s_linear_infinite_reverse]">
                     <div className="w-full h-full bg-white rounded-full p-2.5 flex flex-col items-center justify-center text-center shadow-[0_6px_20px_rgba(0,0,0,0.05)] border border-[#EEF1F4] hover:scale-110 hover:shadow-[0_10px_30px_rgba(255,122,24,0.1)] hover:border-[#0066FF]/30 transition-all duration-300 cursor-default group">
                       <svg className="text-[#0066FF] mb-1 transform group-hover:-translate-y-0.5 transition-transform duration-300" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>
                       <span className="text-[#071A35] font-bold text-[9px] group-hover:text-[#0066FF] transition-colors duration-300">GROWTH</span>
@@ -190,8 +190,8 @@ export default function Page() {
                   </div>
                 </div>
                 {/* TECHNOLOGY */}
-                <div className="absolute w-24 h-24" style={{ top: '66.25%', left: '21.855%', transform: 'translate(-50%, -50%)' }}>
-                  <div className="w-full h-full" style={{ animation: 'reverse-spin 40s linear infinite' }}>
+                <div className="absolute w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24" style={{ top: '66.25%', left: '21.855%', transform: 'translate(-50%, -50%)' }}>
+                  <div className="w-full h-full animate-[spin_22s_linear_infinite_reverse]">
                     <div className="w-full h-full bg-white rounded-full p-2.5 flex flex-col items-center justify-center text-center shadow-[0_6px_20px_rgba(0,0,0,0.05)] border border-[#EEF1F4] hover:scale-110 hover:shadow-[0_10px_30px_rgba(255,122,24,0.1)] hover:border-[#0066FF]/30 transition-all duration-300 cursor-default group">
                       <svg className="text-[#0066FF] mb-1 transform group-hover:-translate-y-0.5 transition-transform duration-300" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2" /><rect x="9" y="9" width="6" height="6" /><line x1="9" y1="1" x2="9" y2="4" /><line x1="15" y1="1" x2="15" y2="4" /><line x1="9" y1="20" x2="9" y2="23" /><line x1="15" y1="20" x2="15" y2="23" /><line x1="20" y1="9" x2="23" y2="9" /><line x1="20" y1="14" x2="23" y2="14" /><line x1="1" y1="9" x2="4" y2="9" /><line x1="1" y1="14" x2="4" y2="14" /></svg>
                       <span className="text-[#071A35] font-bold text-[9px] group-hover:text-[#0066FF] transition-colors duration-300">TECHNOLOGY</span>
@@ -200,8 +200,8 @@ export default function Page() {
                   </div>
                 </div>
                 {/* DESIGN */}
-                <div className="absolute w-24 h-24" style={{ top: '33.75%', left: '21.855%', transform: 'translate(-50%, -50%)' }}>
-                  <div className="w-full h-full" style={{ animation: 'reverse-spin 40s linear infinite' }}>
+                <div className="absolute w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24" style={{ top: '33.75%', left: '21.855%', transform: 'translate(-50%, -50%)' }}>
+                  <div className="w-full h-full animate-[spin_22s_linear_infinite_reverse]">
                     <div className="w-full h-full bg-white rounded-full p-2.5 flex flex-col items-center justify-center text-center shadow-[0_6px_20px_rgba(0,0,0,0.05)] border border-[#EEF1F4] hover:scale-110 hover:shadow-[0_10px_30px_rgba(255,122,24,0.1)] hover:border-[#0066FF]/30 transition-all duration-300 cursor-default group">
                       <svg className="text-[#0066FF] mb-1 transform group-hover:-translate-y-0.5 transition-transform duration-300" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 19l7-7 3 3-7 7-3-3z" /><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" /><path d="M2 2l7.586 7.586" /><circle cx="11" cy="11" r="2" /></svg>
                       <span className="text-[#071A35] font-bold text-[9px] group-hover:text-[#0066FF] transition-colors duration-300">DESIGN</span>

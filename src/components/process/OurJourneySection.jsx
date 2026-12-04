@@ -107,24 +107,31 @@ export default function OurJourneySection() {
 
         {/* ======================================================== */}
         {/* DESKTOP: 5-STEP DIAGONAL ASCENDING INFOGRAPHIC           */}
-        {/* (Step 01 bottom-left ascending to Step 05 top-right)     */}
+        {/* (Step 01 top-left descending to Step 05 bottom-right)    */}
         {/* ======================================================== */}
         <div className="hidden lg:block relative w-full h-[760px] my-6">
-          {/* Diagonal Ascending Track Line */}
-          <div
-            className="absolute left-[12%] right-[12%] top-[85%] bottom-[12%] pointer-events-none"
-            style={{
-              background:
-                'linear-gradient(to top right, transparent calc(50% - 2px), rgba(6, 24, 47, 0.12) calc(50% - 2px), rgba(6, 24, 47, 0.12) calc(50% + 2px), transparent calc(50% + 2px))',
-            }}
-          />
+          {/* Subtle Dashed SVG Connector Curve */}
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="absolute inset-0 w-full h-full pointer-events-none z-0"
+          >
+            <path
+              d="M 16 14 C 26 22, 28 26, 33 30.5 S 44 42, 50 47 S 61 58, 67 63.5 S 78 75, 84 80"
+              fill="none"
+              stroke="#0066FF"
+              strokeWidth="0.35"
+              strokeDasharray="1.4 1.4"
+              strokeOpacity="0.28"
+            />
+          </svg>
 
-          {/* 5 Ascending Nodes */}
+          {/* 5 Descending Nodes */}
           {[...processSteps].map((step, idx) => {
             const Icon = step.icon;
-            // Ascending positions: idx 0 = bottom-left (16%, 80%), idx 4 = top-right (84%, 14%)
+            // Descending positions: idx 0 = top-left (16%, 14%), idx 4 = bottom-right (84%, 80%)
             const leftPct = 16 + idx * 17;
-            const topPct = 80 - idx * 16.5;
+            const topPct = 14 + idx * 16.5;
             const isLeftText = step.align === 'left';
 
             return (

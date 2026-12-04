@@ -243,16 +243,16 @@ export default function Footer() {
                     </div>
                     <div className="flex flex-col gap-1">
                       <a
-                        href="tel:+916352524266"
+                        href="tel:+917984047686"
                         className="font-semibold tracking-wide text-white hover:text-[#0066FF] transition-colors duration-200"
                       >
-                        +91 63525 24266
+                        +91 79840 47686
                       </a>
                       <a
-                        href="tel:+916351112096"
+                        href="tel:+919328783665"
                         className="font-semibold tracking-wide text-white hover:text-[#0066FF] transition-colors duration-200"
                       >
-                        +91 63511 12096
+                        +91 93287 83665
                       </a>
                     </div>
                   </div>
@@ -279,7 +279,7 @@ export default function Footer() {
                     <MapPin className="w-4 h-4" />
                   </div>
                   <span className="font-medium leading-snug text-white">
-                    Vadodara, Gujarat, India
+                    Gandhinagar, Gujarat, India
                   </span>
                 </li>
 

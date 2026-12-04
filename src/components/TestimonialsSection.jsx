@@ -265,129 +265,118 @@ export default function TestimonialsSection() {
             </p>
           </div>
 
-          {/* Stacked Cards Review Section */}
+          {/* 3-Card Carousel Section */}
           <div
             data-testi-marquee-container
-            className="relative w-full max-w-4xl mx-auto py-4 px-4"
+            className="relative w-full max-w-[1220px] mx-auto px-8 sm:px-14"
           >
-            {/* Top Bar: "Review" heading & sleek Navigation arrows */}
-            <div className="flex items-center justify-between mb-8 max-w-[620px] mx-auto px-2">
-              <span className="text-xl sm:text-2xl font-medium text-[#1E293B] tracking-tight">
-                Review
-              </span>
-              <div className="flex items-center gap-3 sm:gap-4">
-                <button
-                  type="button"
-                  onClick={handlePrevCard}
-                  aria-label="Previous review"
-                  className="p-1.5 rounded-full hover:bg-slate-100 text-slate-600 hover:text-[#071A36] transition-all cursor-pointer active:scale-90"
-                >
-                  <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.75} />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNextCard}
-                  aria-label="Next review"
-                  className="p-1.5 rounded-full hover:bg-slate-100 text-slate-600 hover:text-[#071A36] transition-all cursor-pointer active:scale-90"
-                >
-                  <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.75} />
-                </button>
-              </div>
-            </div>
+            {/* Left Arrow */}
+            <button
+              type="button"
+              onClick={handlePrevCard}
+              aria-label="Previous review"
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-[#071A36] hover:bg-[#0052ff] hover:text-white hover:border-[#0052ff] transition-all duration-300 cursor-pointer active:scale-90"
+            >
+              <ChevronLeft className="w-5 h-5" strokeWidth={2} />
+            </button>
 
-            {/* Stacked Cards Deck Area with 3D Depth & Backside-to-Upside Animation */}
-            <div className="relative w-full max-w-[640px] min-h-[350px] sm:min-h-[330px] mx-auto flex items-center justify-center [perspective:1400px]">
-              {/* Back card - Left tilted stack (Distinctly visible background card) */}
-              {(() => {
-                const prevIdx = (activeCardIndex - 1 + testimonials.length) % testimonials.length;
-                const prevCard = testimonials[prevIdx];
+            {/* Right Arrow */}
+            <button
+              type="button"
+              onClick={handleNextCard}
+              aria-label="Next review"
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-[#071A36] hover:bg-[#0052ff] hover:text-white hover:border-[#0052ff] transition-all duration-300 cursor-pointer active:scale-90"
+            >
+              <ChevronRight className="w-5 h-5" strokeWidth={2} />
+            </button>
+
+            {/* 3-Card Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+              {[0, 1, 2].map((offset) => {
+                const idx = (activeCardIndex + offset) % testimonials.length;
+                const card = testimonials[idx] || testimonials[0];
+                const isCenter = offset === 1;
+
                 return (
                   <div
-                    onClick={handlePrevCard}
-                    className="absolute inset-0 w-full h-full bg-[#F1F5F9] rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 transform -rotate-[6deg] -translate-x-8 sm:-translate-x-10 translate-y-3 opacity-80 border border-slate-200/90 shadow-[0_12px_30px_rgba(15,23,42,0.06)] pointer-events-auto cursor-pointer transition-all duration-300 ease-out select-none overflow-hidden hidden sm:block hover:opacity-100 hover:-translate-x-12"
+                    key={`${card.id}-${offset}`}
+                    onClick={() => {
+                      if (offset === 0) handlePrevCard();
+                      if (offset === 2) handleNextCard();
+                    }}
+                    className={`relative rounded-2xl p-7 sm:p-8 flex flex-col justify-between text-center overflow-hidden transition-all duration-500 ${
+                      offset === 0 ? 'hidden md:flex' : ''
+                    } ${offset === 2 ? 'hidden lg:flex' : ''} ${
+                      isCenter
+                        ? 'bg-[#0052ff] text-white shadow-[0_20px_50px_rgba(0,82,255,0.28)] lg:-translate-y-2'
+                        : 'bg-white text-[#071A36] border border-slate-100 shadow-[0_12px_35px_rgba(15,23,42,0.07)] hover:shadow-[0_18px_40px_rgba(15,23,42,0.1)] cursor-pointer'
+                    }`}
                   >
-                    <div className="flex items-center gap-1 mb-3 text-slate-300">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-slate-300" />
-                      ))}
-                    </div>
-                    <p className="text-slate-400 text-sm line-clamp-3 select-none leading-relaxed">
-                      &ldquo;{prevCard?.review}&rdquo;
-                    </p>
-                  </div>
-                );
-              })()}
-
-              {/* Back card - Right tilted stack (Distinctly visible background card) */}
-              {(() => {
-                const nextIdx = (activeCardIndex + 1) % testimonials.length;
-                const nextCard = testimonials[nextIdx];
-                return (
-                  <div
-                    onClick={handleNextCard}
-                    className="absolute inset-0 w-full h-full bg-[#E2E8F0] rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 transform rotate-[5deg] translate-x-7 sm:translate-x-9 translate-y-2.5 opacity-90 border border-slate-200/90 shadow-[0_12px_30px_rgba(15,23,42,0.07)] pointer-events-auto cursor-pointer transition-all duration-300 ease-out select-none overflow-hidden hidden sm:block hover:opacity-100 hover:translate-x-11"
-                  >
-                    <div className="flex items-center gap-1 mb-3 text-slate-300">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-slate-300" />
-                      ))}
-                    </div>
-                    <p className="text-slate-500 text-sm line-clamp-3 select-none leading-relaxed">
-                      &ldquo;{nextCard?.review}&rdquo;
-                    </p>
-                  </div>
-                );
-              })()}
-
-              {/* Active Foreground Card (Animated: enters from backside/upside on next) */}
-              {(() => {
-                const card = testimonials[activeCardIndex] || testimonials[0];
-                return (
-                  <div
-                    key={`card-${animKey}-${activeCardIndex}`}
-                    className={`relative z-10 w-full bg-white rounded-[26px] sm:rounded-[30px] p-6 sm:p-9 shadow-[0_25px_60px_rgba(15,23,42,0.12)] border border-slate-100 flex flex-col justify-between min-h-[300px] sm:min-h-[310px] transform-gpu ${animType === 'next'
-                      ? 'animate-card-from-back'
-                      : 'animate-card-from-front'
+                    {/* Top-Right Quarter-Circle Quote Badge */}
+                    <div
+                      className={`absolute top-0 right-0 w-20 h-20 rounded-bl-full flex items-start justify-end p-4 ${
+                        isCenter ? 'bg-white/15 text-white' : 'bg-[#0052ff] text-white'
                       }`}
-                  >
-                    {/* Review text */}
-                    <div>
-                      <div className="flex items-center gap-1 mb-4 text-[#0066FF]">
-                        {[...Array(card.rating || 5)].map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-[#0066FF]" />
-                        ))}
-                      </div>
-                      <p className="text-[#334155] text-[15px] sm:text-[17px] leading-[1.65] font-normal tracking-normal mb-6">
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M11 7H7a4 4 0 0 0-4 4v5h6v-5H6a1 1 0 0 1 1-1h4V7zm10 0h-4a4 4 0 0 0-4 4v5h6v-5h-3a1 1 0 0 1 1-1h4V7z" />
+                      </svg>
+                    </div>
+
+                    {/* Card Content */}
+                    <div className="pt-8 pb-6 flex-1 flex flex-col items-center">
+                      <h4
+                        className={`text-lg sm:text-xl font-extrabold mb-3 leading-snug ${
+                          isCenter ? 'text-white' : 'text-[#0052ff]'
+                        }`}
+                      >
+                        {card.project_name || card.company || 'Verified Client'}
+                      </h4>
+
+                      <p
+                        className={`text-sm sm:text-[15px] leading-relaxed line-clamp-5 ${
+                          isCenter ? 'text-white/90' : 'text-[#64748B]'
+                        }`}
+                      >
                         {card.review}
                       </p>
                     </div>
 
-                    {/* Reviewer info + Pill badge */}
-                    <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100/90">
-                      <div className="flex items-center gap-3.5">
-                        <div
-                          className={`w-12 h-12 rounded-full ${card.avatarBg} text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm ring-2 ring-white`}
-                        >
-                          {card.initials}
-                        </div>
-                        <div>
-                          <h4 className="font-bold text-[#0F172A] text-base leading-snug">
-                            {card.name}
-                          </h4>
-                          <span className="text-xs sm:text-[13px] text-slate-500 font-medium leading-none block mt-0.5">
-                            {card.designation}
-                          </span>
-                        </div>
+                    {/* Avatar & Author */}
+                    <div className="flex flex-col items-center pt-2">
+                      <div
+                        className={`w-16 h-16 rounded-full ${
+                          isCenter ? 'bg-white text-[#0052ff]' : `${card.avatarBg} text-white`
+                        } font-bold text-base flex items-center justify-center shadow-md ring-4 ${
+                          isCenter ? 'ring-white/30' : 'ring-slate-100'
+                        } mb-3`}
+                      >
+                        {card.initials}
                       </div>
-
-                      {/* Pill Badge matching sample image */}
-                      <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-slate-300 text-slate-600 text-xs sm:text-[13px] font-medium bg-slate-50/60">
-                        {card.project_name || card.company || 'Verified Client'}
-                      </div>
+                      <h5
+                        className={`font-bold text-base leading-tight ${
+                          isCenter ? 'text-white' : 'text-[#0052ff]'
+                        }`}
+                      >
+                        {card.name}
+                      </h5>
+                      <span
+                        className={`text-xs sm:text-[13px] font-medium mt-1 ${
+                          isCenter ? 'text-white/80' : 'text-slate-500'
+                        }`}
+                      >
+                        {card.designation}
+                      </span>
                     </div>
                   </div>
                 );
-              })()}
+              })}
             </div>
           </div>
         </div>

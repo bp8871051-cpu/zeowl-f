@@ -5,7 +5,6 @@ import { motion } from 'framer-motion';
 import ContactHero from '@/components/contact/ContactHero';
 import ContactSection from '@/components/contact/ContactSection';
 import ContactConnectSection from '@/components/contact/ContactConnectSection';
-import ContactLocations from '@/components/contact/ContactLocations';
 import ContactFAQ from '@/components/contact/ContactFAQ';
 import ContactFinalCTA from '@/components/contact/ContactFinalCTA';
 
@@ -37,7 +36,6 @@ export default function ContactPage() {
 
       {/* 4. Global Development Studios & Presence */}
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={sectionVariants}>
-        <ContactLocations />
       </motion.div>
 
       {/* 5. Frequently Asked Questions (FAQ) Accordion */}

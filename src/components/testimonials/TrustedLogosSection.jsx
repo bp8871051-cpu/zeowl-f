@@ -78,7 +78,7 @@ const rowOneLogos = [
   {
     name: 'Jio',
     svg: (
-      <svg viewBox="0 0 120 40" className="h-11 sm:h-12 w-auto" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 135 40" className="h-11 sm:h-12 w-auto" xmlns="http://www.w3.org/2000/svg">
         <circle cx="26" cy="20" r="14" fill="#0A3A82"/>
         <text x="17.5" y="26" fontFamily="sans-serif" fontWeight="900" fontSize="17" fill="#FFFFFF" fontStyle="italic">Jio</text>
         <text x="50" y="26" fontFamily="sans-serif" fontWeight="800" fontSize="18" fill="#0A3A82" letterSpacing="0.5">True 5G</text>
@@ -202,7 +202,7 @@ export default function TrustedLogosSection() {
             {rowOneLogos.map((item, i) => (
               <div
                 key={`logo-r1-a-${i}`}
-                className="flex items-center justify-center px-6 sm:px-8 py-3 opacity-95 hover:opacity-100 hover:scale-108 transition-all duration-300 cursor-pointer"
+                className="shrink-0 min-w-[130px] sm:min-w-[150px] flex items-center justify-center px-4 sm:px-6 py-3 opacity-95 hover:opacity-100 hover:scale-105 transition-all duration-300 cursor-pointer"
                 title={item.name}
               >
                 {item.svg}
@@ -212,7 +212,7 @@ export default function TrustedLogosSection() {
             {rowOneLogos.map((item, i) => (
               <div
                 key={`logo-r1-b-${i}`}
-                className="flex items-center justify-center px-6 sm:px-8 py-3 opacity-95 hover:opacity-100 hover:scale-108 transition-all duration-300 cursor-pointer"
+                className="shrink-0 min-w-[130px] sm:min-w-[150px] flex items-center justify-center px-4 sm:px-6 py-3 opacity-95 hover:opacity-100 hover:scale-105 transition-all duration-300 cursor-pointer"
                 title={item.name}
               >
                 {item.svg}
@@ -230,7 +230,7 @@ export default function TrustedLogosSection() {
             {rowTwoLogos.map((item, i) => (
               <div
                 key={`logo-r2-a-${i}`}
-                className="flex items-center justify-center px-6 sm:px-8 py-3 opacity-95 hover:opacity-100 hover:scale-108 transition-all duration-300 cursor-pointer"
+                className="shrink-0 min-w-[130px] sm:min-w-[150px] flex items-center justify-center px-4 sm:px-6 py-3 opacity-95 hover:opacity-100 hover:scale-105 transition-all duration-300 cursor-pointer"
                 title={item.name}
               >
                 {item.svg}
@@ -240,7 +240,7 @@ export default function TrustedLogosSection() {
             {rowTwoLogos.map((item, i) => (
               <div
                 key={`logo-r2-b-${i}`}
-                className="flex items-center justify-center px-6 sm:px-8 py-3 opacity-95 hover:opacity-100 hover:scale-108 transition-all duration-300 cursor-pointer"
+                className="shrink-0 min-w-[130px] sm:min-w-[150px] flex items-center justify-center px-4 sm:px-6 py-3 opacity-95 hover:opacity-100 hover:scale-105 transition-all duration-300 cursor-pointer"
                 title={item.name}
               >
                 {item.svg}
@@ -249,6 +249,37 @@ export default function TrustedLogosSection() {
           </div>
         </div>
       </div>
+
+      <style jsx global>{`
+        @keyframes marqueeLeft {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+        @keyframes marqueeRight {
+          0% {
+            transform: translateX(-50%);
+          }
+          100% {
+            transform: translateX(0%);
+          }
+        }
+        .brand-marquee-left {
+          animation: marqueeLeft 55s linear infinite;
+          will-change: transform;
+        }
+        .brand-marquee-right {
+          animation: marqueeRight 55s linear infinite;
+          will-change: transform;
+        }
+        .brand-marquee-wrapper:hover .brand-marquee-left,
+        .brand-marquee-wrapper:hover .brand-marquee-right {
+          animation-play-state: paused;
+        }
+      `}</style>
     </section>
   );
 }

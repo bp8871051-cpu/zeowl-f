@@ -138,26 +138,18 @@ export default function TechnologyExpertise() {
                    top: `${top}px`, 
                    width: `${hexWidth}px`, 
                    height: `${hexHeight}px`,
-                   filter: item.type === 'center' ? 'drop-shadow(0 20px 30px rgba(7,26,53,0.4))' : 'drop-shadow(0 10px 20px rgba(0,0,0,0.06))'
+                   filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.06))'
                  }}
                >
-                 {/* Orange Bottom Border Highlight */}
-                 {item.type !== 'center' && (
-                   <div className="absolute inset-0 bg-[#0066FF] hexagon-shape transform translate-y-[3px] transition-all duration-300 group-hover:translate-y-[6px] group-hover:drop-shadow-[0_10px_15px_rgba(255,122,24,0.4)]"></div>
-                 )}
+                 {/* Bottom Border Highlight */}
+                 <div className="absolute inset-0 bg-[#0066FF] hexagon-shape transform translate-y-[3px] transition-all duration-300 group-hover:translate-y-[6px] group-hover:drop-shadow-[0_10px_15px_rgba(255,122,24,0.4)]"></div>
                  
                  {/* Main Hexagon */}
-                 <div className={`absolute inset-0 flex flex-col items-center justify-center hexagon-shape transition-colors duration-300
-                   ${item.type === 'center' 
-                     ? 'bg-[#071a35] text-white hover:bg-[#0c2447]' 
-                     : 'bg-white text-[#071a35] group-hover:bg-blue-50/20'
-                   }
-                 `}>
+                 <div className="absolute inset-0 flex flex-col items-center justify-center hexagon-shape transition-colors duration-300 bg-white text-[#071a35] group-hover:bg-[#f4f8ff]">
                     
                     {item.type === 'center' ? (
-                      <div className="flex flex-col items-center mt-2">
-                        <img src="/logo/ryviom-logo.png" alt="Ryviom" className="w-16 h-16 object-contain mb-2 brightness-0 invert" />
-                        <span className="font-extrabold text-[10px] tracking-[0.2em] text-center uppercase text-white/90">{item.title}</span>
+                      <div className="flex items-center justify-center p-4">
+                        <img src="/logo/ryviom-logo.png" alt="Ryviom IT Solutions" className="w-28 h-28 object-contain" />
                       </div>
                     ) : (
                       <div className="flex flex-col items-center p-4 mt-2">
@@ -178,9 +170,8 @@ export default function TechnologyExpertise() {
            
            {/* Center card displayed prominently at top on mobile */}
            <div className="flex justify-center mb-8">
-             <Link href="/services" className="flex flex-col items-center justify-center p-8 rounded-2xl shadow-xl bg-[#071a35] text-white w-full max-w-xs border border-gray-800 hover:scale-102 transition-transform cursor-pointer">
-                <img src="/logo/ryviom-logo.png" alt="Ryviom" className="w-24 h-24 object-contain mb-4 brightness-0 invert" />
-                <span className="font-black text-sm tracking-widest text-center uppercase text-white/90">OUR<br/>EXPERTISE</span>
+             <Link href="/services" className="flex items-center justify-center p-6 sm:p-8 rounded-2xl shadow-md bg-white text-[#071a35] w-full max-w-xs border border-gray-100 hover:border-[#0066FF]/40 hover:shadow-lg transition-all duration-300 cursor-pointer">
+                <img src="/logo/ryviom-logo.png" alt="Ryviom IT Solutions" className="w-36 sm:w-40 h-auto object-contain" />
              </Link>
            </div>
 

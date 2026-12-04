@@ -60,61 +60,60 @@ export default function ContactFinalCTA() {
     <section
       id="final-cta-section"
       ref={containerRef}
-      className="relative w-full py-24 sm:py-28 lg:py-32 bg-[#06182f] text-white font-sans overflow-hidden"
+      className="relative w-full py-10 sm:py-14 bg-white font-sans overflow-hidden"
     >
-      {/* Background Graphic & Atmospheric Depth */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
-        <img
-          src="/lets-build-bg.png"
-          alt="Ryviom IT Solutions Summit"
-          className="w-full h-full object-cover object-center opacity-20 mix-blend-luminosity"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#06182f] via-[#06182f]/85 to-[#06182f]/95" />
-      </div>
-
-      {/* Ambient Orange & Navy Radial Glows */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-[#0066FF]/15 rounded-full blur-[140px] pointer-events-none" />
-
-      {/* Grid Pattern Mesh */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
-
-      <div className="max-w-[1200px] w-[92%] mx-auto relative z-10 text-center">
+      <div className="max-w-[1200px] w-[92%] mx-auto relative z-10">
         <div
           ref={contentRef}
-          className="max-w-3xl mx-auto flex flex-col items-center justify-center"
+          className="relative rounded-3xl bg-[#06182f] text-white p-7 sm:p-10 lg:p-12 overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(6,24,47,0.18)]"
         >
-          {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-[#0066FF] uppercase tracking-[0.2em] mb-6 backdrop-blur-md font-button shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#0066FF]" />
-            <span>HAVE A BIGGER IDEA?</span>
+          {/* Background Graphic & Atmospheric Depth */}
+          <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
+            <img
+              src="/lets-build-bg.png"
+              alt="Ryviom IT Solutions Summit"
+              className="w-full h-full object-cover object-center opacity-15 mix-blend-luminosity"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#06182f] via-[#06182f]/90 to-[#06182f]/75" />
           </div>
 
-          {/* Heading */}
-          <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12] mb-6">
-            Let’s Make It <br className="hidden sm:inline" />
-            <span className="text-[#0066FF]">Happen Together.</span>
-          </h2>
+          {/* Ambient Radial Glow */}
+          <div className="absolute -right-20 -top-20 w-[380px] h-[280px] bg-[#0066FF]/25 rounded-full blur-[100px] pointer-events-none" />
 
-          {/* Description */}
-          <p className="font-body text-white/80 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10">
-            Have a bold idea or a business challenge?
-            Let’s turn it into a powerful digital solution that creates real impact.
-          </p>
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10 text-center lg:text-left">
+            <div className="max-w-xl">
+              {/* Eyebrow */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#38BDF8] uppercase tracking-[0.2em] mb-3.5 backdrop-blur-md font-button">
+                <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
+                <span>HAVE A BIGGER IDEA?</span>
+              </div>
 
-          {/* Button */}
-          <button
-            type="button"
-            onClick={handleStartProject}
-            className="font-button inline-flex items-center justify-center gap-3 px-9 py-4.5 bg-[#0066FF] hover:bg-white text-white hover:text-[#06182f] font-black text-base rounded-full shadow-[0_0_35px_rgba(0,102,255,0.4)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] transition-all duration-300 group cursor-pointer"
-          >
-            <span>Start Your Project</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
+              {/* Heading */}
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-[1.15] mb-2.5">
+                Let’s Make It <span className="text-[#0066FF]">Happen Together.</span>
+              </h2>
 
-          {/* Small text */}
-          <p className="font-body text-xs text-white/60 tracking-wider mt-4">
-            No commitment • Free initial consultation
-          </p>
+              {/* Description */}
+              <p className="font-body text-white/75 text-sm sm:text-base leading-relaxed">
+                Have a bold idea or a business challenge? Let’s turn it into a powerful digital solution that creates real impact.
+              </p>
+            </div>
+
+            {/* Right CTA */}
+            <div className="flex flex-col items-center lg:items-end shrink-0">
+              <button
+                type="button"
+                onClick={handleStartProject}
+                className="font-button inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-[#0066FF] hover:bg-white text-white hover:text-[#06182f] font-bold text-sm sm:text-base rounded-full shadow-[0_0_25px_rgba(0,102,255,0.4)] hover:shadow-[0_0_25px_rgba(255,255,255,0.35)] transition-all duration-300 group cursor-pointer"
+              >
+                <span>Start Your Project</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
+              <p className="font-body text-[11px] text-white/55 tracking-wider mt-3">
+                No commitment • Free initial consultation
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

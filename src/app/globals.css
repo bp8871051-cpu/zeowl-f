@@ -336,3 +336,21 @@ article,
 .animate-card-from-front {
   animation: cardFromFront 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reverse-spin {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}

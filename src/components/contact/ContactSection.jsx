@@ -177,24 +177,8 @@ export default function ContactSection({ isTopSection = false }) {
           : 'py-16 sm:py-20 lg:py-28'
         } overflow-hidden font-sans`}
     >
-      {/* ======================================================== */}
-      {/* 1. EXISTING BACKGROUND LAYER (PRESERVED UNCHANGED)       */}
-      {/* Artwork, paper airplane, glass shapes & gradient blend   */}
-      {/* ======================================================== */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
-        <img
-          src="/contact-bg.png"
-          alt="Ryviom Contact Us Background"
-          className="w-full h-full object-cover object-[75%_center] lg:object-right-top block opacity-40 sm:opacity-65 lg:opacity-100 transition-opacity duration-300"
-          loading="eager"
-        />
-        {/* Responsive mobile/tablet background protective overlay */}
-        <div className="absolute inset-0 bg-white/80 sm:bg-white/60 lg:bg-transparent pointer-events-none" />
-        {/* Directional gradient mask: vertical blend on mobile, horizontal on desktop */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 to-white/70 lg:bg-gradient-to-r lg:from-white/95 lg:via-white/70 lg:to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent pointer-events-none" />
-      </div>
+      {/* Clean white background */}
+      <div className="absolute inset-0 w-full h-full bg-white pointer-events-none select-none z-0" />
 
       <div className="max-w-[1400px] w-[92%] mx-auto relative z-10">
         {/* Breadcrumb if top section */}
@@ -468,6 +452,17 @@ export default function ContactSection({ isTopSection = false }) {
               )}
             </div>
           </div>
+        </div>
+
+        {/* Full-Width Responsive Google Map (Gandhinagar, Gujarat, India) */}
+        <div className="mt-12 sm:mt-16 w-full rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-[280px] sm:h-[360px] lg:h-[400px]">
+          <iframe
+            title="Ryviom IT Solutions - Gandhinagar Location"
+            src="https://www.google.com/maps?q=Gandhinagar,Gujarat,India&output=embed"
+            className="w-full h-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </div>
     </section>

@@ -200,19 +200,14 @@ export default function PortfolioGrid({
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-600 ease-out select-none"
                     />
 
-                    {/* Gradient Overlay for visual clarity */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/15 pointer-events-none" />
+                    {/* Subtle Gradient Overlay for visual clarity */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 pointer-events-none" />
 
-                    {/* Top Badges */}
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
+                    {/* Top Badge */}
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-start z-10 pointer-events-none">
                       <span className="px-2.5 py-1 rounded-full bg-[#06182f]/80 backdrop-blur-md text-white text-[10px] font-mono font-bold tracking-wider uppercase shadow-xs">
                         {project.categoryLabel}
                       </span>
-
-                      <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0066FF] text-white text-[10px] font-mono font-bold shadow-xs">
-                        <TrendingUp className="w-3 h-3" />
-                        <span>{project.impact}</span>
-                      </div>
                     </div>
                   </div>
 

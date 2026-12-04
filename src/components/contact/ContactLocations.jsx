@@ -5,34 +5,14 @@ import { MapPin, Globe, Clock, ExternalLink, Building, Compass } from 'lucide-re
 
 const locations = [
   {
-    city: 'Vadodara',
+    city: 'Gandhinagar',
     country: 'Gujarat, India',
     type: 'Headquarters & Engineering Lab',
-    address: 'Vadodara, Gujarat, India',
+    address: 'Gandhinagar, Gujarat, India',
     timezone: 'Asia/Kolkata (IST • UTC+5:30)',
     hours: 'Mon - Sat: 9:30 AM – 7:30 PM',
-    mapLink: 'https://maps.google.com/?q=Vadodara+Gujarat+India',
+    mapLink: 'https://maps.google.com/?q=Gandhinagar+Gujarat+India',
     isPrimary: true,
-  },
-  {
-    city: 'North America',
-    country: 'USA & Canada',
-    type: 'Client Success & Overlap Support',
-    address: 'Dedicated Eastern & Pacific Time overlap coverage',
-    timezone: 'EST (UTC-5) / PST (UTC-8)',
-    hours: 'Flexible sprint syncs & daily standups',
-    mapLink: 'https://maps.google.com/?q=New+York+USA',
-    isPrimary: false,
-  },
-  {
-    city: 'Europe & UK',
-    country: 'London / Berlin',
-    type: 'European Client Operations',
-    address: 'GMT & CET direct working hours coordination',
-    timezone: 'GMT (UTC+0) / CET (UTC+1)',
-    hours: 'Dedicated afternoon overlap slots',
-    mapLink: 'https://maps.google.com/?q=London+UK',
-    isPrimary: false,
   },
 ];
 
@@ -89,7 +69,7 @@ export default function ContactLocations() {
         </div>
 
         {/* Locations Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 max-w-lg mx-auto gap-6 lg:gap-8">
           {locations.map((loc) => (
             <div
               key={loc.city}
