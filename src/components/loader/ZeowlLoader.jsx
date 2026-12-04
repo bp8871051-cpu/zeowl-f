@@ -186,17 +186,25 @@ export default function RyviomLoader({ onComplete }) {
       */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
         
-        {/* Revealed Background Video */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-white">
-          <div className="flex items-center justify-center w-full h-full max-w-[800px] px-8">
-            <video 
-              src="/logo/logo_reveal.mp4" 
-              autoPlay 
-              muted 
-              loop 
-              playsInline 
-              className="w-full h-auto object-contain"
-            />
+        {/* Revealed Ryviom Brand Loader */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-white px-6">
+          <div className="flex flex-col items-center justify-center text-center">
+            <div className="relative flex items-center justify-center mb-5">
+              <div className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#0052ff]/10 animate-ping" style={{ animationDuration: '2.2s' }} />
+              <div className="relative bg-white rounded-3xl p-5 sm:p-6 shadow-[0_12px_40px_rgba(0,82,255,0.12)] border border-slate-100">
+                <img
+                  src="/logo/ryviom-logo.png"
+                  alt="Ryviom IT Solutions"
+                  className="w-36 sm:w-44 md:w-52 h-auto object-contain"
+                />
+              </div>
+            </div>
+            <div className="w-40 sm:w-52 h-1 bg-slate-100 rounded-full overflow-hidden mb-3">
+              <div className="h-full w-1/2 bg-[#0052ff] rounded-full animate-pulse" />
+            </div>
+            <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[#071a35]/70">
+              Engineering Digital Experiences
+            </p>
           </div>
         </div>
         
