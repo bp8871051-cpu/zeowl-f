@@ -56,6 +56,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ryviom.com"),
+  icons: {
+    icon: "/logo/ryviom-logo.png",
+    shortcut: "/logo/ryviom-logo.png",
+    apple: "/logo/ryviom-logo.png",
+  },
   title: {
     default: "Ryviom IT Solutions | Engineering Digital Experiences",
     template: "%s | Ryviom IT Solutions",
