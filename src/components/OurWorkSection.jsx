@@ -4,16 +4,17 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ChevronLeft, ChevronRight, ArrowRight, Layers, Lightbulb, TrendingUp } from 'lucide-react';
+import { fetchPortfolio } from '@/lib/api';
 
-export default function OurWorkSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const containerRef = useRef(null);
-  const cardRefs = useRef([]);
+const domainImageMap = {
+  'WEB DEVELOPMENT': '/portfolio/mockup-web-dev.jpg',
+  'SOFTWARE DEVELOPMENT': '/portfolio/mockup-software-dev.jpg',
+  'AI & AUTOMATION': '/portfolio/mockup-ai-automation.jpg',
+  'APP DEVELOPMENT': '/portfolio/mockup-mobile-app.jpg',
+  'UI/UX DESIGN': '/portfolio/mockup-uiux-design.jpg',
+};
 
-  const categories = ['All Projects', 'Web Apps', 'Mobile Apps', 'Design', 'Automation'];
-  const [activeCategory, setActiveCategory] = useState('All Projects');
-
-  const projects = [
+const defaultProjects = [
     {
       id: '01',
       domain: 'WEB DEVELOPMENT',
@@ -46,9 +47,51 @@ export default function OurWorkSection() {
       image: '/portfolio/mockup-mobile-app.jpg',
       tech: ['Flutter', 'React Native', 'Firebase']
     }
-  ];
+];
 
-  const numProjects = projects.length;
+export default function OurWorkSection() {
+  const [projects, setProjects] = useState(defaultProjects);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const containerRef = useRef(null);
+  const cardRefs = useRef([]);
+
+  const categories = ['All Projects', 'Web Apps', 'Mobile Apps', 'Design', 'Automation'];
+  const [activeCategory, setActiveCategory] = useState('All Projects');
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadProjects() {
+      const apiData = await fetchPortfolio(activeCategory);
+      if (isMounted && Array.isArray(apiData)) {
+        const mapped = apiData.map((item, idx) => {
+          const rawImg = item.image || '';
+          const fallbackImg = domainImageMap[item.domain] || '/portfolio/mockup-web-dev.jpg';
+          const image = rawImg.startsWith('http') || rawImg.startsWith('/')
+            ? rawImg
+            : rawImg
+              ? `http://127.0.0.1:8000/storage/${rawImg}`
+              : fallbackImg;
+          return {
+            id: item.code || String(idx + 1).padStart(2, '0'),
+            domain: item.domain || item.category || 'DIGITAL ENGINEERING',
+            title: item.title || 'Project',
+            description: item.description || '',
+            image,
+            fallbackImg,
+            tech: Array.isArray(item.tech) ? item.tech : ['Next.js', 'React'],
+          };
+        });
+        setProjects(mapped);
+        setActiveIndex(0);
+      }
+    }
+    loadProjects();
+    return () => {
+      isMounted = false;
+    };
+  }, [activeCategory]);
+
+  const numProjects = projects.length || 1;
 
   const handleNext = () => setActiveIndex((prev) => (prev + 1) % numProjects);
   const handlePrev = () => setActiveIndex((prev) => (prev - 1 + numProjects) % numProjects);
@@ -221,6 +264,10 @@ export default function OurWorkSection() {
                 <img
                   src={project.image}
                   alt={project.title}
+                  onError={(e) => {
+                    const fb = project.fallbackImg || '/portfolio/mockup-web-dev.jpg';
+                    if (e.currentTarget.src !== fb) e.currentTarget.src = fb;
+                  }}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out select-none"
                 />
 
@@ -294,10 +341,16 @@ export default function OurWorkSection() {
             ))}
           </div>
 
-          <div className="absolute right-0 top-0 -translate-y-4 flex flex-col items-end rotate-[-5deg] hidden md:flex">
-            <span className="text-[#0066FF] font-bold text-xl" style={{ fontFamily: 'cursive' }}>More Projects <br /> Coming Soon...</span>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mt-2 -scale-x-100 text-[#0066FF]">
-              <path d="M5 12C5 12 8 4 16 4M16 4L12 8M16 4L20 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden md:flex flex-col items-end rotate-[-6deg] select-none pointer-events-none animate-handwriting">
+            <span
+              className="text-[#0066FF] font-semibold text-2xl leading-[1.05] text-right"
+              style={{ fontFamily: 'var(--font-caveat), "Caveat", cursive' }}
+            >
+              More Projects <br /> Coming Soon...
+            </span>
+            <svg viewBox="0 0 100 24" className="w-24 mt-1 opacity-75">
+              <path d="M 95 4 C 65 12, 35 16, 6 18" fill="none" stroke="#0066FF" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M 14 12 L 4 18 L 13 22" fill="none" stroke="#0066FF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
         </div>

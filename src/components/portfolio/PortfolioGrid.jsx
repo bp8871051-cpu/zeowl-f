@@ -1,9 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import { fetchPortfolio } from '@/lib/api';
 import {
   ArrowUpRight,
   Layers,
@@ -98,10 +99,45 @@ export default function PortfolioGrid({
     'AI & Automation',
   ],
 }) {
+  const [projects, setProjects] = useState(projectsData);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadProjects() {
+      const apiData = await fetchPortfolio();
+      if (isMounted && Array.isArray(apiData)) {
+        const mapped = apiData.map((item, idx) => {
+          const rawImg = item.image || '';
+          const image = rawImg.startsWith('http') || rawImg.startsWith('/')
+            ? rawImg
+            : rawImg
+              ? `http://127.0.0.1:8000/storage/${rawImg}`
+              : '/portfolio/mockup-web-dev.jpg';
+          return {
+            id: item.code || String(idx + 1).padStart(2, '0'),
+            domain: item.domain || 'DIGITAL ENGINEERING',
+            title: item.title || 'Project',
+            category: item.category || 'Web Apps',
+            categoryLabel: item.domain || item.category || 'FEATURED PROJECT',
+            description: item.description || '',
+            impact: item.impact || 'High Impact',
+            tech: Array.isArray(item.tech) ? item.tech : ['Next.js', 'React'],
+            image,
+          };
+        });
+        setProjects(mapped);
+      }
+    }
+    loadProjects();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const filteredProjects =
     activeCategory === 'All Projects'
-      ? projectsData
-      : projectsData.filter((p) => p.category === activeCategory);
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
 
   return (
     <section id="projects-grid" className="relative w-full py-10 sm:py-14 lg:py-16 bg-[#FAFAFA] font-sans text-[#06182f] overflow-hidden select-none">

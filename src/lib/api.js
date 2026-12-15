@@ -63,7 +63,7 @@ export async function fetchServices() {
 /**
  * Fetch portfolio projects from backend
  */
-export async function fetchPortfolio(category = null) {
+export async function fetchPortfolio(category = null, featured = false) {
   try {
     const url = new URL(
       `${API_BASE_URL}/portfolio`,
@@ -72,7 +72,10 @@ export async function fetchPortfolio(category = null) {
     if (category && category !== 'All Projects') {
       url.searchParams.append('category', category);
     }
-    const res = await fetch(url.toString(), { next: { revalidate: 60 } });
+    if (featured) {
+      url.searchParams.append('featured', '1');
+    }
+    const res = await fetch(url.toString(), { cache: 'no-store' });
     if (!res.ok) return null;
     const json = await res.json();
     return json.data;
@@ -86,7 +89,7 @@ export async function fetchPortfolio(category = null) {
  */
 export async function fetchTestimonials() {
   try {
-    const res = await fetch(`${API_BASE_URL}/testimonials`, { next: { revalidate: 60 } });
+    const res = await fetch(`${API_BASE_URL}/testimonials`, { cache: 'no-store' });
     if (!res.ok) return null;
     const json = await res.json();
     return json.data;
@@ -100,7 +103,7 @@ export async function fetchTestimonials() {
  */
 export async function fetchBlogs() {
   try {
-    const res = await fetch(`${API_BASE_URL}/blogs`, { next: { revalidate: 60 } });
+    const res = await fetch(`${API_BASE_URL}/blogs`, { cache: 'no-store' });
     if (!res.ok) return null;
     const json = await res.json();
     return json.data;

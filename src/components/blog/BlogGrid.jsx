@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -11,7 +11,8 @@ import {
   Sparkles,
   Search,
 } from 'lucide-react';
-import { blogCategories, blogPosts } from '@/data/blogData';
+import { blogCategories, blogPosts as defaultBlogPosts } from '@/data/blogData';
+import { fetchBlogs } from '@/lib/api';
 
 export default function BlogGrid({
   activeCategory = 'All Articles',
@@ -19,7 +20,48 @@ export default function BlogGrid({
   searchQuery = '',
   setSearchQuery,
 }) {
-  const filteredPosts = blogPosts.filter((post) => {
+  const [posts, setPosts] = useState(defaultBlogPosts);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadBlogs() {
+      const apiData = await fetchBlogs();
+      if (isMounted && Array.isArray(apiData) && apiData.length > 0) {
+        const mapped = apiData.map((item, idx) => {
+          const rawImg = item.image || item.cover_image || '';
+          const image = rawImg.startsWith('http') || rawImg.startsWith('/')
+            ? rawImg
+            : rawImg
+              ? `http://127.0.0.1:8000/storage/${rawImg}`
+              : '/blog/featured-ai-robot.jpg';
+          return {
+            id: item.id || idx + 1,
+            slug: item.slug || String(item.id || idx + 1),
+            title: item.title || 'Untitled Article',
+            excerpt: item.excerpt || item.summary || '',
+            category: item.category || 'Engineering',
+            readTime: item.read_time || item.readTime || '5 min read',
+            date: item.published_at || item.created_at || 'Recent',
+            author: {
+              name:
+                typeof item.author === 'string'
+                  ? item.author
+                  : item.author?.name || 'Ryviom Tech Team',
+            },
+            tags: Array.isArray(item.tags) ? item.tags : ['Technology', 'Engineering'],
+            image,
+          };
+        });
+        setPosts(mapped);
+      }
+    }
+    loadBlogs();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const filteredPosts = posts.filter((post) => {
     const matchesCategory =
       activeCategory === 'All Articles' || post.category === activeCategory;
     const matchesSearch =

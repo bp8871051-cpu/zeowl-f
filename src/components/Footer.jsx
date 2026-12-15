@@ -88,6 +88,7 @@ const socialLinks = [
   { name: 'LinkedIn', icon: LinkedInIcon, href: 'https://linkedin.com' },
   { name: 'Instagram', icon: InstagramIcon, href: 'https://instagram.com' },
   { name: 'Facebook', icon: FacebookIcon, href: 'https://facebook.com' },
+  { name: 'Email', icon: Mail, href: 'mailto:info.ryviom@gmail.com' },
 ];
 
 export default function Footer() {
@@ -150,13 +151,18 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               {socialLinks.map((social) => {
                 const IconComponent = social.icon;
+                const isExternal = social.href.startsWith('http');
                 return (
                   <a
                     key={social.name}
                     href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Follow Ryviom IT Solutions on ${social.name}`}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    aria-label={
+                      social.name === 'Email'
+                        ? 'Email Ryviom IT Solutions'
+                        : `Follow Ryviom IT Solutions on ${social.name}`
+                    }
                     className="w-10 h-10 rounded-full bg-white/10 border border-white/20 hover:border-[#0066FF] hover:bg-[#0066FF] text-white hover:text-white backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-[0_4px_16px_rgba(0,102,255,0.45)] hover:-translate-y-1 hover:scale-110 group cursor-pointer focus:outline-none"
                   >
                     <IconComponent className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />

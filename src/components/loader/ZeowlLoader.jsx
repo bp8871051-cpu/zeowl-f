@@ -1,243 +1,299 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from 'react';
+import Image from 'next/image';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
-import ZeowlCharacter from './ZeowlCharacter';
-import ZeowlWall from './ZeowlWall';
 
 gsap.registerPlugin(useGSAP);
 
+const LOADING_DURATION = 2.4;
+
+function getPhaseLabel(val) {
+  if (val < 35) return 'Architecting Experience';
+  if (val < 70) return 'Loading Core Systems';
+  if (val < 100) return 'Preparing Interface';
+  return 'System Ready';
+}
+
 export default function RyviomLoader({ onComplete }) {
   const containerRef = useRef(null);
+  const topPillRef = useRef(null);
+  const orbitRef = useRef(null);
+  const cardRef = useRef(null);
+  const progressBlockRef = useRef(null);
+  const progressBarRef = useRef(null);
+  const phaseRef = useRef(null);
+  const percentWrapperRef = useRef(null);
   const percentRef = useRef(null);
-  const movingSceneRef = useRef(null);
-  const charWrapperRef = useRef(null);
-  const [isDone, setIsDone] = useState(true);
+
+  const [isDone, setIsDone] = useState(false);
+
+  const shouldHide = isDone;
 
   useEffect(() => {
-    try {
-      const seen = sessionStorage.getItem('ryviom_loader_seen');
-      if (!seen) {
-        setIsDone(false);
-      }
-    } catch (e) {
-      setIsDone(true);
+    if (shouldHide) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    if (window.lenis) {
+      window.lenis.stop();
     }
-  }, []);
 
-  useGSAP(() => {
-    if (isDone) return;
-
-    // We create a master timeline controlling EVERYTHING
-    const masterTl = gsap.timeline({
-      onComplete: () => {
-        // Exit animation sequence
-        const exitTl = gsap.timeline({
-          onComplete: () => {
-            setIsDone(true);
-            try {
-              sessionStorage.setItem('ryviom_loader_seen', 'true');
-            } catch (e) {}
-            if (onComplete) onComplete();
-          }
-        });
-        
-        // Character gives a subtle satisfying final reaction before exit
-        exitTl.to(charWrapperRef.current, {
-          rotate: 0,
-          scale: 1.03,
-          duration: 0.15,
-          ease: "back.out(2)"
-        })
-        .to(containerRef.current, {
-          opacity: 0,
-          yPercent: -100,
-          duration: 0.5,
-          ease: "power4.inOut",
-          delay: 0.08
-        });
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      if (window.lenis) {
+        window.lenis.start();
       }
-    });
+    };
+  }, [shouldHide]);
 
-    const progressObj = { value: 0 };
-    const LOADING_DURATION = 1.0;
+  useGSAP(
+    () => {
+      if (shouldHide || !containerRef.current) return;
 
-    // 1. Initial State: Character crouched slightly
-    gsap.set(charWrapperRef.current, { rotate: 5, transformOrigin: "bottom center" });
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
 
-    // 2. Anticipation: Lean in before pushing
-    masterTl.to(charWrapperRef.current, {
-      rotate: 15, // Lean forward against the wall
-      scaleY: 0.95, // Slight compression
-      duration: 0.6,
-      ease: 'power2.inOut'
-    });
-
-    // We will run the pushing loop while the wall moves
-    // Since we only have the whole character wrapper to animate, we will use a subtle yoyo loop 
-    // layered via a separate concurrent timeline to give a "struggle" effect.
-    const struggleTl = gsap.timeline({ repeat: -1, yoyo: true });
-    const frontLegTl = gsap.timeline({ repeat: -1 });
-    const backLegTl = gsap.timeline({ repeat: -1 });
-
-    struggleTl.to(charWrapperRef.current, {
-      y: "+=3",
-      rotate: "+=2",
-      duration: 0.15,
-      ease: "sine.inOut"
-    });
-
-    // 3. Main Pushing Sequence (Wall moves, progress increments)
-    masterTl.to(progressObj, {
-      value: 100,
-      duration: LOADING_DURATION,
-      ease: "none",
-      onUpdate: () => {
-        if (percentRef.current) {
-          const val = Math.round(progressObj.value);
-          percentRef.current.innerText = (val < 10 ? `0${val}` : val) + '%';
+      const finishLoader = () => {
+        setIsDone(true);
+        if (window.lenis) {
+          window.lenis.start();
         }
-      },
-      onComplete: () => {
-        struggleTl.kill();
-        frontLegTl.kill();
-        backLegTl.kill();
-        gsap.killTweensOf(".part-right-arm, .part-left-arm, .part-front-leg, .part-back-leg, .part-torso, .part-head");
+        if (onComplete) onComplete();
+      };
+
+      if (prefersReducedMotion) {
+        if (percentRef.current) percentRef.current.innerText = '100%';
+        if (phaseRef.current) phaseRef.current.innerText = 'System Ready';
+        gsap.set(
+          [
+            topPillRef.current,
+            orbitRef.current,
+            cardRef.current,
+            progressBlockRef.current,
+            percentWrapperRef.current,
+          ],
+          { opacity: 1, y: 0, scale: 1 }
+        );
+        if (progressBarRef.current) {
+          gsap.set(progressBarRef.current, { scaleX: 1 });
+        }
+        gsap.to(containerRef.current, {
+          opacity: 0,
+          duration: 0.25,
+          delay: 0.15,
+          ease: 'power2.out',
+          onComplete: finishLoader,
+        });
+        return;
       }
-    }, "startPush"); // Label to sync everything
 
-    // Set anatomically correct transform origins for each body part
-    gsap.set(".part-head", { transformOrigin: "bottom center" }); // Rotates from neck
-    gsap.set(".part-torso", { transformOrigin: "bottom center" }); // Rotates from hips
-    gsap.set(".part-right-arm, .part-left-arm", { transformOrigin: "left center" }); // Rotates from shoulder
-    gsap.set(".part-front-leg, .part-back-leg", { transformOrigin: "top center" }); // Rotates from hips
+      const progressObj = { value: 0 };
 
-    // Realistic pushing struggle loop
-    const struggleDuration = 0.6;
+      gsap.set(progressBarRef.current, { scaleX: 0, transformOrigin: 'left center' });
+      gsap.set([topPillRef.current, progressBlockRef.current, percentWrapperRef.current], {
+        opacity: 0,
+        y: 12,
+      });
+      gsap.set([orbitRef.current, cardRef.current], {
+        opacity: 0,
+        scale: 0.92,
+      });
 
-    // Torso leans in and heaves
-    gsap.to(".part-torso", {
-      rotate: 6,
-      y: 4,
-      yoyo: true,
-      repeat: -1,
-      duration: struggleDuration,
-      ease: "sine.inOut"
-    });
+      const masterTl = gsap.timeline({
+        onComplete: () => {
+          const exitTl = gsap.timeline({
+            onComplete: finishLoader,
+          });
 
-    // Head follows torso with a slight lag
-    gsap.to(".part-head", {
-      rotate: 10,
-      y: 4,
-      x: 2,
-      yoyo: true,
-      repeat: -1,
-      duration: struggleDuration,
-      ease: "sine.inOut",
-      delay: 0.1
-    });
+          exitTl
+            .to(
+              [
+                topPillRef.current,
+                orbitRef.current,
+                cardRef.current,
+                progressBlockRef.current,
+                percentWrapperRef.current,
+              ],
+              {
+                opacity: 0,
+                y: -18,
+                scale: 0.97,
+                duration: 0.35,
+                ease: 'power3.in',
+                delay: 0.28,
+              }
+            )
+            .to(
+              containerRef.current,
+              {
+                yPercent: -100,
+                duration: 0.65,
+                ease: 'power4.inOut',
+              },
+              '-=0.12'
+            );
+        },
+      });
 
-    // Arms compress slightly as the body pushes into the wall
-    gsap.to(".part-left-arm, .part-right-arm", {
-      scaleX: 0.96, // Simulate bending
-      yoyo: true,
-      repeat: -1,
-      duration: struggleDuration,
-      ease: "sine.inOut"
-    });
+      // 1. Staggered entrance of brand elements
+      masterTl
+        .to(topPillRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 0.4,
+          ease: 'power3.out',
+        })
+        .to(
+          [orbitRef.current, cardRef.current],
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.5,
+            ease: 'power3.out',
+          },
+          '-=0.25'
+        )
+        .to(
+          [progressBlockRef.current, percentWrapperRef.current],
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            ease: 'power2.out',
+          },
+          '-=0.25'
+        );
 
-    // Legs take a full, realistic walk cycle (lift, plant forward, push back)
-    // While one leg is in the air (0.6s total to lift and plant), the other leg is sliding back (0.6s)
-    frontLegTl.to(".part-front-leg", { x: 0, y: -20, rotate: 0, duration: 0.3, ease: "power1.out" })    // Lift up and forward
-              .to(".part-front-leg", { x: 15, y: 0, rotate: 15, duration: 0.3, ease: "power1.in" })     // Plant on ground
-              .to(".part-front-leg", { x: -15, y: 0, rotate: -15, duration: 0.6, ease: "none" });       // Push back
+      // 2. Smooth synchronized progress bar, phase label & percentage count (00% -> 100%)
+      masterTl.addLabel('loadStart', 0.18);
 
-    backLegTl.to(".part-back-leg", { x: -15, y: 0, rotate: -15, duration: 0.6, ease: "none" })          // Push back
-             .to(".part-back-leg", { x: 0, y: -20, rotate: 0, duration: 0.3, ease: "power1.out" })      // Lift up and forward
-             .to(".part-back-leg", { x: 15, y: 0, rotate: 15, duration: 0.3, ease: "power1.in" });      // Plant on ground
+      masterTl.to(
+        progressObj,
+        {
+          value: 100,
+          duration: LOADING_DURATION,
+          ease: 'power1.inOut',
+          onUpdate: () => {
+            const val = Math.round(progressObj.value);
+            if (percentRef.current) {
+              percentRef.current.innerText = `${val < 10 ? `0${val}` : val}%`;
+            }
+            if (phaseRef.current) {
+              phaseRef.current.innerText = getPhaseLabel(val);
+            }
+          },
+        },
+        'loadStart'
+      );
 
+      masterTl.to(
+        progressBarRef.current,
+        {
+          scaleX: 1,
+          duration: LOADING_DURATION,
+          ease: 'power1.inOut',
+        },
+        'loadStart'
+      );
+    },
+    { dependencies: [shouldHide], scope: containerRef }
+  );
 
-
-    // The entire scene (wall + character) moves as one unit from 0 to 130vw
-    // 0vw = character is completely off-screen left
-    // 130vw = character (which is ~20-30vw wide) is completely off-screen right
-    masterTl.fromTo(movingSceneRef.current, {
-      x: '0vw'
-    }, {
-      x: '130vw', 
-      duration: LOADING_DURATION,
-      ease: "none" // Matches the linear progress of the loading percentage exactly!
-    }, "startPush");
-
-  }, { dependencies: [isDone], scope: containerRef });
-
-  if (isDone) return null;
+  if (shouldHide) return null;
 
   return (
-    <div 
-      ref={containerRef} 
-      className="fixed inset-0 z-50 flex items-center bg-white overflow-hidden"
+    <div
+      ref={containerRef}
+      data-lenis-prevent
+      aria-live="polite"
+      aria-label="Loading Ryviom IT Solutions"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white overflow-hidden select-none px-5 sm:px-8"
     >
-      {/* 
-        Responsive layout: 
-        On desktop, character starts slightly left of center.
-        On mobile, scale the whole scene appropriately.
-      */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden">
-        
-        {/* Revealed Ryviom Brand Loader */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-white px-6">
-          <div className="flex flex-col items-center justify-center text-center">
-            <div className="relative flex items-center justify-center mb-5">
-              <div className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#0052ff]/10 animate-ping" style={{ animationDuration: '2.2s' }} />
-              <div className="relative bg-white rounded-3xl p-5 sm:p-6 shadow-[0_12px_40px_rgba(0,82,255,0.12)] border border-slate-100">
-                <img
-                  src="/logo/ryviom-logo.png"
-                  alt="Ryviom IT Solutions"
-                  className="w-36 sm:w-44 md:w-52 h-auto object-contain"
-                />
-              </div>
-            </div>
-            <div className="w-40 sm:w-52 h-1 bg-slate-100 rounded-full overflow-hidden mb-3">
-              <div className="h-full w-1/2 bg-[#0052ff] rounded-full animate-pulse" />
-            </div>
-            <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[#071a35]/70">
-              Engineering Digital Experiences
-            </p>
+      {/* Subtle tech grid & ambient brand glows */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(#071A350F_1px,transparent_1px)] [background-size:24px_24px] opacity-60" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[480px] md:w-[600px] h-[300px] sm:h-[480px] md:h-[600px] rounded-full bg-gradient-to-tr from-[#0052ff]/[0.07] via-[#00D2FF]/[0.06] to-[#7928CA]/[0.06] blur-[90px] sm:blur-[120px]" />
+      </div>
+
+      {/* Top Studio Badge */}
+      <div
+        ref={topPillRef}
+        className="absolute top-6 sm:top-10 z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50/90 border border-slate-200/80 shadow-xs backdrop-blur-sm"
+      >
+        <span className="relative flex h-2 w-2">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0066FF] opacity-75" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0066FF]" />
+        </span>
+        <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#071A35]/80">
+          Ryviom IT Solutions
+        </span>
+      </div>
+
+      {/* Centerpiece: Orbital Rings + Brand Logo Card + Progress */}
+      <div className="relative z-10 flex flex-col items-center justify-center text-center w-full max-w-md">
+        <div className="relative flex items-center justify-center mb-7 sm:mb-9">
+          {/* Concentric Orbital Rings */}
+          <div
+            ref={orbitRef}
+            className="absolute inset-0 flex items-center justify-center pointer-events-none"
+          >
+            <div className="w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full border border-dashed border-[#0066FF]/25 animate-[spin_18s_linear_infinite]" />
+            <div className="absolute w-40 h-40 sm:w-52 sm:h-52 md:w-56 md:h-56 rounded-full border border-[#00D2FF]/25 animate-[spin_12s_linear_infinite_reverse]" />
+          </div>
+
+          {/* Elevated Logo Card */}
+          <div
+            ref={cardRef}
+            className="relative bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-[0_16px_48px_rgba(0,82,255,0.12)] border border-slate-100"
+          >
+            <Image
+              src="/logo/ryviom-logo.png"
+              alt="Ryviom IT Solutions"
+              width={422}
+              height={128}
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 640px) 128px, (max-width: 768px) 160px, 192px"
+              className="w-32 sm:w-40 md:w-48 h-auto object-contain"
+            />
           </div>
         </div>
-        
-        {/* 
-          This moving scene contains both the character and the wall.
-          It starts at x: 0 (character off-screen left) and moves to x: 130vw (character off-screen right)
-        */}
-        <div ref={movingSceneRef} className="absolute inset-0 w-full h-full">
-          
-          {/* The Wall container starts at exactly left: 0 */}
-          <div className="absolute top-0 bottom-0 left-0 w-[100vw]">
-            <ZeowlWall />
-          </div>
 
-          {/* 
-            The Character container is positioned directly to the left of the wall (right: 100%).
-            translate-x-4/8 pushes it slightly into the wall to close the gap and connect the hands.
-          */}
-          <div className="absolute bottom-1/4 md:bottom-1/3 right-[100%] translate-x-4 md:translate-x-8 w-48 md:w-80 h-[30vh] md:h-[40vh]">
-            <ZeowlCharacter ref={charWrapperRef} className="w-full h-full" />
+        {/* Synchronized Progress Bar & Dynamic Phase */}
+        <div ref={progressBlockRef} className="w-full max-w-[240px] sm:max-w-[300px] flex flex-col items-center">
+          <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mb-3 shadow-inner">
+            <div
+              ref={progressBarRef}
+              className="h-full w-full bg-gradient-to-r from-[#0052ff] via-[#00D2FF] to-[#7928CA] rounded-full origin-left"
+              style={{ transform: 'scaleX(0)' }}
+            />
           </div>
-
+          <p
+            ref={phaseRef}
+            className="text-[11px] sm:text-xs font-mono font-semibold tracking-[0.2em] uppercase text-[#071A35]/70"
+          >
+            Architecting Experience
+          </p>
         </div>
       </div>
 
-      {/* Loading Percentage Container - Placed at the bottom */}
-      <div className="absolute bottom-12 w-full flex flex-col items-center justify-center text-white z-20 mix-blend-difference">
-        <h2 className="text-xs md:text-sm tracking-[0.3em] font-medium text-neutral-400 uppercase mb-2">
-          Loading
-        </h2>
-        <div className="text-6xl md:text-8xl font-bold tracking-tighter" ref={percentRef}>
+      {/* Bottom Percentage & Tagline */}
+      <div
+        ref={percentWrapperRef}
+        className="absolute bottom-6 sm:bottom-10 w-full flex flex-col items-center justify-center z-10 pointer-events-none px-4"
+      >
+        <div
+          ref={percentRef}
+          className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-[#071A35] tabular-nums mb-1"
+        >
           00%
         </div>
+        <span className="text-[10px] sm:text-[11px] tracking-[0.24em] font-semibold text-slate-400 uppercase text-center">
+          Engineering Digital Experiences
+        </span>
       </div>
     </div>
   );

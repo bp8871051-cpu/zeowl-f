@@ -9,6 +9,12 @@ import OurWorkSection from '@/components/OurWorkSection';
 import WhyZeowl from '@/components/WhyZeowl';
 import TestimonialsSection from '@/components/TestimonialsSection';
 
+export const metadata = {
+  title: 'Ryviom IT Solutions | Engineering Digital Experiences',
+  description:
+    'Ryviom IT Solutions is a premier software engineering & digital product studio crafting bespoke web platforms, mobile applications, UI/UX design, custom software, and AI automation.',
+};
+
 export default function Page() {
   return (
     <>
