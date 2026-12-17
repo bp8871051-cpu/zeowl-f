@@ -19,12 +19,17 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "split-type": "^0.3.4",
-    "swiper": "^14.2.0"
+    "swiper": "^14.2.0",
+    "zeowl-workspace": "file:.."
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "16.3.5",
     "tailwindcss": "^4"
+  },
+  "overrides": {
+    "js-yaml": ">=4.1.1",
+    "flatted": ">=3.6.0"
   }
 }
