@@ -1,0 +1,17 @@
+# Ryviom IT Solutions
+
+> Ryviom provides web development, software development, AI automation, UI/UX & graphic design, and digital transformation services.
+
+## Core Pages
+- [Home](https://ryviom.com/): Overview of Ryviom IT Solutions and engineering capabilities.
+- [About](https://ryviom.com/about): Company background, mission, and team.
+- [Services](https://ryviom.com/services): Web development, software engineering, AI automation, and design services.
+- [Portfolio](https://ryviom.com/portfolio): Selected client projects and case studies.
+- [Our Process](https://ryviom.com/our-process): How we plan, design, build, and ship products.
+- [Blog](https://ryviom.com/blog): Engineering articles and insights.
+- [Testimonials](https://ryviom.com/testimonials): Client reviews and feedback.
+- [Contact](https://ryviom.com/contact): Get in touch for project inquiries.
+
+## Legal
+- [Privacy Policy](https://ryviom.com/privacy)
+- [Terms of Service](https://ryviom.com/terms)

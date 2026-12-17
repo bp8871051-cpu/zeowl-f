@@ -1,0 +1,12 @@
+{
+  "serverInfo": {
+    "name": "ryviom-web",
+    "version": "1.0.0",
+    "description": "Ryviom IT Solutions public website information"
+  },
+  "protocolVersion": "2025-03-26",
+  "capabilities": {
+    "resources": {},
+    "tools": {}
+  }
+}
